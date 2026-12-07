@@ -49,3 +49,28 @@ test("saglik.json: her madde kaynaklı ya da 'Doğrulanamadı'; sayılar kaynakt
     sayilarKaynakta(z.sure + " " + z.metin, z.kaynak.map((x) => x.alinti), z.sure);
   }
 });
+
+test("destek.json: her madde kaynaklı; sayılar kaynakta ya da hesabı yazılı", () => {
+  const d = oku("destek.json");
+  assert.match(d.guncelleme, TARIH);
+  kaynaklariDenetle(d.kaynaklar, "destek");
+  const maddeler = [].concat(...d.hatlar.map((h) => h.maddeler), d.yoksunluk.genel, d.yoksunluk.belirtiler);
+  assert.ok(maddeler.length >= 10);
+  for (const m of maddeler) {
+    assert.ok(m.kaynak.length > 0, m.metin + ": kaynak yok");
+    for (const x of m.kaynak) {
+      assert.ok(d.kaynaklar[x.id], "bilinmeyen kaynak " + x.id);
+      assert.ok(x.alinti && x.alinti.length > 10);
+    }
+    const turetilen = Object.keys(m.turetilen || {});
+    const metin = (m.ad || "") + " " + m.metin;
+    for (const sayi of metin.match(/\d+/g) || []) {
+      const kaynakta = m.kaynak.some((x) => new RegExp("(^|\\D)" + sayi + "(\\D|$)").test(x.alinti));
+      assert.ok(kaynakta || turetilen.includes(sayi), metin + ": '" + sayi + "' kaynakta yok, hesabı da yazılmamış");
+    }
+  }
+  for (const h of d.hatlar) {
+    assert.match(h.tel, /^\d{3}$/);
+    assert.ok(h.maddeler.some((m) => m.kaynak.some((x) => x.alinti.includes(h.tel))), h.ad + ": numara kaynakta geçmiyor");
+  }
+});

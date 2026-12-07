@@ -32,6 +32,7 @@ const DOSYALAR = [
   "js/ui/destek.js",
   "js/veri.js",
   "data/saglik.json",
+  "data/destek.json",
   "fonts/instrument-sans-latin.woff2",
   "fonts/instrument-sans-latin-ext.woff2",
   "fonts/sofia-sans-extra-condensed-latin.woff2",

@@ -415,7 +415,21 @@ html.plan-var .plan-satir{display:flex}
 .alinti blockquote{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 10px 10px 0;font-size:14px}
 .alinti blockquote p{margin:0}
 .alinti cite{display:block;margin-top:4px;font-size:12px;font-style:normal;color:var(--muted)}
-.kaynaklar{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.kaynaklar{gap:10px}
 .kaynaklar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .kaynaklar li{display:flex;flex-direction:column}
 .kaynaklar li small{font-size:12px;color:var(--muted)}
+
+/* destek: bırakma desteği, yoksunluk */
+.atif{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.hat{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hat-ad{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.hat-tel{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hat-no{font-family:var(--display);font-weight:900;font-size:52px;line-height:.9;letter-spacing:.02em}
+.hat-tel .btn{flex:1 1 150px}
+.hat-maddeler{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.yk-genel{margin:0;font-size:15px}
+.belirtiler{margin:0;display:flex;flex-direction:column}
+.belirtiler div{padding:10px 0;border-top:1px solid var(--line)}
+.belirtiler dt{font-weight:700}
+.belirtiler dd{margin:2px 0 0;font-size:15px}

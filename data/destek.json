@@ -1,0 +1,136 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-07",
+  "aciklama": "Sigara bırakma desteği ve nikotin yoksunluğu. Her madde kaynağındaki cümleye dayanır; 'alinti' kaynaktaki özgün cümledir. 'turetilen' alanı, kaynaktaki değerden hesapla elde edilen sayıları ve hesabı gösterir.",
+  "kaynaklar": {
+    "alo171-2023": {
+      "ad": "T.C. Sağlık Bakanlığı, ALO 171 Sigara Bırakma Danışma Hattı: Nasıl destek alabilirim?",
+      "kisa": "ALO 171, 2023",
+      "url": "https://alo171.saglik.gov.tr/TR-66752/nasil-destek-alabilirim-.html",
+      "yayin": "2023-06-21",
+      "erisim": "2026-12-07"
+    },
+    "sb-2024": {
+      "ad": "T.C. Sağlık Bakanlığı: Hayatınız Duman Altında Kalmasın",
+      "kisa": "Sağlık Bakanlığı, 2024",
+      "url": "https://www.saglik.gov.tr/TR-102259/hayatiniz-duman-altinda-kalmasin.html",
+      "yayin": "2024-02-09",
+      "erisim": "2026-12-07"
+    },
+    "nci-2022": {
+      "ad": "ABD Ulusal Kanser Enstitüsü (NCI): Tips for Coping with Nicotine Withdrawal and Triggers",
+      "kisa": "NCI, 2022",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet",
+      "yayin": "2022-01-03",
+      "erisim": "2026-12-07"
+    },
+    "nhs": {
+      "ad": "NHS (Birleşik Krallık): Managing nicotine withdrawal symptoms",
+      "kisa": "NHS",
+      "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms/",
+      "yayin": null,
+      "erisim": "2026-12-07"
+    }
+  },
+  "hatlar": [
+    {
+      "ad": "ALO 171 Sigara Bırakma Danışma Hattı",
+      "tel": "171",
+      "eylem": "171'i ara",
+      "maddeler": [
+        {
+          "metin": "7/24 hizmet verir; çağrıları sigara bırakma konusunda eğitim almış operatörler karşılar.",
+          "kaynak": [{ "id": "alo171-2023", "alinti": "Danışma hattına gelen çağrılar, sigara bırakma konusunda eğitim almış operatör aracılığı ile 7/24 saat hizmet verecek şekilde karşılanmaktadır." }]
+        },
+        {
+          "metin": "Bırakmaya karar verenlere, bırakma planı çerçevesinde belli aralıklarla geri dönüş aramaları yapılır.",
+          "kaynak": [{ "id": "alo171-2023", "alinti": "Ayrıca, ALO 171 Sigara Bırakma Danışma Hattı’nı arayarak sigarayı bırakmaya karar vermiş danışanlara, sigara bırakma planı çerçevesinde belli aralıklarla geri dönüş aramaları yapılarak kişinin takibinin yapılması sağlamaktadır." }]
+        },
+        {
+          "metin": "Yazarak ulaşmak için e-posta: destek@alo171.saglik.gov.tr",
+          "kaynak": [{ "id": "alo171-2023", "alinti": "Bize yazmak isterseniz destek@alo171.saglik.gov.tr adresine e-posta aracılığı ile ulaşabilirsiniz." }]
+        }
+      ]
+    },
+    {
+      "ad": "Sigara bırakma poliklinikleri",
+      "tel": "182",
+      "eylem": "182'yi ara (randevu)",
+      "maddeler": [
+        {
+          "metin": "Randevu için 182'yi arayarak Merkezi Hastane Randevu Sistemi'ni (MHRS) kullanabilirsin.",
+          "kaynak": [{ "id": "alo171-2023", "alinti": "Sigarayı  bırakmaya karar verdiyseniz  telefonunuzdan 171’i tuşlayarak ALO 171 Sigara Bırakma Danışma Hattı’nı arayabilir,  182’yi tuşlayarak Merkezi Hastane Randevu Sistemi’nden randevu talep edebilirsiniz." }]
+        },
+        {
+          "metin": "Sağlık Bakanlığı'na göre bırakmak isteyenlere ALO 171 ve 467 sigara bırakma polikliniği aracılığıyla hizmet sunuluyor (Şubat 2024).",
+          "kaynak": [{ "id": "sb-2024", "alinti": "Ülkemizde tütün ürünü kullananlar bırakmaları teşvik edilmekte ve bırakmak isteyenlere ALO 171 Sigara Bırakma Danışma Hattı ve 467 sigara bırakma polikliniği aracılığıyla hizmet sunulmaktadır." }],
+          "turetilen": { "2024": "Kaynağın yayın tarihi (9 Şubat 2024)." }
+        }
+      ],
+      "baglanti": {
+        "ad": "İllere göre poliklinik listesi (ALO 171)",
+        "url": "https://alo171.saglik.gov.tr/TR-67613/sigara-birakma-poliklinikleri.html"
+      }
+    }
+  ],
+  "yoksunluk": {
+    "genel": [
+      {
+        "metin": "Belirtiler son sigaradan birkaç saat sonra başlayabilir. Genellikle ilk hafta, özellikle ilk 3 gün en güçlüdür.",
+        "kaynak": [
+          { "id": "nhs", "alinti": "After your last cigarette, withdrawal can start within a few hours. Symptoms are usually strongest during the first week, especially in the first 3 days." },
+          { "id": "nci-2022", "alinti": "They are usually worst during the first week after quitting, peaking during the first 3 days." }
+        ]
+      },
+      {
+        "metin": "Şiddeti ilk ay içinde genellikle azalır; ortalama 3–4 hafta sürer. Bazı kişilerde birkaç ay sürebilir.",
+        "kaynak": [
+          { "id": "nhs", "alinti": "On average, symptoms last 3 to 4 weeks. However, some people may feel them for longer, sometimes even for a few months." },
+          { "id": "nci-2022", "alinti": "From that point on, the intensity of symptoms usually drops over the first month. However, everyone is different, and some people have withdrawal symptoms for several months after quitting." }
+        ]
+      }
+    ],
+    "belirtiler": [
+      {
+        "ad": "Sigara isteği",
+        "metin": "Son sigaradan 1–2 saat sonra başlayabilir; ilk günlerde ve haftalarda sık gelir, zamanla seyrekleşir. Aylar, hatta yıllar sonra arada hafif istek olabilir.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "You may start experiencing cravings within an hour or two after your last use of tobacco, and you may have them frequently for the next few days or weeks. As time passes, the cravings will get farther apart. However, you may have occasional mild cravings months or years after you quit." }],
+        "turetilen": { "1": "Kaynakta 'an hour or two' (bir iki saat) diye geçer.", "2": "Kaynakta 'an hour or two' (bir iki saat) diye geçer." }
+      },
+      {
+        "ad": "Öfke, hayal kırıklığı, sinirlilik",
+        "metin": "İlk hafta içinde en yüksek düzeye çıkar; 2–4 hafta sürebilir.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "These negative feelings peak within 1 week of quitting and may last 2 to 4 weeks." }]
+      },
+      {
+        "ad": "Kaygı ve gerginlik",
+        "metin": "İlk 24 saat içinde gerginlik hissedilebilir. Kaygı genellikle ilk 3 günde artar ve birkaç hafta sürebilir.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "Within 24 hours of quitting smoking or other tobacco products, you may feel tense and agitated. … If anxiety occurs, it usually builds over the first 3 days after quitting and may last several weeks." }]
+      },
+      {
+        "ad": "Üzgün hissetme (hafif depresyon)",
+        "metin": "Olursa genellikle ilk gün başlar, birkaç hafta sürer ve bir ay içinde geçer.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "If mild depression occurs, it will usually begin within the first day, continue for a couple of weeks, and go away within a month." }]
+      },
+      {
+        "ad": "İştah artışı ve kilo",
+        "metin": "İştah artabilir; kilo artışı genellikle 10 pound'dan (yaklaşık 4,5 kg) azdır.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "People who quit may gain weight due to increased appetite. Although the weight gain is usually less than 10 pounds, it can be troublesome for some people." }],
+        "turetilen": { "4": "10 pound × 0,4536 = 4,54 kg", "5": "10 pound × 0,4536 = 4,54 kg" }
+      },
+      {
+        "ad": "Diğer sık belirtiler",
+        "metin": "Konsantrasyon güçlüğü, uyku sorunları, huzursuzluk.",
+        "kaynak": [
+          { "id": "nci-2022", "alinti": "Common nicotine withdrawal symptoms include: nicotine cravings; anger, frustration, and irritability; difficulty concentrating; insomnia; restlessness; anxiety; depression; hunger or increased appetite." },
+          { "id": "nhs", "alinti": "strong urges or cravings to smoke; trouble concentrating; feeling restless; trouble sleeping; being easily upset, feeling irritable, frustrated, angry; feeling anxious, tense, or low in mood" }
+        ]
+      },
+      {
+        "ad": "Daha seyrek görülenler",
+        "metin": "Baş ağrısı, yorgunluk, baş dönmesi, öksürük, ağız yaraları, kabızlık.",
+        "kaynak": [{ "id": "nci-2022", "alinti": "Other, less common nicotine withdrawal symptoms include headaches, fatigue, dizziness, coughing, mouth ulcers, and constipation." }]
+      }
+    ]
+  }
+}

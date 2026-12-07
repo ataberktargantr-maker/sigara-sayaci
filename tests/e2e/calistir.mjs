@@ -371,7 +371,12 @@ async function ana() {
     assert.equal(await s.locator(".zc.dogrulanamadi").count(), 2);
     assert.equal(await s.locator(".zc.dogrulanamadi .zc-durum").count(), 0);
     const linkler = await s.locator(".zc-kaynak a").evaluateAll((as) => as.map((a) => a.href));
-    assert.ok(linkler.length >= 9 && linkler.every((h) => /^https:\/\/www\.(who\.int|saglik\.gov\.tr)\//.test(h)), JSON.stringify(linkler));
+    assert.ok(linkler.length >= 9 && linkler.every((h) => /^https:\/\/(www\.who\.int|www\.saglik\.gov\.tr|alo171\.saglik\.gov\.tr|www\.nhs\.uk|www\.cancer\.gov)\//.test(h)), JSON.stringify(linkler));
+    // bırakma desteği: numara metin olarak da yazıyor, arama bağlantısı var
+    assert.deepEqual(await s.locator(".hat-no").allInnerTexts(), ["171", "182"]);
+    assert.deepEqual(await s.locator('.hat-tel a').evaluateAll((as) => as.map((a) => a.getAttribute("href"))), ["tel:171", "tel:182"]);
+    assert.ok(await s.locator(".belirtiler > div").count() >= 6);
+    assert.ok((await s.locator(".kaynaklar li").count()) >= 5);
     await s.screenshot({ path: CIKTI + "12-destek.png", fullPage: true });
     await s.goto(ADRES + "#/ayarlar");
     await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
