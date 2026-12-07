@@ -391,3 +391,31 @@ html.plan-var .plan-satir{display:flex}
 .tablo th,.tablo td{padding:6px 4px;border-top:1px solid var(--line);text-align:left;font-weight:500}
 .tablo thead th{font-size:12px;color:var(--muted);font-weight:700;border-top:0}
 .tablo .sayi{text-align:right}
+
+/* destek: sağlık zaman çizelgesi */
+.zc-gecen{display:flex;flex-direction:column;gap:2px}
+.zc-gecen span{font-size:13px;color:var(--muted);font-weight:600}
+.zc-gecen b{font-family:var(--display);font-weight:900;font-size:48px;line-height:.95}
+.zc-gecen small{font-size:13px;color:var(--muted)}
+.zc-liste{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.zc{position:relative;display:flex;flex-direction:column;gap:4px}
+.zc::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.zc.gecti::before{background:var(--ok);border-color:var(--ok)}
+.zc-ust{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.zc-sure{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.zc-durum{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.zc.gecti .zc-durum{color:var(--ok)}
+.zc-metin{margin:0;font-size:15px;line-height:1.45}
+.zc.dogrulanamadi .zc-metin{color:var(--muted)}
+.zc-kaynak{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:13px;color:var(--muted)}
+.kaynak-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.zc.dogrulanamadi::before{border-style:dashed}
+.zc.dogrulanamadi .zc-metin b{color:var(--ink)}
+.alinti summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.alinti blockquote{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 10px 10px 0;font-size:14px}
+.alinti blockquote p{margin:0}
+.alinti cite{display:block;margin-top:4px;font-size:12px;font-style:normal;color:var(--muted)}
+.kaynaklar{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.kaynaklar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kaynaklar li{display:flex;flex-direction:column}
+.kaynaklar li small{font-size:12px;color:var(--muted)}

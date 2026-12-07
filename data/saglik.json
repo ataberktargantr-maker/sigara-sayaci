@@ -1,0 +1,157 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-07",
+  "aciklama": "Sigarayı bıraktıktan sonra vücutta görülen değişiklikler. Her madde kaynağındaki cümleye dayanır; kaynakta karşılığı bulunmayan süreler 'Doğrulanamadı' olarak işaretlidir. 'alinti' alanı kaynaktaki özgün cümledir.",
+  "kaynaklar": {
+    "who-2020": {
+      "ad": "Dünya Sağlık Örgütü (WHO): Tobacco: Health benefits of smoking cessation",
+      "kisa": "WHO, 2020",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation",
+      "yayin": "2020-02-25",
+      "erisim": "2026-12-07"
+    },
+    "sb-2024": {
+      "ad": "T.C. Sağlık Bakanlığı: Hayatınız Duman Altında Kalmasın",
+      "kisa": "Sağlık Bakanlığı, 2024",
+      "url": "https://www.saglik.gov.tr/TR-102259/hayatiniz-duman-altinda-kalmasin.html",
+      "yayin": "2024-02-09",
+      "erisim": "2026-12-07"
+    }
+  },
+  "dogrulanamayan_not": "CDC'nin ilgili sayfası 7 Aralık 2026'da otomatik erişime kapalıydı (HTTP 403); bu yüzden CDC kaynak olarak kullanılamadı.",
+  "zaman": [
+    {
+      "dk": 20,
+      "sure": "20 dakika",
+      "metin": "Kalp atış hızı ve kan basıncı düşer.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "Within 20 minutes, your heart rate and blood pressure drop."
+        }
+      ]
+    },
+    {
+      "dk": 480,
+      "sure": "8 saat",
+      "dogrulanamadi": true,
+      "metin": "Doğrulanamadı. WHO ve Sağlık Bakanlığı kaynaklarında 8. saat için ayrı bir bilgi yok.",
+      "kaynak": []
+    },
+    {
+      "dk": 720,
+      "sure": "12 saat",
+      "metin": "Kandaki karbon monoksit düzeyi normale iner.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "12 hours, the carbon monoxide level in your blood drops to normal."
+        }
+      ]
+    },
+    {
+      "dk": 1440,
+      "sure": "İlk gün",
+      "metin": "Yüksek kalp atış hızı normale döner, kan basıncı düşer, kandaki karbon monoksit normale döner; tat ve koku alma duyuları gelişir.",
+      "kaynak": [
+        {
+          "id": "sb-2024",
+          "alinti": "İlk sigara bırakma gününden itibaren yüksek kalp atış hızı normale döner, kan basıncı düşer, kan dolaşımındaki karbon monoksit seviyesini normale döner, tat ve koku alma duyuları gelişir."
+        }
+      ]
+    },
+    {
+      "dk": 2880,
+      "sure": "48 saat",
+      "dogrulanamadi": true,
+      "metin": "Doğrulanamadı. WHO ve Sağlık Bakanlığı kaynaklarında 48. saat için ayrı bir bilgi yok.",
+      "kaynak": []
+    },
+    {
+      "dk": 20160,
+      "sure": "2–12 hafta",
+      "metin": "Dolaşım düzelir, akciğer fonksiyonu artar. Sağlık Bakanlığı bu dönemde öksürüğün ve nefes darlığının da azaldığını belirtir.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "2-12 weeks, your circulation improves and your lung function increases."
+        },
+        {
+          "id": "sb-2024",
+          "alinti": "2-12 hafta içinde dolaşım düzelir, kanın akışkanlığı artar, el ayak gibi vücudun uç kısımları daha iyi kanlanır, akciğer kapasitesi artar, öksürük ve nefes darlığı azalır, zamanla bağışıklık sistemi güçlenir."
+        }
+      ]
+    },
+    {
+      "dk": 43200,
+      "sure": "1–9 ay",
+      "metin": "Öksürük ve nefes darlığı azalır.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "1-9 months, coughing and shortness of breath decrease."
+        }
+      ]
+    },
+    {
+      "dk": 525600,
+      "sure": "1 yıl",
+      "metin": "Koroner kalp hastalığı riski, sigara içen birininkinin yaklaşık yarısına düşer.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "1 year, your risk of coronary heart disease is about half that of a smoker's."
+        },
+        {
+          "id": "sb-2024",
+          "alinti": "1 yıl sonra akciğerler daha sağlıklı hâle gelir. Koroner kalp hastalığı riski, sigara içen birininkinin yaklaşık yarısına kadar düşer."
+        }
+      ]
+    },
+    {
+      "dk": 2628000,
+      "sure": "5 yıl",
+      "metin": "İnme ve kalp krizi riski azalır. WHO'ya göre inme riski, bıraktıktan 5 ila 15 yıl sonra hiç içmemiş birininkine iner.",
+      "kaynak": [
+        {
+          "id": "sb-2024",
+          "alinti": "5 yıl sonra inme riski ve kalp krizi riski azalır ve bu riskler zamanla azalmaya devam eder."
+        },
+        {
+          "id": "who-2020",
+          "alinti": "5 years, your stroke risk is reduced to that of a nonsmoker 5 to 15 years after quitting."
+        }
+      ]
+    },
+    {
+      "dk": 5256000,
+      "sure": "10 yıl",
+      "metin": "Akciğer kanseri riski, sigara içen birininkinin yaklaşık yarısına düşer; ağız, gırtlak, yemek borusu, mesane, serviks ve pankreas kanseri riski azalır.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "10 years, your risk of lung cancer falls to about half that of a smoker and your risk of cancer of the mouth, throat, esophagus, bladder, cervix, and pancreas decreases."
+        },
+        {
+          "id": "sb-2024",
+          "alinti": "10 yıl sonra akciğer kanseri riski sigara içen birinin yarısı kadar olur ve ağız, gırtlak, yemek borusu, mesane, serviks ve pankreas kanseri riski azalır."
+        }
+      ]
+    },
+    {
+      "dk": 7884000,
+      "sure": "15 yıl",
+      "metin": "Koroner kalp hastalığı riski, hiç sigara içmemiş birininkiyle aynı düzeye iner.",
+      "kaynak": [
+        {
+          "id": "who-2020",
+          "alinti": "15 years, the risk of coronary heart disease is that of a nonsmoker's."
+        },
+        {
+          "id": "sb-2024",
+          "alinti": "15 yıl sonra koroner kalp hastalığı riski hiç sigara içmemiş birinin riski ile aynı seviyeye iner."
+        }
+      ]
+    }
+  ]
+}

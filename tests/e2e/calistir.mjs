@@ -359,6 +359,24 @@ async function ana() {
     await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
   });
 
+  await adim("destek sayfası (internetsiz): sağlık zaman çizelgesi, kaynak bağlantıları", async () => {
+    await s.click('.altmenu a[data-sekme="destek"]');
+    await s.waitForSelector('[data-sayfa="destek"]:not([hidden]) .zc-liste');
+    await yatayKaydirmaYok(s, "destek");
+    await dokunmaAlani(s, "destek");
+    assert.match(await s.locator("#zc-gecen").innerText(), /\d+ (dk|sa)/);
+    const ilk = s.locator(".zc[data-dk]").first();
+    assert.match(await ilk.innerText(), /20 DAKİKA|20 dakika/i);
+    assert.match(await ilk.locator(".zc-durum").innerText(), /kaldı|Geçti/);
+    assert.equal(await s.locator(".zc.dogrulanamadi").count(), 2);
+    assert.equal(await s.locator(".zc.dogrulanamadi .zc-durum").count(), 0);
+    const linkler = await s.locator(".zc-kaynak a").evaluateAll((as) => as.map((a) => a.href));
+    assert.ok(linkler.length >= 9 && linkler.every((h) => /^https:\/\/www\.(who\.int|saglik\.gov\.tr)\//.test(h)), JSON.stringify(linkler));
+    await s.screenshot({ path: CIKTI + "12-destek.png", fullPage: true });
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+  });
+
   await adim("koyu tema", async () => {
     await s.click('input[name="set-tema"][value="koyu"]', { force: true });
     await s.goto(ADRES + "#/sayac");
