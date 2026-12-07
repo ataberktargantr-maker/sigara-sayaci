@@ -1,0 +1,25 @@
+{
+  "cfg": {
+    "v": 1,
+    "brands": [
+      { "id": "ornek-agir", "name": "Örnek ağır", "type": "agir", "limit": 8 },
+      { "id": "ornek-hafif", "name": "Örnek hafif", "type": "hafif", "limit": 12 },
+      { "id": "btest1", "name": "Deneme Marka", "type": "ultra", "limit": 14 }
+    ],
+    "active": "btest1",
+    "warnAt": 3,
+    "dayStart": 4,
+    "sound": false
+  },
+  "days": {
+    "2026-11-30": {
+      "a1": { "t": 1796025600000, "b": "ornek-agir", "n": "Örnek ağır", "l": 8 },
+      "a2": { "t": 1796029200000, "b": "ornek-agir", "n": "Örnek ağır", "l": 8 },
+      "a3": null
+    },
+    "2026-12-01": {
+      "b1": { "t": 1796112000000, "b": "btest1", "n": "Deneme Marka", "l": 14 },
+      "b2": { "t": "bozuk", "b": "btest1" }
+    }
+  }
+}

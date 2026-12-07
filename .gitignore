@@ -1,0 +1,9 @@
+# Kişisel veriler depoya girmez: uygulamadan alınan yedekler ve CSV dışa aktarımları
+/sigara-sayaci-yedek-*.json
+/*.csv
+*.yedek.json
+
+node_modules/
+tests/e2e/ciktilar/
+.lighthouse/
+.DS_Store
