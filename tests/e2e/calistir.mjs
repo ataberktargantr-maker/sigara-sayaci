@@ -7,7 +7,8 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { baslat } from "./sunucu.mjs";
-import { SEMA } from "../../js/core/yedek.js";
+import { SEMA, yedekCoz } from "../../js/core/yedek.js";
+import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -333,6 +334,42 @@ async function ana() {
       q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").count(); c.onsuccess = () => r(c.result); };
     }));
     assert.equal(toplam, 12);
+  });
+
+  await adim("yedek al: JSON indiriliyor, geri okunuyor; CSV Excel biçiminde", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-act="yedek-json"]');
+    assert.match(await s.locator("#son-yedek").innerText(), /henüz yedek alınmadı/);
+    const [indirme] = await Promise.all([s.waitForEvent("download"), s.click('[data-act="yedek-json"]')]);
+    assert.match(indirme.suggestedFilename(), /^sigara-sayaci-yedek-\d{4}-\d{2}-\d{2}\.json$/);
+    const metin = readFileSync(await indirme.path(), "utf8");
+    const g = yedekCoz(metin);
+    assert.equal(JSON.parse(metin).sema, SEMA);
+    const [kayit, istek] = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => {
+        const tx = q.result.transaction(["kayitlar", "istekler"]);
+        const a = tx.objectStore("kayitlar").count(), b = tx.objectStore("istekler").count();
+        tx.oncomplete = () => { q.result.close(); r([a.result, b.result]); };
+      };
+    }));
+    assert.equal(g.kayitlar.length, kayit);
+    assert.equal(g.istekler.length, istek);
+    assert.equal(g.atlanan, 0);
+    assert.match(await s.locator("#son-yedek").innerText(), /^Son yedek: \d{2}\.\d{2}\.\d{4}\.$/);
+    const [csvIndirme] = await Promise.all([s.waitForEvent("download"), s.click('[data-act="yedek-csv"]')]);
+    assert.match(csvIndirme.suggestedFilename(), /\.csv$/);
+    const csv = readFileSync(await csvIndirme.path(), "utf8");
+    assert.ok(csv.startsWith("\uFEFFTür;Tarih;Saat;Sayılan gün;Marka;Günlük limit;Sigara başı (TL);Neden\r\n"));
+    assert.equal(csv.trimEnd().split("\r\n").length, 1 + kayit + istek);
+    assert.match(csv, /\r\nİstek \(içilmedi\);/);
+    // aynı yedeği geri yüklemek hiçbir şeyi çoğaltmaz
+    await s.click('[data-act="ice-aktar"]');
+    await s.setInputFiles("#ia-dosya", { name: "yedek.json", mimeType: "application/json", buffer: Buffer.from(metin) });
+    await s.waitForSelector(".onizleme");
+    assert.match(await s.locator(".onizleme").innerText(), /Bu uygulamanın yedeği/);
+    await s.click('[data-act="ia-birlestir"]');
+    assert.match(await s.locator("#toast-msg").innerText(), /^0 kayıt eklendi/);
   });
 
   await adim("istatistik sayfası: grafikler, dokunarak okuma, dönem seçimi, 360 px", async () => {

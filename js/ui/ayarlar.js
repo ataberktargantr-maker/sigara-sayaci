@@ -5,7 +5,8 @@ import { TURLER, tamSayi, ADET_VARSAYILAN, ARALIKLAR } from "../core/ayarlar.js"
 import { paraOku, sigaraBasi } from "../core/para.js";
 import { planLimiti, planAdimlari, planHaftasi, hedefGunu } from "../core/plan.js";
 import { pad } from "../core/limit.js";
-import { yedekCoz } from "../core/yedek.js";
+import { yedekCoz, yedekOlustur } from "../core/yedek.js";
+import { csvOlustur, yedekDosyaAdi, csvDosyaAdi } from "../core/disa.js";
 import * as depo from "../store.js";
 import { SURUM } from "../surum.js";
 import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni, kisaTarih } from "./ortak.js";
@@ -81,8 +82,13 @@ function ayarlarHTML() {
       '<fieldset class="fs"><legend class="fl">Tema</legend><div class="seg seg3">' + temalar + "</div></fieldset>" +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Yedek</h2>' +
-      '<p class="hint">Kayıtların yalnızca bu cihazda durur. Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
+      '<p class="hint">Kayıtların yalnızca bu cihazda durur. Telefon değiştirirken ya da tarayıcı verileri silinirse diye ara sıra yedek al; dosyayı nereye kaydedeceğini sen seçersin. ' +
+        '<span id="son-yedek">' + sonYedekMetni() + "</span></p>" +
+      '<div class="row2 yedek-btn"><button class="btn primary" type="button" data-act="yedek-json">Yedek al (JSON)</button>' +
+        '<button class="btn" type="button" data-act="yedek-csv">Excel için CSV</button></div>' +
+      '<p class="hint">JSON yedeği bu uygulamaya geri yüklenir. CSV yalnızca tabloda incelemek içindir, geri yüklenmez.</p>' +
       '<button class="btn" type="button" data-act="ice-aktar">Yedekten geri yükle</button>' +
+      '<p class="hint">Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Uygulama</h2>' +
       '<a class="setrow link" href="#/kurulum"><div><b>Telefona kur</b><small>Android ve iPhone için adımlar</small></div><span aria-hidden="true">›</span></a>' +
@@ -179,6 +185,61 @@ function markaKaydet() {
   });
   toast(d.id ? "Marka güncellendi" : ad + " eklendi ve seçildi", "info");
   modalKapat();
+}
+
+// ---------- dışa aktarma ----------
+const SON_YEDEK = "sigara-sayaci-son-yedek";
+
+function sonYedekMetni() {
+  let v = null;
+  try { v = localStorage.getItem(SON_YEDEK); } catch (e) {}
+  if (!v) return "Bu cihazda henüz yedek alınmadı.";
+  const d = new Date(v);
+  return "Son yedek: " + pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + ".";
+}
+
+/** iPhone/iPad: indirilen dosya ana ekran uygulamasında kaybolabildiği için paylaşım menüsü ("Dosyalar'a Kaydet") kullanılır. */
+function iosMu() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function indir(ad, metin, tur) {
+  const url = URL.createObjectURL(new Blob([metin], { type: tur }));
+  const a = document.createElement("a");
+  a.href = url; a.download = ad; a.hidden = true;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/** Dosyayı kaydeder: iPhone'da paylaşım menüsüyle, diğerlerinde indirerek. "iptal" | "tamam" döner. */
+async function disaVer(ad, metin, tur) {
+  if (iosMu() && navigator.canShare && typeof File === "function") {
+    const dosya = new File([metin], ad, { type: tur });
+    if (navigator.canShare({ files: [dosya] })) {
+      try { await navigator.share({ files: [dosya], title: ad }); return "tamam"; }
+      catch (e) { if (e && e.name === "AbortError") return "iptal"; }
+    }
+  }
+  indir(ad, metin, tur);
+  return "tamam";
+}
+
+async function yedekAl(tur) {
+  const veri = { ayarlar: D.cfg, kayitlar: D.kayitlar, istekler: D.istekler };
+  let sonuc;
+  if (tur === "json") {
+    sonuc = await disaVer(yedekDosyaAdi(), JSON.stringify(yedekOlustur(veri), null, 1), "application/json");
+    if (sonuc === "tamam") {
+      try { localStorage.setItem(SON_YEDEK, new Date().toISOString()); } catch (e) {}
+      const el = $("#son-yedek"); if (el) el.textContent = sonYedekMetni();
+      toast("Yedek hazır · " + D.kayitlar.length + " kayıt", "info");
+    }
+  } else {
+    sonuc = await disaVer(csvDosyaAdi(), csvOlustur(veri), "text/csv;charset=utf-8");
+    if (sonuc === "tamam") toast("CSV hazır · Excel ya da Google E-Tablolar'da açılır", "info");
+  }
 }
 
 // ---------- azaltma planı ----------
@@ -332,6 +393,7 @@ export function ayarlarKur() {
     if (act === "warn-dec") { ayarGuncelle((c) => { c.warnAt = Math.max(0, c.warnAt - 1); }); return; }
     if (act === "warn-inc") { ayarGuncelle((c) => { c.warnAt = Math.min(5, c.warnAt + 1); }); return; }
     if (act === "plan-ac") { planFormuAc(); return; }
+    if (act === "yedek-json" || act === "yedek-csv") { yedekAl(act === "yedek-json" ? "json" : "csv"); return; }
     if (act === "ice-aktar") { iceAktarAc(); }
   });
   sayfa.addEventListener("change", (ev) => {
