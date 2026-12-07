@@ -172,6 +172,20 @@ async function ana() {
     await s.waitForTimeout(250);
   });
 
+  await adim("'İstek geldi, içmedim' sayılıyor, geri alınabiliyor, sayacı değiştirmiyor", async () => {
+    const once = await sayi(s);
+    await s.click("#istek");
+    await s.click("#istek");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 2 kez");
+    assert.match(await s.locator("#toast-msg").innerText(), /bugün 2\. kez direndin/);
+    await s.click("#toast-act");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
+    assert.equal(await sayi(s), once);
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
+  });
+
   await adim("son sigarayı geri alma ve silmeyi geri alma", async () => {
     await s.click("#undo");
     assert.equal(await sayi(s), "3");

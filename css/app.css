@@ -339,3 +339,9 @@ html.plan-var .plan-satir{display:flex}
 .neden-secenek{display:flex;flex-wrap:wrap;gap:8px;padding-right:8px}
 .neden-secenek .chip{font-weight:600}
 .log .etiket{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+
+/* istek geldi, içmedim */
+.istek{min-height:56px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--ok) 55%,var(--line));background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;font-weight:700;font-size:16px;text-align:left}
+.istek:active:not(:disabled){transform:scale(.99)}
+.istek-ad::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:10px;vertical-align:1px}
+.istek-say{color:var(--ok);font-size:14px;font-weight:700;white-space:nowrap}

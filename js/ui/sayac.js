@@ -1,6 +1,6 @@
 // Ana ekran: yanan sigara göstergesi, sayaç, + düğmesi, geri alma, son 7 gün ve bugünün listesi.
 
-import { D, bugun, durumu, etkin, limitOf, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, kayitGuncelle, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani } from "../durum.js";
+import { D, bugun, durumu, etkin, limitOf, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, kayitGuncelle, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani, istekEkle, istekKaldir, istekSayisi } from "../durum.js";
 import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
 import { TURLER, ornekMi } from "../core/ayarlar.js";
 import { sigaraBasi, harcama, birikim } from "../core/para.js";
@@ -84,6 +84,9 @@ export function sayacCiz() {
   $("#add-title").textContent = D.hazir ? "Sigara içtim" : "Yükleniyor…";
   $("#add-brand").textContent = b.name + " · " + TURLER[b.type].label + " · limit " + s.L;
   $("#undo").disabled = s.count === 0 || !islemYapilabilir();
+  const ist = istekSayisi(today);
+  $("#istek").disabled = !islemYapilabilir();
+  $("#istek-say").textContent = ist ? "Bugün " + ist + " kez" : "";
 
   nedenCiz(now);
   grafikCiz();
@@ -254,6 +257,18 @@ function sonuGeriAl() {
   if (e) kaldir(e, false);
 }
 
+function istekTiklandi() {
+  if (!islemYapilabilir()) return;
+  const e = { id: yeniId(), t: Date.now(), gun: bugun() };
+  istekEkle(e);
+  bildir();
+  const n = istekSayisi(e.gun);
+  toast("İçmedin · bugün " + n + ". kez direndin", "info", {
+    label: "Geri al",
+    fn: () => { istekKaldir(e.id); bildir(); }
+  });
+}
+
 function zipla() {
   const n = $("#cnt");
   n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump");
@@ -286,6 +301,7 @@ function asimOnayi(s) {
 export function sayacKur() {
   $("#add").addEventListener("click", ekleTiklandi);
   $("#undo").addEventListener("click", sonuGeriAl);
+  $("#istek").addEventListener("click", istekTiklandi);
   $("#chips").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");
     if (!b || !D.hazir) return;

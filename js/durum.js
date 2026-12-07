@@ -82,6 +82,23 @@ export function kayitEkle(e) {
   depo.kayitYaz(e);
 }
 
+/** "İstek geldi, içmedim" kayıtları: {id, t, gun} */
+export function istekEkle(e) {
+  if (!D.cfgKayitli) ayarKaydet();
+  D.istekler.push(e);
+  D.istekler.sort((a, b) => a.t - b.t);
+  depo.istekYaz(e);
+}
+export function istekKaldir(id) {
+  D.istekler = D.istekler.filter((e) => e.id !== id);
+  depo.istekSil(id);
+}
+export function istekSayisi(gun) {
+  let n = 0;
+  for (const e of D.istekler) if (e.gun === gun) n++;
+  return n;
+}
+
 /** Kaydın bir alanını değiştirir (örn. etiket). */
 export function kayitGuncelle(id, degisiklik) {
   const e = D.kayitlar.find((x) => x.id === id);
