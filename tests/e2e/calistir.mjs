@@ -1,0 +1,310 @@
+// Uçtan uca denetim (Chromium, 360 px telefon görünümü):
+// kurulabilirlik, internetsiz açılış ve sayım, yatay kaydırma, limit uyarıları,
+// yedekten geri yükleme, eski verinin taşınması, localStorage yedeği ve güncelleme akışı.
+// Çalıştırma: npm run test:e2e   (ekran görüntüleri tests/e2e/ciktilar/ altına yazılır)
+import { createRequire } from "node:module";
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import assert from "node:assert/strict";
+import { baslat } from "./sunucu.mjs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+
+const CIKTI = fileURLToPath(new URL("./ciktilar/", import.meta.url));
+const FIXTURE = fileURLToPath(new URL("../fixtures/sema-0-localstorage.json", import.meta.url));
+mkdirSync(CIKTI, { recursive: true });
+
+const GENISLIK = 360;
+const ANDROID_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+
+let gecen = 0;
+const hatalar = [];
+async function adim(ad, fn) {
+  try { await fn(); gecen++; console.log("  ✓ " + ad); }
+  catch (e) { hatalar.push(ad); console.log("  ✗ " + ad + "\n    " + (e && e.message ? e.message.split("\n").slice(0, 4).join("\n    ") : e)); }
+}
+
+async function yatayKaydirmaYok(sayfa, ne) {
+  const r = await sayfa.evaluate(() => ({
+    doc: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    w: window.innerWidth
+  }));
+  assert.ok(r.doc <= r.w && r.body <= r.w, ne + ": yatay taşma " + JSON.stringify(r));
+}
+
+async function swHazir(sayfa) {
+  await sayfa.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }));
+    }
+  });
+}
+
+async function dokunmaAlani(sayfa, ne) {
+  // Görünen her dokunulabilir öğe en az 44×44 px; etiketin içindeki giriş, etiketin boyutunu kullanır.
+  const kucuk = await sayfa.evaluate(() => Array.from(document.querySelectorAll("button, a, input, select, summary, textarea"))
+    .filter((el) => el.offsetParent !== null || el.closest(".modal:not([hidden])"))
+    .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+    .map((el) => {
+      const hedef = (el.tagName === "INPUT" && el.closest("label")) || el;
+      const r = hedef.getBoundingClientRect();
+      return { t: (el.innerText || el.getAttribute("aria-label") || el.id || el.tagName).slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) };
+    })
+    .filter((r) => r.w < 44 || r.h < 44));
+  assert.deepEqual(kucuk, [], ne + ": " + JSON.stringify(kucuk));
+}
+
+const sayi = (sayfa) => sayfa.locator("#cnt").innerText();
+
+async function ekle(sayfa, n = 1) {
+  for (let i = 0; i < n; i++) {
+    await sayfa.click("#add");
+    await sayfa.waitForTimeout(60);
+  }
+}
+
+async function ana() {
+  const { sunucu, durum, port } = await baslat(0, "test-1");
+  const ADRES = "http://127.0.0.1:" + port + "/sigara-sayaci/";
+  const tarayici = await chromium.launch();
+  const ayar = { viewport: { width: GENISLIK, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: ANDROID_UA, locale: "tr-TR", timezoneId: "Europe/Istanbul" };
+
+  console.log("Android görünümü, IndexedDB");
+  const bag = await tarayici.newContext(ayar);
+  const s = await bag.newPage();
+  const konsol = [];
+  s.on("console", (m) => { if (m.type() === "error") konsol.push(m.text()); });
+  s.on("pageerror", (e) => konsol.push(String(e)));
+
+  await adim("ilk açılış, service worker sayfayı yönetiyor", async () => {
+    await s.goto(ADRES);
+    await s.waitForSelector("#add:not([disabled])");
+    await swHazir(s);
+    assert.equal(await s.locator("#add-title").innerText(), "Sigara içtim");
+    assert.match(await s.locator("#status").innerText(), /yalnızca bu cihazda/);
+  });
+
+  await adim("manifest okunuyor ve ikonlar erişilebilir", async () => {
+    const m = await s.evaluate(async () => {
+      const href = document.querySelector('link[rel="manifest"]').href;
+      const j = await (await fetch(href)).json();
+      const ok = await Promise.all(j.icons.map(async (i) => (await fetch(new URL(i.src, href))).ok));
+      return { j, ok };
+    });
+    assert.equal(m.j.display, "standalone");
+    assert.ok(m.ok.every(Boolean));
+  });
+
+  await adim("360 px: sayaç sayfasında yatay kaydırma yok", async () => {
+    await yatayKaydirmaYok(s, "sayaç");
+    await s.screenshot({ path: CIKTI + "01-sayac-bos.png" });
+  });
+
+  await adim("dokunma alanları en az 44 px (sayaç)", async () => { await dokunmaAlani(s, "sayaç"); });
+
+  await adim("sayım ve sayfa yenilenince kayıtların kalması", async () => {
+    await ekle(s, 3);
+    assert.equal(await sayi(s), "3");
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(s), "3");
+    assert.equal(await s.locator("#log li").count(), 3);
+  });
+
+  await adim("uçak modu: uygulama açılıyor, sayım yapılıyor, kayıt kalıcı", async () => {
+    await bag.setOffline(true);
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(s), "3");
+    await ekle(s, 1);
+    assert.equal(await sayi(s), "4");
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(s), "4");
+    const fontlar = await s.evaluate(async () => { await document.fonts.ready; return document.fonts.check("900 40px 'Sofia Sans Extra Condensed'") && document.fonts.check("16px 'Instrument Sans'"); });
+    assert.ok(fontlar, "fontlar çevrimdışı yüklenmedi");
+  });
+
+  await adim("son sigarayı geri alma ve silmeyi geri alma", async () => {
+    await s.click("#undo");
+    assert.equal(await sayi(s), "3");
+    await s.click("#toast-act");
+    assert.equal(await sayi(s), "4");
+    await s.waitForTimeout(250);
+  });
+
+  await adim("son 2 hak: sarı uyarı", async () => {
+    await ekle(s, 2);                   // 6/8
+    assert.equal(await s.locator("#pill").innerText(), "Son 2 hakkın kaldı");
+    assert.equal(await s.locator("#toast").getAttribute("data-tone"), "warn");
+    await s.screenshot({ path: CIKTI + "02-sayac-uyari.png" });
+  });
+
+  await adim("limit dolunca paket uyarısı gibi etiket açılıyor", async () => {
+    await ekle(s, 2);                   // 8/8
+    await s.waitForSelector(".labelbox");
+    assert.match(await s.locator("#dlg-title").innerText(), /Günlük limitine ulaştın/);
+    await yatayKaydirmaYok(s, "limit etiketi");
+    await dokunmaAlani(s, "limit etiketi");
+    await s.screenshot({ path: CIKTI + "03-limit-etiketi.png" });
+    await s.click('[data-act="ok"]');
+  });
+
+  await adim("limit doluyken + : 'Yine de ekle' onayı, aşım gösterimi", async () => {
+    await s.click("#add");
+    await s.waitForSelector(".labelbox");
+    assert.match(await s.locator("#dlg-title").innerText(), /Limitin doldu/);
+    await s.click('[data-act="force-add"]');
+    assert.equal(await sayi(s), "9");
+    assert.equal(await s.locator("#pill").innerText(), "Limit aşıldı · +1");
+    await s.waitForTimeout(300);
+    await s.screenshot({ path: CIKTI + "04-limit-asildi.png" });
+  });
+
+  await adim("ayarlar sayfası, marka formu ve kurulum sayfası 360 px'e sığıyor", async () => {
+    await s.click('.altmenu a[data-sekme="ayarlar"]');
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+    await yatayKaydirmaYok(s, "ayarlar");
+    await dokunmaAlani(s, "ayarlar");
+    await s.screenshot({ path: CIKTI + "05-ayarlar.png", fullPage: true });
+    await s.click('[data-act="new-brand"]');
+    await s.waitForSelector("#bf");
+    await yatayKaydirmaYok(s, "marka formu");
+    await dokunmaAlani(s, "marka formu");
+    await s.fill("#bf-name", "Deneme Ultra");
+    await s.click('input[name="bf-type"][value="ultra"]', { force: true });
+    assert.equal(await s.locator("#bf-limit").innerText(), "14");
+    await s.click('[data-act="lim-dec"]');
+    await s.screenshot({ path: CIKTI + "06-marka-formu.png" });
+    await s.click('#bf button[type="submit"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+    assert.match(await s.locator(".brow.on").innerText(), /Deneme Ultra/);
+    await s.goto(ADRES + "#/kurulum");
+    await s.waitForSelector('[data-sayfa="kurulum"]:not([hidden])');
+    await yatayKaydirmaYok(s, "kurulum");
+    await dokunmaAlani(s, "kurulum");
+    assert.ok(await s.locator("#kur-android.bu-cihaz").count() === 1, "Android kartı öne çıkmadı");
+    await s.screenshot({ path: CIKTI + "07-kurulum.png", fullPage: true });
+  });
+
+  await adim("karışık marka: yeni seçili marka 13 limitli, kalan hak orana göre", async () => {
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    // 9 ağır (9/8 = %113 hak) ; seçili marka 13'lük → aşım 0,125 × 13 ≈ 2 sigara
+    assert.match(await s.locator("#of").innerText(), /^%113$/);
+    assert.equal(await s.locator("#mixnote").isVisible(), true);
+    assert.equal(await s.locator("#pill").innerText(), "Limit aşıldı · +2");
+  });
+
+  await adim("eski sürüm yedeğini birleştirme (şema 0)", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="ice-aktar"]');
+    await s.setInputFiles("#ia-dosya", FIXTURE);
+    await s.waitForSelector(".onizleme");
+    assert.match(await s.locator(".onizleme").innerText(), /3 kayıt/);
+    assert.match(await s.locator(".onizleme").innerText(), /Eski tarayıcı sürümü/);
+    await yatayKaydirmaYok(s, "içe aktarma");
+    await s.click(".yapistir summary");
+    await dokunmaAlani(s, "içe aktarma");
+    await s.screenshot({ path: CIKTI + "08-ice-aktarma.png" });
+    await s.click('[data-act="ia-birlestir"]');
+    assert.match(await s.locator("#toast-msg").innerText(), /3 kayıt eklendi · 1 marka/);
+    const toplam = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").count(); c.onsuccess = () => r(c.result); };
+    }));
+    assert.equal(toplam, 12);
+  });
+
+  await adim("koyu tema", async () => {
+    await s.click('input[name="set-tema"][value="koyu"]', { force: true });
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.evaluate(() => document.documentElement.dataset.theme), "dark");
+    await s.screenshot({ path: CIKTI + "09-koyu-tema.png" });
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('input[name="set-tema"][value="sistem"]', { force: true });
+  });
+
+  await adim("yeni sürüm: 'Yeni sürüm hazır' çıkıyor, yenileyince kayıtlar duruyor", async () => {
+    await bag.setOffline(false);
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    const once = await sayi(s);
+    durum.surum = "test-2";
+    await s.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
+    await s.waitForSelector("#guncelleme:not([hidden])", { timeout: 15000 });
+    await s.screenshot({ path: CIKTI + "10-yeni-surum.png" });
+    await Promise.all([s.waitForEvent("load", { timeout: 15000 }), s.click("#guncelleme-btn")]);
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(s), once);
+    const surum = await s.evaluate(() => new Promise((r) => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = (e) => r(e.data);
+      navigator.serviceWorker.controller.postMessage({ tip: "SURUM" }, [ch.port2]);
+    }));
+    assert.equal(surum, "test-2");
+    const onbellekler = await s.evaluate(() => caches.keys());
+    assert.deepEqual(onbellekler, ["sigara-sayaci-test-2"]);
+  });
+
+  await adim("konsolda hata yok", async () => { assert.deepEqual(konsol, []); });
+  await bag.close();
+
+  console.log("iPhone görünümü");
+  const ibag = await tarayici.newContext(Object.assign({}, ayar, { userAgent: IPHONE_UA, viewport: { width: 375, height: 812 } }));
+  const i = await ibag.newPage();
+  await adim("iPhone'da kurulum sayfası Safari adımlarını öne alıyor", async () => {
+    await i.goto(ADRES + "#/kurulum");
+    await i.waitForSelector('[data-sayfa="kurulum"]:not([hidden])');
+    assert.equal(await i.evaluate(() => document.querySelector("#kur-adimlar").firstElementChild.id), "kur-ios");
+    assert.equal(await i.locator("#kur-ios.bu-cihaz").count(), 1);
+  });
+  await ibag.close();
+
+  console.log("Eski sürümden otomatik taşıma ve localStorage yedeği");
+  const lbag = await tarayici.newContext(ayar);
+  const fixtureMetni = (await import("node:fs")).readFileSync(FIXTURE, "utf8");
+  await lbag.addInitScript((veri) => {
+    if (!sessionStorage.getItem("kuruldu")) { sessionStorage.setItem("kuruldu", "1"); localStorage.setItem("sigara-sayaci-v1", veri); }
+  }, fixtureMetni);
+  const l = await lbag.newPage();
+  await adim("aynı adreste eski sürümün kayıtları açılışta taşınıyor", async () => {
+    await l.goto(ADRES);
+    await l.waitForSelector("#add:not([disabled])");
+    assert.match(await l.locator("#toast-msg").innerText(), /3 eski kayıt bu uygulamaya taşındı/);
+    const kalan = await l.evaluate(() => [localStorage.getItem("sigara-sayaci-v1"), !!localStorage.getItem("sigara-sayaci-v1-tasindi")]);
+    assert.deepEqual(kalan, [null, true]);
+    await l.reload();
+    await l.waitForSelector("#add:not([disabled])");
+    assert.equal(await l.locator("#toast").isVisible(), false); // ikinci kez taşınmaz
+  });
+  await lbag.close();
+
+  const nbag = await tarayici.newContext(ayar);
+  await nbag.addInitScript(() => { Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); });
+  const n = await nbag.newPage();
+  await adim("IndexedDB yoksa localStorage'a kaydediyor", async () => {
+    await n.goto(ADRES);
+    await n.waitForSelector("#add:not([disabled])");
+    await ekle(n, 2);
+    await n.reload();
+    await n.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(n), "2");
+    const raw = await n.evaluate(() => JSON.parse(localStorage.getItem("sigara-sayaci-veri")));
+    assert.equal(raw.sema, 1);
+    assert.equal(raw.kayitlar.length, 2);
+  });
+  await nbag.close();
+
+  await tarayici.close();
+  sunucu.close();
+  console.log("\n" + gecen + " adım geçti, " + hatalar.length + " adım başarısız");
+  if (hatalar.length) process.exit(1);
+}
+
+ana().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,293 @@
+// Ayarlar sayfası: markalar, uyarılar, gün başlangıcı, tema, yedekten geri yükleme, uygulama bilgisi.
+
+import { D, ayarGuncelle, iceAktar } from "../durum.js";
+import { TURLER, tamSayi } from "../core/ayarlar.js";
+import { pad } from "../core/limit.js";
+import { yedekCoz } from "../core/yedek.js";
+import * as depo from "../store.js";
+import { SURUM } from "../surum.js";
+import { $, esc, toast, modalAc, modalKapat, modal } from "./ortak.js";
+
+let duzenlenen = null;     // marka formundaki taslak
+let gelenYedek = null;     // içe aktarma önizlemesi
+let uzerineOnay = false;
+let kalici = null;
+
+const TEMA_ADI = { sistem: "Sistem", acik: "Açık", koyu: "Koyu" };
+
+function ayarlarHTML() {
+  const cfg = D.cfg;
+  const satirlar = cfg.brands.map((b) => {
+    const on = b.id === cfg.active;
+    return '<li class="brow' + (on ? " on" : "") + '">' +
+      '<button class="brow-main" type="button" data-act="activate" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
+        '<span class="radio" aria-hidden="true"></span>' +
+        '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + "</small></span>" +
+        '<span class="brow-lim"><b>' + b.limit + "</b><small>/gün</small></span>" +
+      "</button>" +
+      '<button class="icon-btn" type="button" data-act="edit" data-id="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' markasını düzenle">Düzenle</button>' +
+    "</li>";
+  }).join("");
+  const saatler = [0, 1, 2, 3, 4, 5, 6].map((h) =>
+    '<option value="' + h + '"' + (cfg.dayStart === h ? " selected" : "") + ">" + pad(h) + ":00</option>").join("");
+  const temalar = Object.keys(TEMA_ADI).map((k) =>
+    '<label class="seg-opt"><input type="radio" name="set-tema" value="' + k + '"' + (cfg.tema === k ? " checked" : "") + "><span>" + TEMA_ADI[k] + "</span></label>").join("");
+
+  const depoMetni = D.mod === "idb" ? "Bu cihazda (IndexedDB)"
+    : D.mod === "local" ? "Bu cihazda (localStorage)"
+    : "Kalıcı değil: bu tarayıcı kayıt tutmuyor";
+  const kaliciMetni = kalici === null ? "" : (kalici ? " · kalıcı depolama izni var" : " · kalıcı depolama izni yok");
+  const surum = SURUM.indexOf("__") === 0 ? "geliştirme" : SURUM;
+
+  return "" +
+    '<section class="sec"><h2 class="sec-h">Markalar</h2>' +
+      '<p class="hint">Seçtiğin marka, + düğmesiyle kaydedilir ve kalan hakkın onun limitine göre hesaplanır.</p>' +
+      '<ul class="brows">' + satirlar + "</ul>" +
+      '<button class="wide" type="button" data-act="new-brand">+ Marka ekle</button>' +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Uyarılar</h2>' +
+      '<div class="setrow"><div><b>Önceden uyar</b><small>' + (cfg.warnAt ? "Son " + cfg.warnAt + " hak kalınca sarı uyarı" : "Kapalı, yalnızca limitte uyarır") + "</small></div>" +
+        '<div class="stepper"><button type="button" data-act="warn-dec" aria-label="Önceden uyarıyı azalt">−</button><output aria-live="polite">' + cfg.warnAt + '</output><button type="button" data-act="warn-inc" aria-label="Önceden uyarıyı artır">+</button></div></div>' +
+      '<label class="setrow" for="set-sound"><div><b>Ses ve titreşim</b><small>Uyarılarda kısa ses, destekleyen telefonlarda titreşim</small></div>' +
+        '<input type="checkbox" id="set-sound" class="switch"' + (cfg.sound ? " checked" : "") + "></label>" +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Gün</h2>' +
+      '<label class="setrow" for="set-day"><div><b>Yeni gün başlangıcı</b><small>Gece yarısından sonra içtiklerin önceki güne sayılsın istersen ileri al</small></div>' +
+        '<select id="set-day">' + saatler + "</select></label>" +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Görünüm</h2>' +
+      '<fieldset class="fs"><legend class="fl">Tema</legend><div class="seg seg3">' + temalar + "</div></fieldset>" +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Yedek</h2>' +
+      '<p class="hint">Kayıtların yalnızca bu cihazda durur. Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
+      '<button class="btn" type="button" data-act="ice-aktar">Yedekten geri yükle</button>' +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Uygulama</h2>' +
+      '<a class="setrow link" href="#/kurulum"><div><b>Telefona kur</b><small>Android ve iPhone için adımlar</small></div><span aria-hidden="true">›</span></a>' +
+      '<div class="setrow"><div><b>Kayıtların yeri</b><small id="depo-durum">' + depoMetni + kaliciMetni + "</small></div></div>" +
+      '<div class="setrow"><div><b>Sürüm</b><small>' + esc(surum) + "</small></div></div>" +
+    "</section>";
+}
+
+export function ayarlarCiz() {
+  const kutu = $("#ayarlar-icerik");
+  if (!kutu) return;
+  const a = document.activeElement;
+  let anahtar = null;
+  if (a && kutu.contains(a)) {
+    if (a.id) anahtar = "#" + a.id;
+    else if (a.name && a.type === "radio") anahtar = 'input[name="' + a.name + '"][value="' + a.value + '"]';
+    else if (a.dataset && a.dataset.act) anahtar = '[data-act="' + a.dataset.act + '"]' + (a.dataset.id ? '[data-id="' + CSS.escape(a.dataset.id) + '"]' : "");
+  }
+  kutu.innerHTML = ayarlarHTML();
+  if (anahtar) { try { const f = kutu.querySelector(anahtar); if (f) f.focus(); } catch (e) {} }
+}
+
+// ---------- marka formu ----------
+function markaFormHTML() {
+  const yeni = !duzenlenen.id;
+  const secenekler = Object.keys(TURLER).map((k) =>
+    '<label class="seg-opt"><input type="radio" name="bf-type" value="' + k + '"' + (duzenlenen.type === k ? " checked" : "") + ">" +
+      "<span>" + TURLER[k].label + "<small>öneri " + TURLER[k].def + " / gün</small></span></label>").join("");
+  return "" +
+    '<div class="sheet-head"><h2 id="dlg-title">' + (yeni ? "Yeni marka" : "Markayı düzenle") + '</h2><button class="icon-btn" type="button" data-act="back">Kapat</button></div>' +
+    '<form id="bf" class="bf" novalidate>' +
+      '<label class="fl" for="bf-name">Marka adı</label>' +
+      '<input id="bf-name" class="input" maxlength="40" autocomplete="off" placeholder="Örn. Marlboro Touch" value="' + esc(duzenlenen.name) + '">' +
+      '<p class="err" id="bf-err" hidden>Bir marka adı yaz.</p>' +
+      '<fieldset class="fs"><legend class="fl">Tür</legend><div class="seg">' + secenekler + "</div></fieldset>" +
+      '<div class="fl" id="bf-lim-label" style="margin-top:6px">Günlük limit</div>' +
+      '<div class="stepper big" role="group" aria-labelledby="bf-lim-label"><button type="button" data-act="lim-dec" aria-label="Limiti azalt">−</button><output id="bf-limit" aria-live="polite">' + duzenlenen.limit + '</output><button type="button" data-act="lim-inc" aria-label="Limiti artır">+</button></div>' +
+      '<p class="hint">Tür seçince limit öneriye ayarlanır; sonra istediğin gibi değiştirebilirsin.</p>' +
+      '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div>' +
+      (!yeni && D.cfg.brands.length > 1 ? '<button type="button" class="btn danger" data-act="bf-del" id="bf-del">Markayı sil</button>' : "") +
+    "</form>";
+}
+
+function markaFormuAc(id) {
+  const b = id ? D.cfg.brands.find((x) => x.id === id) : null;
+  duzenlenen = b ? { id: b.id, name: b.name, type: b.type, limit: b.limit, silOnay: false }
+                 : { id: null, name: "", type: "orta", limit: TURLER.orta.def, silOnay: false };
+  modalAc(markaFormHTML(), "sheet", "marka");
+  modal.kapaninca = () => { duzenlenen = null; };
+  if (!b) setTimeout(() => { const n = $("#bf-name"); if (n) n.focus(); }, 60);
+}
+
+function markaKaydet() {
+  const ad = (duzenlenen.name || "").trim();
+  if (!ad) { $("#bf-err").hidden = false; $("#bf-name").focus(); return; }
+  const d = duzenlenen;
+  ayarGuncelle((c) => {
+    if (d.id) {
+      c.brands.forEach((b) => { if (b.id === d.id) { b.name = ad; b.type = d.type; b.limit = d.limit; } });
+    } else {
+      const id = "b" + Date.now().toString(36);
+      c.brands.push({ id, name: ad, type: d.type, limit: d.limit });
+      c.active = id;
+    }
+  });
+  toast(d.id ? "Marka güncellendi" : ad + " eklendi ve seçildi", "info");
+  modalKapat();
+}
+
+// ---------- yedekten geri yükleme ----------
+const tarihGoster = (gun) => { const p = gun.split("-"); return p[2] + "." + p[1] + "." + p[0]; };
+
+function iceAktarHTML() {
+  return "" +
+    '<div class="sheet-head"><h2 id="dlg-title">Yedekten geri yükle</h2><button class="icon-btn" type="button" data-act="ia-kapat">Kapat</button></div>' +
+    '<p class="hint">Bu uygulamadan ya da eski tarayıcı sürümünden alınmış JSON yedeğini seç. Dosya telefonundan dışarı gönderilmez.</p>' +
+    '<label class="btn primary dosya-sec">Dosya seç<input type="file" id="ia-dosya" accept=".json,application/json,text/plain"></label>' +
+    '<details class="yapistir"><summary>Ya da yedek metnini yapıştır</summary>' +
+      '<label class="fl" for="ia-metin">Yedek metni</label>' +
+      '<textarea id="ia-metin" class="input" rows="5" spellcheck="false" autocomplete="off"></textarea>' +
+      '<button class="btn" type="button" data-act="ia-oku">Metni oku</button>' +
+    "</details>" +
+    '<p class="err" id="ia-hata" role="alert" hidden></p>' +
+    '<div id="ia-onizleme" aria-live="polite"></div>';
+}
+
+function onizlemeCiz() {
+  const el = $("#ia-onizleme");
+  if (!el) return;
+  if (!gelenYedek) { el.innerHTML = ""; return; }
+  const g = gelenYedek;
+  const kaynak = g.kaynakSema === 0 ? "Eski tarayıcı sürümü" : "Bu uygulamanın yedeği";
+  const aralik = g.kayitlar.length ? tarihGoster(g.kayitlar[0].gun) + " – " + tarihGoster(g.kayitlar[g.kayitlar.length - 1].gun) : "kayıt yok";
+  el.innerHTML = "" +
+    '<div class="onizleme">' +
+      "<b>" + g.kayitlar.length + " kayıt</b> · " + aralik + "<br>" +
+      (g.ayarlar ? g.ayarlar.brands.length + " marka · " : "") + kaynak +
+      (g.atlanan ? '<br><span class="uyari-metin">' + g.atlanan + " bozuk kayıt atlandı.</span>" : "") +
+      "<br>Cihazda şu an " + D.kayitlar.length + " kayıt var." +
+    "</div>" +
+    '<div class="row2"><button class="btn primary" type="button" data-act="ia-birlestir">Birleştir</button>' +
+    '<button class="btn danger" type="button" data-act="ia-uzerine">' + (uzerineOnay ? "Onayla: tümünü değiştir" : "Üzerine yaz") + "</button></div>" +
+    '<p class="hint">' + (uzerineOnay
+      ? "Cihazdaki " + D.kayitlar.length + " kayıt silinecek ve yerine yedek gelecek. Onaylamak için tekrar dokun."
+      : "Birleştir: cihazdaki kayıtlar kalır, yedekte olup cihazda olmayanlar eklenir. Üzerine yaz: cihazdaki her şey silinir, yerine yedek gelir.") + "</p>";
+}
+
+function hataGoster(mesaj) {
+  gelenYedek = null; uzerineOnay = false;
+  const hata = $("#ia-hata");
+  hata.textContent = mesaj;
+  hata.hidden = false;
+  onizlemeCiz();
+}
+
+function yedekOku(metin) {
+  const hata = $("#ia-hata");
+  gelenYedek = null; uzerineOnay = false;
+  try {
+    gelenYedek = yedekCoz(metin);
+    hata.hidden = true;
+  } catch (e) {
+    hata.textContent = e && e.message ? e.message : "Dosya okunamadı.";
+    hata.hidden = false;
+  }
+  onizlemeCiz();
+}
+
+function iceAktarAc() {
+  gelenYedek = null; uzerineOnay = false;
+  modalAc(iceAktarHTML(), "sheet", "ice-aktar");
+  modal.kapaninca = () => { gelenYedek = null; uzerineOnay = false; };
+}
+
+function uygula(mod) {
+  const g = gelenYedek;
+  if (!g) return;
+  const r = iceAktar(g, mod);
+  modalKapat();
+  if (mod === "uzerine") toast("Yedek yüklendi · " + r.eklenen + " kayıt", "info");
+  else toast(r.eklenen + " kayıt eklendi" + (r.eklenenMarka ? " · " + r.eklenenMarka + " marka" : ""), "info");
+}
+
+// ---------- olaylar ----------
+export function ayarlarKur() {
+  const sayfa = $("#ayarlar-icerik");
+  sayfa.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-act]");
+    if (!b || !D.hazir) return;
+    const act = b.dataset.act;
+    if (act === "activate") { const id = b.dataset.id; ayarGuncelle((c) => { c.active = id; }); return; }
+    if (act === "edit") { markaFormuAc(b.dataset.id); return; }
+    if (act === "new-brand") { markaFormuAc(null); return; }
+    if (act === "warn-dec") { ayarGuncelle((c) => { c.warnAt = Math.max(0, c.warnAt - 1); }); return; }
+    if (act === "warn-inc") { ayarGuncelle((c) => { c.warnAt = Math.min(5, c.warnAt + 1); }); return; }
+    if (act === "ice-aktar") { iceAktarAc(); }
+  });
+  sayfa.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (!D.hazir) return;
+    if (t.id === "set-sound") { const v = t.checked; ayarGuncelle((c) => { c.sound = v; }); return; }
+    if (t.id === "set-day") { const h = tamSayi(t.value, 0, 6, 0); ayarGuncelle((c) => { c.dayStart = h; }); return; }
+    if (t.name === "set-tema") { const v = t.value; ayarGuncelle((c) => { c.tema = v; }); }
+  });
+
+  const kutu = $("#modal-box");
+  kutu.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-act]");
+    if (!b) return;
+    const act = b.dataset.act;
+    if (modal.gorunum === "marka") {
+      if (act === "back") { modalKapat(); return; }
+      if (act === "lim-dec" || act === "lim-inc") {
+        duzenlenen.limit = Math.max(1, Math.min(60, duzenlenen.limit + (act === "lim-inc" ? 1 : -1)));
+        $("#bf-limit").textContent = duzenlenen.limit;
+        return;
+      }
+      if (act === "bf-del") {
+        if (!duzenlenen.silOnay) { duzenlenen.silOnay = true; b.textContent = "Silmek için tekrar dokun"; return; }
+        const silId = duzenlenen.id, silAd = duzenlenen.name;
+        ayarGuncelle((c) => {
+          c.brands = c.brands.filter((x) => x.id !== silId);
+          if (c.active === silId && c.brands.length) c.active = c.brands[0].id;
+        });
+        toast(silAd + " silindi. Geçmiş kayıtlar duruyor.", "info");
+        modalKapat();
+      }
+      return;
+    }
+    if (modal.gorunum === "ice-aktar") {
+      if (act === "ia-kapat") { modalKapat(); return; }
+      if (act === "ia-oku") { yedekOku($("#ia-metin").value); return; }
+      if (act === "ia-birlestir") { uygula("birlestir"); return; }
+      if (act === "ia-uzerine") {
+        if (!uzerineOnay) { uzerineOnay = true; onizlemeCiz(); const u = $('[data-act="ia-uzerine"]'); if (u) u.focus(); return; }
+        uygula("uzerine");
+      }
+    }
+  });
+  kutu.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (modal.gorunum === "marka" && t.name === "bf-type" && duzenlenen) {
+      duzenlenen.type = t.value; duzenlenen.limit = TURLER[t.value].def;
+      $("#bf-limit").textContent = duzenlenen.limit;
+      return;
+    }
+    if (modal.gorunum === "ice-aktar" && t.id === "ia-dosya") {
+      const f = t.files && t.files[0];
+      if (!f) return;
+      if (f.size > 20 * 1024 * 1024) { hataGoster("Dosya çok büyük; bu bir Sigara Sayacı yedeği olamaz."); return; }
+      f.text().then(yedekOku, () => hataGoster("Dosya okunamadı."));
+      t.value = "";
+    }
+  });
+  kutu.addEventListener("input", (ev) => {
+    if (modal.gorunum === "marka" && ev.target.id === "bf-name" && duzenlenen) {
+      duzenlenen.name = ev.target.value; $("#bf-err").hidden = true;
+    }
+  });
+  kutu.addEventListener("submit", (ev) => {
+    if (ev.target.id === "bf") { ev.preventDefault(); if (D.hazir && duzenlenen) markaKaydet(); }
+  });
+
+  kaliciYenile();
+}
+
+/** Kalıcı depolama izni sonradan verilmiş olabilir; Ayarlar açılınca yeniden sorulur. */
+export function kaliciYenile() {
+  depo.kaliciMi().then((v) => { if (v !== kalici) { kalici = v; if ($("#depo-durum")) ayarlarCiz(); } });
+}
