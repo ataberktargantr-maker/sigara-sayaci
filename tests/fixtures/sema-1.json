@@ -1,0 +1,14 @@
+{
+  "uygulama": "sigara-sayaci",
+  "sema": 1,
+  "olusturma": "2026-12-06T10:00:00.000Z",
+  "ayarlar": {
+    "brands": [{ "id": "btest3", "name": "Deneme Hafif", "type": "hafif", "limit": 11 }],
+    "active": "btest3", "warnAt": 1, "dayStart": 2, "sound": true, "tema": "koyu"
+  },
+  "kayitlar": [
+    { "id": "d1", "t": 1796371200000, "gun": "2026-12-04", "b": "btest3", "n": "Deneme Hafif", "l": 11 },
+    { "id": "d2", "t": 1796374800000, "gun": "2026-12-04", "b": "btest3", "n": "Deneme Hafif", "l": 11 }
+  ],
+  "istekler": []
+}

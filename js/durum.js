@@ -1,0 +1,110 @@
+// Uygulamanın bellekteki durumu ve veri işlemleri. Arayüz modülleri buradan okur ve yazar.
+
+import { gunAnahtari, kullanim } from "./core/limit.js";
+import { ayarlariDuzenle, etkinMarka } from "./core/ayarlar.js";
+import { birlestir } from "./core/yedek.js";
+import * as depo from "./store.js";
+
+export const D = {
+  hazir: false,
+  mod: "yukleniyor",          // yukleniyor | idb | local | bellek
+  cfg: ayarlariDuzenle(null),
+  cfgKayitli: false,           // ayarlar depoya hiç yazıldı mı
+  kayitlar: [],                // t'ye göre sıralı
+  istekler: [],
+  gunler: new Map(),           // gün -> o günün kayıtları
+  kayitHatasi: null            // son yazma hatası (mesaj)
+};
+
+const dinleyiciler = new Set();
+export function dinle(fn) { dinleyiciler.add(fn); }
+export function bildir() { dinleyiciler.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }
+
+function dizinle() {
+  D.kayitlar.sort((a, b) => a.t - b.t);
+  const m = new Map();
+  for (const e of D.kayitlar) {
+    let a = m.get(e.gun);
+    if (!a) { a = []; m.set(e.gun, a); }
+    a.push(e);
+  }
+  D.gunler = m;
+}
+
+export function yukle(anlik, mod) {
+  D.mod = mod;
+  if (anlik.ayarlar) { D.cfg = ayarlariDuzenle(anlik.ayarlar); D.cfgKayitli = true; }
+  D.kayitlar = anlik.kayitlar.slice();
+  D.istekler = (anlik.istekler || []).slice();
+  dizinle();
+  D.hazir = true;
+}
+
+export function gunOf(ts) { return gunAnahtari(ts, D.cfg.dayStart); }
+export function bugun() { return gunOf(Date.now()); }
+export function gunKayitlari(gun) { return D.gunler.get(gun) || []; }
+export function etkin() { return etkinMarka(D.cfg); }
+
+/** Bir günün hak durumu, seçili markanın limitine göre. */
+export function durumu(gun) {
+  const es = gunKayitlari(gun);
+  return Object.assign(kullanim(es, etkin().limit), { entries: es });
+}
+
+export function sonKayit() { return D.kayitlar.length ? D.kayitlar[D.kayitlar.length - 1] : null; }
+export function islemYapilabilir() { return D.hazir; }
+
+export function yeniId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function ayarKaydet() {
+  D.cfgKayitli = true;
+  depo.ayarYaz(D.cfg);
+}
+
+let kaliciIstendi = false;
+
+export function kayitEkle(e) {
+  if (!D.cfgKayitli) ayarKaydet();
+  // Tarayıcıdan, yer açarken verileri silmemesini iste (ilk kayıtta bir kez).
+  if (!kaliciIstendi) { kaliciIstendi = true; depo.kaliciIste(); }
+  D.kayitlar.push(e);
+  dizinle();
+  depo.kayitYaz(e);
+}
+
+export function kayitKaldir(id) {
+  D.kayitlar = D.kayitlar.filter((e) => e.id !== id);
+  dizinle();
+  depo.kayitSil(id);
+}
+
+export function ayarGuncelle(fn) {
+  fn(D.cfg);
+  D.cfg = ayarlariDuzenle(D.cfg);
+  ayarKaydet();
+  bildir();
+}
+
+/** İçe aktarma. mod: "birlestir" | "uzerine". Eklenen kayıt sayısını döndürür. */
+export function iceAktar(gelen, mod) {
+  if (mod === "uzerine") {
+    const ayarlar = gelen.ayarlar || D.cfg;
+    D.cfg = ayarlariDuzenle(ayarlar);
+    D.kayitlar = gelen.kayitlar.slice();
+    D.istekler = gelen.istekler.slice();
+    dizinle();
+    D.cfgKayitli = true;
+    depo.topluYaz({ ayarlar: D.cfg, kayitlar: D.kayitlar, istekler: D.istekler }, true);
+    bildir();
+    return { eklenen: D.kayitlar.length, eklenenMarka: 0 };
+  }
+  const s = birlestir({ ayarlar: D.cfg, kayitlar: D.kayitlar, istekler: D.istekler }, gelen, D.cfgKayitli);
+  D.cfg = ayarlariDuzenle(s.ayarlar);
+  D.kayitlar = s.kayitlar;
+  D.istekler = s.istekler;
+  dizinle();
+  D.cfgKayitli = true;
+  depo.topluYaz({ ayarlar: D.cfg, kayitlar: s.yeniKayit, istekler: s.yeniIstek }, false);
+  bildir();
+  return { eklenen: s.yeniKayit.length, eklenenMarka: s.eklenenMarka };
+}

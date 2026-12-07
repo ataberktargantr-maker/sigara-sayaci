@@ -1,0 +1,221 @@
+// Ana ekran: yanan sigara göstergesi, sayaç, + düğmesi, geri alma, son 7 gün ve bugünün listesi.
+
+import { D, bugun, durumu, etkin, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle } from "../durum.js";
+import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
+import { TURLER, ornekMi } from "../core/ayarlar.js";
+import { $, esc, hhmm, gecen, nf1, tarihBicim, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
+
+let bekleyenGeriAl = null;
+
+const ORNEK_BAYRAK = "sigara-sayaci-ornek";
+function ornekBayragi() {
+  try { return localStorage.getItem(ORNEK_BAYRAK) !== "0"; } catch (e) { return false; }
+}
+export function ornekBayraginiYaz() {
+  try { localStorage.setItem(ORNEK_BAYRAK, ornekMi(D.cfg) ? "1" : "0"); } catch (e) {}
+}
+
+export function sayacCiz() {
+  const now = Date.now(), today = bugun(), b = etkin(), s = durumu(today);
+
+  $("#date").textContent = tarihBicim.format(anahtarTarih(today));
+
+  // markalar
+  const chips = D.cfg.brands.map((x) =>
+    '<button class="chip" type="button" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === D.cfg.active) + '">' +
+      esc(x.name) + '<span class="lim">' + x.limit + '</span></button>'
+  ).join("") + '<a class="chip more" href="#/ayarlar">Markalar</a>';
+  const chipsEl = $("#chips");
+  if (chipsEl.innerHTML !== chips) chipsEl.innerHTML = chips;
+  // Depo yüklenmeden önce son bilinen durumu kullan: açılışta içerik kaymasın.
+  const ornek = D.hazir ? ornekMi(D.cfg) : ornekBayragi();
+  $("#seedhint").hidden = !ornek;
+  document.documentElement.classList.toggle("ornek-yok", !ornek);
+
+  // sigara göstergesi
+  const cig = $("#cig"), yanan = Math.min(1, s.used);
+  $("#cig-body").style.width = ((1 - yanan) * 100) + "%";
+  cig.dataset.state = s.count === 0 ? "fresh" : (s.used > 1 + EPS ? "over" : (s.used >= 1 - EPS ? "done" : "lit"));
+  cig.style.setProperty("--n", s.L);
+  cig.classList.toggle("no-ticks", s.mixed || s.L > 30);
+
+  // sayı
+  $("#cnt").textContent = s.count;
+  $("#of").textContent = s.mixed ? "%" + s.pct : "/ " + s.L;
+
+  let ton, metin;
+  if (s.over > 0) { ton = "bad"; metin = "Limit aşıldı · +" + s.over; }
+  else if (s.remaining === 0) { ton = "bad"; metin = "Limit doldu"; }
+  else if (s.count === 0) { ton = "ok"; metin = "Bugün limit " + s.L; }
+  else if (D.cfg.warnAt > 0 && s.remaining <= D.cfg.warnAt) { ton = "warn"; metin = "Son " + s.remaining + " hakkın kaldı"; }
+  else { ton = "ok"; metin = s.remaining + " hakkın kaldı"; }
+  const pill = $("#pill"); pill.dataset.tone = ton; pill.textContent = metin;
+
+  const son = sonKayit();
+  if (son) {
+    const a = gecen(now - son.t);
+    $("#since").textContent = (a ? "Son sigara " + a + " önce" : "Son sigara az önce") + " · " + hhmm(son.t);
+  } else $("#since").textContent = "Henüz kayıt yok";
+  $("#mixnote").hidden = !s.mixed;
+
+  // düğmeler
+  const add = $("#add");
+  add.disabled = !islemYapilabilir();
+  add.dataset.state = s.remaining === 0 ? "full" : "";
+  $("#add-title").textContent = D.hazir ? "Sigara içtim" : "Yükleniyor…";
+  $("#add-brand").textContent = b.name + " · " + TURLER[b.type].label + " · limit " + b.limit;
+  $("#undo").disabled = s.count === 0 || !islemYapilabilir();
+
+  grafikCiz();
+  listeCiz(s);
+}
+
+function grafikCiz() {
+  const keys = sonNGun(7, Date.now(), D.cfg.dayStart), L = etkin().limit;
+  const data = keys.map((k) => {
+    const es = gunKayitlari(k);
+    let used = 0;
+    es.forEach((e) => { used += 1 / Math.max(1, e.l || L); });
+    return { k, count: es.length, used, lim: gunLimiti(es, L) };
+  });
+  const max = Math.max(1, ...data.map((d) => Math.max(d.count, d.lim)));
+  $("#bars").innerHTML = data.map((d, i) => {
+    const bugunMu = i === 6;
+    const tn = d.used > 1 + EPS ? "bad" : (d.used >= 1 - EPS ? "warn" : "ok");
+    const gun = bugunMu ? "Bugün" : GUN_KISA[anahtarTarih(d.k).getDay()];
+    return '<div class="bar-col' + (bugunMu ? " today" : "") + '" role="img" aria-label="' + gun + ": " + d.count + " sigara, limit " + nf1.format(d.lim) + '">' +
+      '<span class="bar-val">' + (d.count || "") + "</span>" +
+      '<div class="bar-area"><div class="bar" data-tone="' + tn + '" style="height:' + (d.count / max * 100) + '%"></div>' +
+      ((d.count || bugunMu) ? '<div class="bar-lim" style="bottom:' + (d.lim / max * 100) + '%"></div>' : "") + "</div>" +
+      '<span class="bar-day">' + gun + "</span></div>";
+  }).join("");
+
+  // ortalama: penceredeki ilk kayıtlı günden itibaren
+  const ilk = D.kayitlar.length ? D.kayitlar[0].gun : null;
+  const avgEl = $("#avg");
+  if (!ilk) { avgEl.textContent = "Henüz veri yok"; return; }
+  let from = 0;
+  if (ilk > keys[0]) from = Math.max(0, keys.indexOf(ilk));
+  const span = data.slice(from);
+  let sum = 0, icinde = 0;
+  span.forEach((d) => { sum += d.count; if (d.used <= 1 + EPS) icinde++; });
+  avgEl.textContent = "Ort. " + nf1.format(sum / span.length) + "/gün · " + icinde + "/" + span.length + " gün limit içinde";
+}
+
+function listeCiz(s) {
+  const es = s.entries.slice().reverse();
+  const markaAdi = (id) => { const x = D.cfg.brands.find((b) => b.id === id); return x ? x.name : ""; };
+  $("#log").innerHTML = es.length ? es.map((e, i) =>
+    '<li><span class="t">' + hhmm(e.t) + "</span>" +
+    '<span class="n"><b>' + (es.length - i) + ".</b> " + esc(e.n || markaAdi(e.b) || "Sigara") + "</span>" +
+    '<button class="del" type="button" data-del="' + esc(e.id) + '" aria-label="' + hhmm(e.t) + ' kaydını sil">Sil</button></li>'
+  ).join("") : '<li class="empty">Henüz kayıt yok. İçtiğinde büyük turuncu düğmeye bas.</li>';
+  $("#logsum").textContent = es.length ? "İlk " + hhmm(s.entries[0].t) + " · son " + hhmm(es[0].t) : "";
+}
+
+// ---------- eylemler ----------
+function ekleTiklandi() {
+  if (!islemYapilabilir()) return;
+  const s = durumu(bugun());
+  if (s.remaining === 0) { asimOnayi(s); return; }
+  ekle();
+}
+
+function ekle() {
+  const b = etkin(), t = Date.now(), gun = bugun(), id = yeniId();
+  const entry = { id, t, gun, b: b.id, n: b.name, l: b.limit };
+  const once = durumu(gun);
+  kayitEkle(entry);
+  const sonra = durumu(gun);
+  bildir();
+  zipla();
+  const geriAl = { label: "Geri al", fn: () => kaldir(entry, true) };
+  if (once.remaining > 0 && sonra.remaining === 0) {
+    bip("limit", D.cfg.sound);
+    limitDoldu(sonra, entry);
+  } else if (sonra.over > 0) {
+    bip("limit", D.cfg.sound);
+    toast("Limit aşıldı · bugün +" + sonra.over, "bad", geriAl);
+  } else if (D.cfg.warnAt > 0 && sonra.remaining <= D.cfg.warnAt) {
+    bip("warn", D.cfg.sound);
+    toast("Son " + sonra.remaining + " hakkın kaldı", "warn", geriAl);
+  } else {
+    toast(hhmm(t) + " kaydedildi · " + sonra.remaining + " hakkın kaldı", "info", geriAl);
+  }
+}
+
+function kaldir(entry, sessiz) {
+  kayitKaldir(entry.id);
+  bildir();
+  if (!sessiz) {
+    toast(hhmm(entry.t) + " kaydı silindi", "info", {
+      label: "Geri al",
+      fn: () => { kayitEkle(Object.assign({}, entry)); bildir(); zipla(); }
+    });
+  }
+}
+
+function sonuGeriAl() {
+  if (!islemYapilabilir()) return;
+  const es = gunKayitlari(bugun()), e = es[es.length - 1];
+  if (e) kaldir(e, false);
+}
+
+function zipla() {
+  const n = $("#cnt");
+  n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump");
+}
+
+function limitDoldu(s, entry) {
+  bekleyenGeriAl = entry;
+  const lim = s.mixed ? "Bugünkü limitin doldu." : "Limitin " + s.L + ".";
+  modalAc(
+    '<h2 class="lb-title" id="dlg-title">Günlük limitine ulaştın</h2>' +
+    '<p class="lb-text">Bugün <b>' + s.count + " sigara</b> içtin. " + lim + " Bundan sonraki her sigara limiti aşar.</p>" +
+    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Tamam</button></div>' +
+    '<button class="lb-link" type="button" data-act="undo-entry">Yanlışlıkla mı bastın? Geri al</button>',
+    "labelbox", "etiket");
+  modal.kapaninca = () => { bekleyenGeriAl = null; };
+}
+
+function asimOnayi(s) {
+  const txt = s.over > 0
+    ? "Bugün limitini <b>" + s.over + " sigara</b> aştın."
+    : "Bugün <b>" + s.count + " sigara</b> içtin" + (s.mixed ? ", limitin doldu." : ", limitin " + s.L + ".");
+  modalAc(
+    '<h2 class="lb-title" id="dlg-title">Limitin doldu</h2>' +
+    '<p class="lb-text">' + txt + " Bu sigara limitin üstüne yazılacak.</p>" +
+    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Vazgeç</button>' +
+    '<button class="lb-btn alt" type="button" data-act="force-add">Yine de ekle</button></div>',
+    "labelbox", "etiket");
+}
+
+export function sayacKur() {
+  $("#add").addEventListener("click", ekleTiklandi);
+  $("#undo").addEventListener("click", sonuGeriAl);
+  $("#chips").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-id]");
+    if (!b || !D.hazir) return;
+    const id = b.dataset.id;
+    if (id !== D.cfg.active) ayarGuncelle((c) => { c.active = id; });
+  });
+  $("#log").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-del]");
+    if (!b || !islemYapilabilir()) return;
+    const e = gunKayitlari(bugun()).find((x) => x.id === b.dataset.del);
+    if (e) kaldir(e, false);
+  });
+  $("#modal-box").addEventListener("click", (ev) => {
+    if (modal.gorunum !== "etiket") return;
+    const b = ev.target.closest("[data-act]");
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === "ok") { modalKapat(); return; }
+    if (act === "force-add") { modalKapat(); ekle(); return; }
+    if (act === "undo-entry") {
+      const e = bekleyenGeriAl;
+      modalKapat();
+      if (e) kaldir(e, true);
+    }
+  });
+}

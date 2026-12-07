@@ -1,0 +1,69 @@
+// Marka türleri, örnek ayarlar ve ayarların doğrulanması. Saf modül.
+
+export const TURLER = {
+  agir: { label: "Ağır", def: 8 },
+  orta: { label: "Orta", def: 10 },
+  hafif: { label: "Hafif", def: 12 },
+  ultra: { label: "Ultra hafif", def: 14 }
+};
+
+export const TEMALAR = ["sistem", "acik", "koyu"];
+
+export const ORNEK = {
+  brands: [
+    { id: "ornek-agir", name: "Örnek ağır", type: "agir", limit: 8 },
+    { id: "ornek-hafif", name: "Örnek hafif", type: "hafif", limit: 12 }
+  ],
+  active: "ornek-agir",
+  warnAt: 2,
+  dayStart: 0,
+  sound: true,
+  tema: "sistem"
+};
+
+export function tamSayi(v, min, max, def) {
+  v = parseInt(v, 10);
+  if (isNaN(v)) return def;
+  return Math.max(min, Math.min(max, v));
+}
+
+function kopya(o) { return JSON.parse(JSON.stringify(o)); }
+
+/** Her türlü girdiyi (eski sürüm, yedek, bozuk veri) geçerli ayarlara çevirir. */
+export function ayarlariDuzenle(c) {
+  c = (c && typeof c === "object") ? c : {};
+  const gorulen = new Set();
+  const brands = Array.isArray(c.brands)
+    ? c.brands
+        .filter(b => b && b.id != null && b.name != null && String(b.name).trim())
+        .map(b => {
+          const type = TURLER[b.type] ? b.type : "orta";
+          return {
+            id: String(b.id).slice(0, 60),
+            name: String(b.name).trim().slice(0, 40),
+            type,
+            limit: tamSayi(b.limit, 1, 60, TURLER[type].def)
+          };
+        })
+        .filter(b => (gorulen.has(b.id) ? false : (gorulen.add(b.id), true)))
+    : [];
+  const out = {
+    brands: brands.length ? brands : kopya(ORNEK.brands),
+    active: String(c.active || ""),
+    warnAt: tamSayi(c.warnAt, 0, 5, 2),
+    dayStart: tamSayi(c.dayStart, 0, 6, 0),
+    sound: c.sound !== false,
+    tema: TEMALAR.includes(c.tema) ? c.tema : "sistem"
+  };
+  if (!out.brands.some(b => b.id === out.active)) out.active = out.brands[0].id;
+  return out;
+}
+
+export function etkinMarka(cfg) {
+  return cfg.brands.find(b => b.id === cfg.active) || cfg.brands[0];
+}
+
+/** Ayarlar hâlâ yalnızca örnek markalardan mı ibaret? */
+export function ornekMi(cfg) {
+  return cfg.brands.some(x => x.id.indexOf("ornek-") === 0 && x.name.indexOf("Örnek") === 0);
+}

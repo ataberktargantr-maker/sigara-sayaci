@@ -2,289 +2,177 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sigara Sayacı</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Plan: tek sütun telefon aracı. Kahraman öğe yanan bir sigara: kağıt kısmı günlük limitin kalanını gösterir, her çentik bir sigara. Uyarılar paket sağlık uyarısı gibi siyah çerçeveli beyaz etiket. */
-  --bg:#E9EBE7;
-  --surface:#F7F8F5;
-  --ink:#1A1B19;
-  --muted:#656862;
-  --line:#CFD2CC;
-  --ember:#D9481A;
-  --on-ember:#FFFFFF;
-  --cork:#C4843F;
-  --paper:#FFFFFF;
-  --tick:rgba(0,0,0,.16);
-  --ok:#2C7A4F;
-  --warn:#B07300;
-  --bad:#BF1530;
-  --on-bad:#FFFFFF;
-  --focus:#2563EB;
-  --display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121311; --surface:#1B1D1A; --ink:#ECEEE8; --muted:#9A9E95; --line:#2F322D;
-    --ember:#FF6A2E; --on-ember:#1C0B03; --cork:#D09455; --paper:#F1F1EC; --tick:rgba(0,0,0,.2);
-    --ok:#4FB57D; --warn:#E3A52A; --bad:#FF5266; --on-bad:#22050A; --focus:#7AA7FF;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121311; --surface:#1B1D1A; --ink:#ECEEE8; --muted:#9A9E95; --line:#2F322D;
-  --ember:#FF6A2E; --on-ember:#1C0B03; --cork:#D09455; --paper:#F1F1EC; --tick:rgba(0,0,0,.2);
-  --ok:#4FB57D; --warn:#E3A52A; --bad:#FF5266; --on-bad:#22050A; --focus:#7AA7FF;
-  color-scheme:dark;
-}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-button,input,select{font-family:inherit;color:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-
-.app{max-width:480px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:14px}
-
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.title{font-family:var(--display);font-weight:900;font-size:34px;line-height:.9;letter-spacing:.01em;text-transform:uppercase;margin:0}
-.date{color:var(--muted);font-size:14px;margin-top:4px}
-.icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:600;font-size:14px}
-
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.chip .lim{font-variant-numeric:tabular-nums;font-weight:500;opacity:.7}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.more{border-style:dashed;background:transparent}
-.hint{font-size:13px;color:var(--muted);margin:0}
-
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:18px}
-
-/* sigara */
-.cig{display:flex;height:40px;--n:8}
-.cig-filter{flex:0 0 24%;position:relative;border-radius:7px 0 0 7px;background-color:var(--cork);
-  background-image:radial-gradient(rgba(70,35,0,.25) 1px,transparent 1.7px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.7px);
-  background-size:7px 7px,9px 9px;background-position:0 0,3px 4px;transition:background-color .4s}
-.cig-filter::after{content:"";position:absolute;top:0;bottom:0;right:0;width:5px;background:linear-gradient(180deg,#E9C873,#B08528)}
-.cig[data-state="over"] .cig-filter{background-color:var(--bad)}
-.cig-track{flex:1;position:relative;border:1.5px dashed var(--line);border-left:0;border-radius:0 7px 7px 0}
-.cig-body{position:absolute;left:0;top:-1.5px;bottom:-1.5px;width:100%;background:var(--paper);border:1px solid var(--line);border-left:0;border-radius:0 4px 4px 0;overflow:hidden;transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 -7px 10px -6px rgba(0,0,0,.12)}
-.cig[data-state="done"] .cig-body,.cig[data-state="over"] .cig-body{border-color:transparent;box-shadow:none}
-.cig-ash{position:absolute;right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(90deg,#8C8E89 0 2px,#B5B7B2 2px 3px,#777974 3px 5px);opacity:0;transition:opacity .3s}
-.cig-ember{position:absolute;right:14px;top:0;bottom:0;width:10px;background:linear-gradient(90deg,transparent,var(--ember));opacity:0;transition:opacity .3s}
-.cig[data-state="lit"] .cig-ash{opacity:1}
-.cig[data-state="lit"] .cig-ember{opacity:1;animation:glow 2.8s ease-in-out infinite}
-.cig-ticks{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / var(--n) - 1px),var(--tick) calc(100% / var(--n) - 1px),var(--tick) calc(100% / var(--n)))}
-.cig.no-ticks .cig-ticks{display:none}
-@keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-
-.count-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.count{display:flex;align-items:baseline;gap:6px}
-.num{font-family:var(--display);font-weight:900;font-size:clamp(108px,34vw,148px);line-height:.76;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.num.bump{animation:bump .38s cubic-bezier(.3,1.6,.5,1)}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
-.of{font-family:var(--display);font-weight:800;font-size:44px;color:var(--muted);line-height:1;font-variant-numeric:tabular-nums}
-.count-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;margin-left:auto}
-.pill{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.pill[data-tone="ok"]{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
-.pill[data-tone="warn"]{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
-.pill[data-tone="bad"]{color:var(--on-bad);background:var(--bad)}
-.since{font-size:13px;color:var(--muted)}
-.mixnote{font-size:13px;color:var(--muted);margin:0;border-top:1px solid var(--line);padding-top:12px}
-
-.actions{display:flex;gap:10px}
-.undo{flex:0 0 78px;min-height:80px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.undo b{font-size:28px;line-height:1;font-weight:500}
-.add{flex:1;min-height:80px;border:0;border-radius:18px;background:var(--ember);color:var(--on-ember);display:flex;align-items:center;gap:14px;padding:0 20px;text-align:left;box-shadow:0 8px 20px -10px var(--ember);transition:transform .08s,background-color .3s,box-shadow .3s}
-.add:active:not(:disabled){transform:scale(.985)}
-.add[data-state="full"]{background:var(--bad);color:var(--on-bad);box-shadow:0 8px 20px -10px var(--bad)}
-.plus{font-family:var(--display);font-weight:900;font-size:62px;line-height:.7}
-.add-text{display:flex;flex-direction:column;gap:2px;min-width:0}
-.add-text b{font-size:19px;line-height:1.15}
-.add-text small{font-size:13px;opacity:.85;line-height:1.3}
-
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px}
-.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-h2{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1;text-wrap:balance}
-
-.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.bar-val{font-family:var(--display);font-weight:800;font-size:19px;height:20px;line-height:20px;font-variant-numeric:tabular-nums}
-.bar-area{position:relative;width:100%;height:112px;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
-.bar{position:absolute;left:20%;right:20%;bottom:0;border-radius:6px 6px 2px 2px;background:var(--muted);opacity:.55;transition:height .5s}
-.today .bar{opacity:1}
-.bar[data-tone="ok"]{background:var(--muted)}
-.today .bar[data-tone="ok"]{background:var(--ink)}
-.bar[data-tone="warn"]{background:var(--warn);opacity:1}
-.bar[data-tone="bad"]{background:var(--bad);opacity:1}
-.bar-lim{position:absolute;left:4%;right:4%;height:0;border-top:2px dashed var(--ink);opacity:.5}
-.bar-day{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
-.today .bar-day{color:var(--ink);font-weight:700}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
-.sw.ok{background:var(--ink)} .sw.warn{background:var(--warn)} .sw.bad{background:var(--bad)}
-.sw.lim{width:14px;height:0;border-top:2px dashed var(--ink);border-radius:0;opacity:.6}
-
-.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.log li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--line)}
-.log li:first-child{border-top:0}
-.log .t{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;min-width:58px}
-.log .n{font-size:14px;color:var(--muted);line-height:1.3}
-.log .n b{color:var(--ink);font-weight:600}
-.log li.empty{display:block;color:var(--muted);font-size:14px;padding:6px 0}
-.del{min-height:44px;min-width:52px;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:600;font-size:14px;border-radius:10px}
-.del:hover{border-color:var(--line)}
-
-.status{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 0}
-
-/* toast */
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);opacity:0;width:min(448px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;min-height:54px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:opacity .2s,transform .2s;z-index:30}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast[data-tone="warn"]{background:var(--warn);color:#1A1200}
-.toast[data-tone="bad"]{background:var(--bad);color:var(--on-bad)}
-.toast-msg{flex:1;font-weight:600;font-size:15px;line-height:1.3}
-.toast-act{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid currentColor;background:transparent;font-weight:700;font-size:14px}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:20;background:rgba(8,8,7,.55);display:flex;align-items:flex-end;justify-content:center}
-.modal.center{align-items:center;padding:16px}
-.sheet{width:100%;max-width:520px;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px 32px;display:flex;flex-direction:column;gap:20px;animation:up .24s ease-out}
-@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sec{display:flex;flex-direction:column;gap:10px}
-.sec h3{margin:0;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.brows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.brow{display:flex;gap:8px;align-items:stretch}
-.brow-main{flex:1;min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left}
-.brow.on .brow-main{border:2px solid var(--ink);padding:7px 13px}
-.radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted)}
-.brow.on .radio{border-color:var(--ink);background:radial-gradient(var(--ink) 0 4px,transparent 5px)}
-.brow-text{flex:1;display:flex;flex-direction:column;min-width:0}
-.brow-text b{font-weight:600;overflow-wrap:anywhere}
-.brow-text small,.setrow small{color:var(--muted);font-size:13px}
-.brow-lim{display:flex;align-items:baseline;gap:2px}
-.brow-lim b{font-family:var(--display);font-weight:900;font-size:28px;line-height:1}
-.brow-lim small{color:var(--muted);font-size:12px}
-.wide{min-height:50px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:15px}
-.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:6px 0;border-top:1px solid var(--line)}
-.setrow > div{display:flex;flex-direction:column;min-width:0}
-.setrow b{font-weight:600}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);flex:none}
-.stepper button{width:44px;height:44px;border:0;background:transparent;font-size:22px;font-weight:500;border-radius:12px}
-.stepper output{min-width:34px;text-align:center;font-family:var(--display);font-weight:900;font-size:24px;font-variant-numeric:tabular-nums}
-.stepper.big{align-self:flex-start}
-.stepper.big button{width:58px;height:58px;font-size:28px}
-.stepper.big output{min-width:64px;font-size:42px}
-select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 10px;font-size:16px;flex:none}
-.switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;margin:0;transition:background-color .2s;cursor:pointer}
-.switch::before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
-.switch:checked{background:var(--ok)}
-.switch:checked::before{transform:translateX(20px)}
-
-.bf{display:flex;flex-direction:column;gap:10px}
-.fl{font-weight:600;font-size:14px;padding:0}
-.input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;font-size:16px}
-.err{color:var(--bad);font-size:13px;margin:0}
-.fs{border:0;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg-opt{position:relative}
-.seg-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg-opt span{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
-.seg-opt small{color:var(--muted);font-weight:500;font-size:12px}
-.seg-opt input:checked + span{border:2px solid var(--ink);padding:7px 11px}
-.seg-opt input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.btn{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:16px}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.danger{background:transparent;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
-
-/* paket uyarısı gibi etiket: her temada siyah-beyaz */
-.labelbox{width:min(420px,100%);background:#FFFFFF;color:#000000;border:8px solid #000000;padding:22px 20px 16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;flex-direction:column;gap:12px;animation:pop .22s ease-out}
-@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
-.labelbox .lb-title{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900;font-size:31px;line-height:1.02;letter-spacing:-.01em;text-transform:none;margin:0}
-.lb-text{font-size:17px;line-height:1.38;margin:0;font-weight:500}
-.lb-actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
-.lb-btn{flex:1 1 140px;min-height:54px;font-family:inherit;font-weight:800;font-size:16px;border:3px solid #000;background:#000;color:#fff}
-.lb-btn.alt{background:#fff;color:#000}
-.lb-link{align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:#000;text-decoration:underline;font-family:inherit;font-weight:600;font-size:14px}
-.labelbox :focus-visible{outline-color:#2563EB}
-
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-</style>
+<meta name="description" content="Günlük sigara limitini takip eden, internetsiz çalışan kişisel sayaç. Kayıtlar yalnızca bu cihazda tutulur.">
+<meta name="theme-color" content="#E9EBE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sigara Sayacı">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // İlk boyamadan önce: tema (beyaz parlama olmasın) ve sonradan açılıp kapanan öğeler (içerik kaymasın).
+  (function () {
+    var k = document.documentElement;
+    try {
+      var t = localStorage.getItem("sigara-sayaci-tema");
+      if (t === "acik") k.dataset.theme = "light";
+      else if (t === "koyu") k.dataset.theme = "dark";
+      if (localStorage.getItem("sigara-sayaci-kur-bandi") === "kapali") k.classList.add("bant-yok");
+      if (localStorage.getItem("sigara-sayaci-ornek") === "0") k.classList.add("ornek-yok");
+    } catch (e) {}
+    if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) k.classList.add("bant-yok");
+  })();
+</script>
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
+<div class="guncelleme" id="guncelleme" role="status" hidden>
+  <p>Yeni sürüm hazır. Kayıtların korunur.</p>
+  <button type="button" id="guncelleme-btn">Yenile</button>
+</div>
+
 <main class="app">
-  <header>
-    <div>
-      <h1 class="title">Sigara Sayacı</h1>
-      <div class="date" id="date"></div>
-    </div>
-    <button class="icon-btn" id="settings-btn" type="button">Ayarlar</button>
-  </header>
 
-  <nav class="chips" id="chips" aria-label="Marka seç"></nav>
-  <p class="hint" id="seedhint" hidden>Örnek markalar yüklü. Kendi markanı eklemek için <b>Ayarlar</b>'a dokun.</p>
+  <!-- ===== SAYAÇ ===== -->
+  <section data-sayfa="sayac" aria-labelledby="h-sayac">
+    <header>
+      <div>
+        <h1 class="title" id="h-sayac" tabindex="-1">Sigara Sayacı</h1>
+        <div class="date" id="date"></div>
+      </div>
+    </header>
 
-  <section class="hero" aria-label="Bugünkü durum">
-    <div class="cig" id="cig" data-state="fresh" aria-hidden="true">
-      <div class="cig-filter"></div>
-      <div class="cig-track">
-        <div class="cig-body" id="cig-body"><span class="cig-ember"></span><span class="cig-ash"></span></div>
-        <div class="cig-ticks"></div>
-      </div>
+    <div class="kur-bandi" id="kur-bandi">
+      <p>Telefona kur, internetsiz de çalışsın.</p>
+      <a class="bant-btn" href="#/kurulum">Nasıl?</a>
+      <button class="bant-btn birincil" type="button" data-kur-simdi hidden>Kur</button>
+      <button class="kapat-btn" type="button" data-kur-bant-kapat aria-label="Kurulum önerisini kapat">×</button>
     </div>
-    <div class="count-row">
-      <div class="count" aria-live="polite" aria-atomic="true">
-        <span class="num" id="cnt">0</span><span class="of" id="of">/ 8</span>
+
+    <nav class="chips" id="chips" aria-label="Marka seç"></nav>
+    <p class="hint" id="seedhint">Örnek markalar yüklü. Kendi markanı eklemek için <b>Ayarlar</b>'a dokun.</p>
+
+    <section class="hero" aria-label="Bugünkü durum">
+      <div class="cig" id="cig" data-state="fresh" aria-hidden="true">
+        <div class="cig-filter"></div>
+        <div class="cig-track">
+          <div class="cig-body" id="cig-body"><span class="cig-ember"></span><span class="cig-ash"></span></div>
+          <div class="cig-ticks"></div>
+        </div>
       </div>
-      <div class="count-side">
-        <span class="pill" id="pill" data-tone="ok">Bugün limit 8</span>
-        <span class="since" id="since">Henüz kayıt yok</span>
+      <div class="count-row">
+        <div class="count" aria-live="polite" aria-atomic="true">
+          <span class="num" id="cnt">0</span><span class="of" id="of">/ 8</span>
+        </div>
+        <div class="count-side">
+          <span class="pill" id="pill" data-tone="ok">Bugün limit 8</span>
+          <span class="since" id="since">Henüz kayıt yok</span>
+        </div>
       </div>
+      <p class="mixnote" id="mixnote" hidden>Bugün farklı limitli markalar var: her sigara kendi markasının limitine göre sayılıyor, kalan hak seçili markaya göre hesaplanıyor.</p>
+    </section>
+
+    <div class="actions">
+      <button class="undo" id="undo" type="button" aria-label="Son kaydı geri al"><b>−</b>Geri al</button>
+      <button class="add" id="add" type="button" disabled>
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="add-text"><b id="add-title">Yükleniyor…</b><small id="add-brand"></small></span>
+      </button>
     </div>
-    <p class="mixnote" id="mixnote" hidden>Bugün farklı limitli markalar var: her sigara kendi markasının limitine göre sayılıyor, kalan hak seçili markaya göre hesaplanıyor.</p>
+
+    <section class="card" aria-labelledby="h-week">
+      <div class="card-head"><h2 id="h-week">Son 7 gün</h2><span class="hint" id="avg"></span></div>
+      <div class="bars" id="bars"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw ok"></i>Limit içinde</span>
+        <span><i class="sw warn"></i>Tam limit</span>
+        <span><i class="sw bad"></i>Aşıldı</span>
+        <span><i class="sw lim"></i>O günün limiti</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-today">
+      <div class="card-head"><h2 id="h-today">Bugün</h2><span class="hint" id="logsum"></span></div>
+      <ol class="log" id="log"></ol>
+    </section>
+
+    <p class="status" id="status">Kayıtlar yükleniyor…</p>
   </section>
 
-  <div class="actions">
-    <button class="undo" id="undo" type="button" aria-label="Son kaydı geri al"><b>−</b>Geri al</button>
-    <button class="add" id="add" type="button" disabled>
-      <span class="plus" aria-hidden="true">+</span>
-      <span class="add-text"><b id="add-title">Yükleniyor…</b><small id="add-brand"></small></span>
-    </button>
-  </div>
+  <!-- ===== AYARLAR ===== -->
+  <section data-sayfa="ayarlar" aria-labelledby="h-ayarlar" hidden>
+    <header><h1 class="title" id="h-ayarlar" tabindex="-1">Ayarlar</h1></header>
+    <div class="sayfa-ic" id="ayarlar-icerik"></div>
+  </section>
 
-  <section class="card" aria-labelledby="h-week">
-    <div class="card-head"><h2 id="h-week">Son 7 gün</h2><span class="hint" id="avg"></span></div>
-    <div class="bars" id="bars"></div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="sw ok"></i>Limit içinde</span>
-      <span><i class="sw warn"></i>Tam limit</span>
-      <span><i class="sw bad"></i>Aşıldı</span>
-      <span><i class="sw lim"></i>O günün limiti</span>
+  <!-- ===== TELEFONA KUR ===== -->
+  <section data-sayfa="kurulum" aria-labelledby="h-kurulum" hidden>
+    <header>
+      <div>
+        <h1 class="title" id="h-kurulum" tabindex="-1">Telefona kur</h1>
+        <div class="date">Uygulama ana ekrana eklenir ve internetsiz çalışır.</div>
+      </div>
+    </header>
+
+    <div class="not kur-durum" id="kur-durum" hidden>
+      <p><b>Uygulama bu cihazda kurulu.</b> Ana ekrandaki simgeden açıyorsun.</p>
+    </div>
+
+    <button class="btn primary" type="button" data-kur-simdi hidden>Şimdi kur</button>
+
+    <div class="kur-adimlar" id="kur-adimlar">
+      <section class="card kur-kart" id="kur-android" aria-labelledby="h-android">
+        <div class="card-head"><h2 id="h-android"><span lang="en">Android · Chrome</span></h2><span class="rozet">Bu cihaz</span></div>
+        <ol>
+          <li>Bu sayfayı <b>Chrome</b>'da aç.</li>
+          <li>Sağ üstteki <span class="ksd" aria-label="üç nokta menüsü">⋮</span> menüsüne dokun.</li>
+          <li><b>Uygulamayı yükle</b>'ye dokun. Bazı sürümlerde bu seçeneğin adı <b>Ana ekrana ekle</b>'dir.</li>
+          <li><b>Yükle</b> ile onayla. Simge ana ekranına ve uygulama listene gelir.</li>
+        </ol>
+      </section>
+
+      <section class="card kur-kart" id="kur-ios" aria-labelledby="h-ios">
+        <div class="card-head"><h2 id="h-ios"><span lang="en">iPhone · Safari</span></h2><span class="rozet">Bu cihaz</span></div>
+        <ol>
+          <li>Bu sayfayı <b>Safari</b>'de aç.</li>
+          <li><b>Paylaş</b> düğmesine dokun (yukarı oklu kare). Safari'nin yeni sürümlerinde önce alttaki <span class="ksd" aria-label="üç nokta">•••</span> düğmesine dokunman gerekebilir.</li>
+          <li>Listeyi kaydırıp <b>Ana Ekrana Ekle</b>'yi seç. Web uygulaması olarak açma seçeneği varsa açık bırak.</li>
+          <li>Sağ üstteki <b>Ekle</b>'ye dokun.</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="not">
+      <p><b>İnternetsiz kullanım.</b> Uygulama ilk açılışta gereken her şeyi telefona indirir. Sonra uçak modunda da açılır ve sayar.</p>
+      <p><b>Kayıtların.</b> Yalnızca bu telefonda durur; hiçbir sunucuya gönderilmez. iPhone'da Safari'de girdiğin kayıtlar ana ekrandaki uygulamaya geçmez. Bu yüzden önce kur, sonra kullan.</p>
+      <p><b>Güncelleme.</b> Yeni sürüm çıkınca üstte "Yeni sürüm hazır" yazar. <b>Yenile</b>'ye dokun; kayıtların silinmez.</p>
     </div>
   </section>
-
-  <section class="card" aria-labelledby="h-today">
-    <div class="card-head"><h2 id="h-today">Bugün</h2><span class="hint" id="logsum"></span></div>
-    <ol class="log" id="log"></ol>
-  </section>
-
-  <p class="status" id="status">Kayıtlar yükleniyor…</p>
 </main>
+
+<nav class="altmenu" aria-label="Ana menü">
+  <div class="altmenu-ic">
+    <a href="#/sayac" data-sekme="sayac">
+      <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="10" width="20" height="5" rx="1.5"/><path d="M7 10v5"/><path d="M18 3c0 2 2 2 2 4"/></svg></span>
+      Sayaç
+    </a>
+    <a href="#/ayarlar" data-sekme="ayarlar">
+      <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+      Ayarlar
+    </a>
+  </div>
+</nav>
 
 <div class="toast" id="toast" role="status" hidden>
   <span class="toast-msg" id="toast-msg"></span>
@@ -295,698 +183,6 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
   <div id="modal-box" role="dialog" aria-modal="true" aria-labelledby="dlg-title"></div>
 </div>
 
-<script>
-(function(){
-"use strict";
-
-var EPS = 1e-6;
-var TYPES = {
-  agir:  {label:"Ağır", def:8},
-  orta:  {label:"Orta", def:10},
-  hafif: {label:"Hafif", def:12},
-  ultra: {label:"Ultra hafif", def:14}
-};
-var SEED = {
-  v:1,
-  brands:[
-    {id:"ornek-agir", name:"Örnek ağır", type:"agir", limit:8},
-    {id:"ornek-hafif", name:"Örnek hafif", type:"hafif", limit:12}
-  ],
-  active:"ornek-agir", warnAt:2, dayStart:0, sound:true
-};
-var LS_KEY = "sigara-sayaci-v1";
-var DAYS_SHORT = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
-
-function $(s){ return document.querySelector(s); }
-function clone(o){ return JSON.parse(JSON.stringify(o)); }
-function pad(n){ return (n<10?"0":"")+n; }
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-function clampInt(v,min,max,def){ v = parseInt(v,10); if(isNaN(v)) return def; return Math.max(min, Math.min(max, v)); }
-function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-var nf1 = new Intl.NumberFormat("tr-TR",{maximumFractionDigits:1});
-
-// ---------- durum ----------
-var mode = "loading";          // loading | db | local
-var cfg = clone(SEED);
-var cfgSaved = false;           // ayarlar depoda var mı
-var cfgReady = false;
-var remoteDays = {};            // tarih -> {id: kayıt}
-var overlay = {};               // henüz onaylanmamış yazımlar: tarih -> {id: kayıt|null}
-var db = null, cfgRef = null, baseCol = null;
-var loadTimer = null, stale = false, saveFailed = false, readOnly = false, localBroken = false;
-var view = null;                // settings | brand | label
-var editing = null;
-
-function normalizeCfg(c){
-  c = (c && typeof c === "object") ? c : {};
-  var brands = Array.isArray(c.brands) ? c.brands.filter(function(b){ return b && b.id && b.name; }).map(function(b){
-    var type = TYPES[b.type] ? b.type : "orta";
-    return {id:String(b.id), name:String(b.name).slice(0,40), type:type, limit:clampInt(b.limit,1,60,TYPES[type].def)};
-  }) : [];
-  var out = {
-    v:1,
-    brands: brands.length ? brands : clone(SEED.brands),
-    active: String(c.active || ""),
-    warnAt: clampInt(c.warnAt,0,5,2),
-    dayStart: clampInt(c.dayStart,0,6,0),
-    sound: c.sound !== false
-  };
-  if(!out.brands.some(function(b){ return b.id === out.active; })) out.active = out.brands[0].id;
-  return out;
-}
-function activeBrand(){
-  for(var i=0;i<cfg.brands.length;i++) if(cfg.brands[i].id === cfg.active) return cfg.brands[i];
-  return cfg.brands[0];
-}
-
-// ---------- tarih ----------
-function keyOf(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
-function dayKey(ts){ return keyOf(new Date(ts - (cfg.dayStart||0)*3600000)); }
-function keyToDate(k){ var p = k.split("-").map(Number); return new Date(p[0], p[1]-1, p[2], 12); }
-function lastNDays(n){
-  var t = keyToDate(dayKey(Date.now())), out = [];
-  for(var i=n-1;i>=0;i--){ var d = new Date(t); d.setDate(t.getDate()-i); out.push(keyOf(d)); }
-  return out;
-}
-function hhmm(ts){ var d = new Date(ts); return pad(d.getHours())+":"+pad(d.getMinutes()); }
-function ago(ms){
-  var m = Math.floor(ms/60000);
-  if(m < 1) return null;
-  if(m < 60) return m+" dk";
-  var h = Math.floor(m/60);
-  if(h < 24) return h+" sa "+(m%60)+" dk";
-  return Math.floor(h/24)+" gün";
-}
-var dateFmt = new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",weekday:"long"});
-
-// ---------- kayıtlar ----------
-function getEntries(date){
-  var m = Object.assign({}, remoteDays[date] || {}, overlay[date] || {});
-  return Object.keys(m).map(function(id){
-    var e = m[id];
-    return (e && typeof e === "object" && typeof e.t === "number") ? {id:id, t:e.t, b:e.b, n:e.n, l:e.l} : null;
-  }).filter(Boolean).sort(function(a,b){ return a.t - b.t; });
-}
-function stats(date){
-  var es = getEntries(date), b = activeBrand(), L = b.limit, used = 0, mixed = false;
-  es.forEach(function(e){ var l = Math.max(1, e.l || L); used += 1/l; if(l !== L) mixed = true; });
-  var remaining = used >= 1 - EPS ? 0 : Math.floor((1-used)*L + EPS);
-  var over = used > 1 + EPS ? Math.max(1, Math.round((used-1)*L)) : 0;
-  return {entries:es, count:es.length, used:used, remaining:remaining, over:over, pct:Math.round(used*100), mixed:mixed, L:L};
-}
-function lastEntryOverall(){
-  var best = null, keys = {};
-  Object.keys(remoteDays).forEach(function(k){ keys[k]=1; });
-  Object.keys(overlay).forEach(function(k){ keys[k]=1; });
-  Object.keys(keys).forEach(function(k){
-    var es = getEntries(k); var e = es[es.length-1];
-    if(e && (!best || e.t > best.t)) best = e;
-  });
-  return best;
-}
-function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-
-// ---------- depolama ----------
-function loadLocal(){
-  try{
-    var raw = localStorage.getItem(LS_KEY);
-    if(raw){
-      var o = JSON.parse(raw);
-      if(o && o.cfg){ cfg = normalizeCfg(o.cfg); cfgSaved = true; }
-      if(o && o.days && typeof o.days === "object") remoteDays = o.days;
-    }
-  }catch(e){ localBroken = true; }
-}
-function saveLocal(){
-  try{
-    var keys = Object.keys(remoteDays).sort();
-    while(keys.length > 120){ delete remoteDays[keys.shift()]; }
-    localStorage.setItem(LS_KEY, JSON.stringify({cfg:cfg, days:remoteDays}));
-  }catch(e){ localBroken = true; }
-}
-
-var chains = {};
-function enqueue(key, fn){
-  var p = (chains[key] || Promise.resolve()).then(fn).catch(onSaveError);
-  chains[key] = p;
-  return p;
-}
-async function withRetry(fn){
-  try{ return await fn(); }
-  catch(e){
-    var c = e && e.code;
-    if(!c || c === "unavailable" || ["invalid_argument","resource_exhausted","quota_exceeded","revoked","not_granted","capability_disabled","capability_removed","transform_error"].indexOf(c) < 0){
-      await sleep(400 + Math.random()*900);
-      return await fn();
-    }
-    throw e;
-  }
-}
-function onSaveError(e){
-  saveFailed = true;
-  var c = e && e.code, msg = "Kaydedilemedi. Bağlantını kontrol et; kayıt ekranda duruyor.";
-  if(c === "quota_exceeded") msg = "Depolama dolu, kayıt eklenemedi.";
-  else if(c === "invalid_argument"){ msg = "Bu sayfada kayıt yapma iznin yok."; readOnly = true; }
-  else if(c === "revoked" || c === "not_granted" || c === "capability_disabled" || c === "capability_removed") msg = "Kayıt bağlantısı kesildi. Sayfayı yeniden aç.";
-  toast(msg, "bad");
-  render();
-}
-
-async function writeEntry(date, id, val){
-  var ref = baseCol.doc("d_" + date);
-  var patch = {entries:{}}; patch.entries[id] = val;
-  try{ await ref.update(patch); }
-  catch(e){
-    if(!e || e.code !== "invalid_argument") throw e;
-    var cur = await ref.get();
-    if(cur.exists){
-      var body = clone(cur.data());
-      body.entries = Object.assign({}, body.entries || {});
-      if(val === null) delete body.entries[id]; else body.entries[id] = val;
-      body.kind = "day"; body.date = date;
-      await ref.set(body);
-    }else{
-      if(val === null) return;
-      var nb = {kind:"day", date:date, entries:{}}; nb.entries[id] = val;
-      await ref.set(nb);
-    }
-  }
-}
-function persistEntry(date, id, val){
-  if(mode === "local"){
-    var d = Object.assign({}, remoteDays[date] || {});
-    if(val === null) delete d[id]; else d[id] = val;
-    remoteDays[date] = d;
-    saveLocal();
-    return;
-  }
-  if(mode !== "db") return;
-  if(!overlay[date]) overlay[date] = {};
-  overlay[date][id] = val;
-  enqueue("d_"+date, function(){ return withRetry(function(){ return writeEntry(date, id, val); }); });
-}
-function reconcileOverlay(){
-  Object.keys(overlay).forEach(function(date){
-    var r = remoteDays[date] || {};
-    Object.keys(overlay[date]).forEach(function(id){
-      var v = overlay[date][id], rv = r[id];
-      var match = v === null ? !(rv && typeof rv === "object") : (rv && rv.t === v.t);
-      if(match) delete overlay[date][id];
-    });
-    if(!Object.keys(overlay[date]).length) delete overlay[date];
-  });
-}
-
-var cfgWriting = false, cfgDirty = false;
-async function flushConfig(){
-  if(cfgWriting){ cfgDirty = true; return; }
-  cfgWriting = true;
-  try{
-    do{
-      cfgDirty = false;
-      var body = clone(cfg);
-      await withRetry(function(){ return cfgRef.set(body); });
-    }while(cfgDirty);
-  }catch(e){ onSaveError(e); }
-  finally{ cfgWriting = false; }
-}
-function persistConfig(){
-  cfgSaved = true;
-  if(mode === "local"){ saveLocal(); return; }
-  if(mode === "db") flushConfig();
-}
-function updateConfig(fn){
-  fn(cfg);
-  cfg = normalizeCfg(cfg);
-  persistConfig();
-  render();
-  if(view === "settings") rerenderSettings();
-}
-
-// ---------- başlangıç ----------
-function startLocal(){
-  mode = "local";
-  loadLocal();
-  cfgReady = true;
-  render();
-}
-async function boot(){
-  render();
-  var c = window.claude;
-  if(!c || typeof c.use !== "function"){ startLocal(); return; }
-  var dbNs = null, userNs = null, uid = null;
-  try{
-    var res = await Promise.all([c.use("db"), c.use("user")]);
-    dbNs = res[0]; userNs = res[1];
-  }catch(e){}
-  try{ uid = userNs ? await userNs.id() : null; }catch(e){ uid = null; }
-  if(!dbNs || !uid){ startLocal(); return; }
-
-  db = dbNs; mode = "db";
-  var base = "data/users/" + uid;
-  try{
-    cfgRef = db.doc(base + "/config");
-    baseCol = db.collection(base);
-  }catch(e){ db = null; startLocal(); return; }
-
-  loadTimer = setTimeout(function(){
-    if(!cfgReady){ cfgReady = true; }
-    stale = true; render();
-  }, 10000);
-
-  cfgRef.onSnapshot(function(snap){
-    if(snap.exists){
-      if(!cfgWriting && !cfgDirty) cfg = normalizeCfg(snap.data());
-      cfgSaved = true;
-    }
-    cfgReady = true;
-    if(!snap.metadata || !snap.metadata.fromCache){ stale = false; clearTimeout(loadTimer); }
-    render();
-    if(view === "settings") rerenderSettings();
-  }, function(err){
-    cfgReady = true; stale = true; clearTimeout(loadTimer); render();
-  });
-
-  baseCol.where("kind","==","day").orderBy("date","desc").limit(62).onSnapshot(function(snap){
-    var days = {};
-    snap.docs.forEach(function(d){
-      var b = d.data();
-      if(b && typeof b.date === "string" && b.entries && typeof b.entries === "object") days[b.date] = b.entries;
-    });
-    remoteDays = days;
-    reconcileOverlay();
-    render();
-  }, function(err){
-    stale = true; render();
-  });
-
-  render();
-}
-
-// ---------- geri bildirim ----------
-var actx = null;
-function beep(kind){
-  if(!cfg.sound) return;
-  try{
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    var tones = kind === "limit" ? [[880,0],[660,.2],[880,.4]] : [[740,0]];
-    tones.forEach(function(tn){
-      var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + tn[1];
-      o.type = "sine"; o.frequency.value = tn[0];
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
-      o.connect(g); g.connect(actx.destination);
-      o.start(t0); o.stop(t0 + 0.2);
-    });
-  }catch(e){}
-  try{ if(navigator.vibrate) navigator.vibrate(kind === "limit" ? [140,80,140,80,220] : [90]); }catch(e){}
-}
-
-var toastTimer = null;
-function toast(msg, tone, action){
-  var el = $("#toast"), btn = $("#toast-act");
-  el.dataset.tone = tone || "info";
-  $("#toast-msg").textContent = msg;
-  if(action){
-    btn.hidden = false; btn.textContent = action.label;
-    btn.onclick = function(){ hideToast(); action.fn(); };
-  }else{ btn.hidden = true; btn.onclick = null; }
-  el.hidden = false;
-  requestAnimationFrame(function(){ el.classList.add("show"); });
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, action ? 6500 : 3800);
-}
-function hideToast(){
-  var el = $("#toast");
-  el.classList.remove("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ el.hidden = true; }, 220);
-}
-
-// ---------- eylemler ----------
-function canAct(){ return mode !== "loading" && cfgReady && !readOnly; }
-
-function onAdd(){
-  if(!canAct()) return;
-  var s = stats(dayKey(Date.now()));
-  if(s.remaining === 0){ showOverConfirm(s); return; }
-  doAdd();
-}
-function doAdd(){
-  var b = activeBrand(), t = Date.now(), date = dayKey(t), id = newId();
-  var entry = {t:t, b:b.id, n:b.name, l:b.limit};
-  var before = stats(date);
-  if(!cfgSaved) persistConfig();
-  persistEntry(date, id, entry);
-  var after = stats(date);
-  render();
-  bump();
-  var undo = {label:"Geri al", fn:function(){ removeEntry(date, id, entry, true); }};
-  if(before.remaining > 0 && after.remaining === 0){
-    beep("limit");
-    showReached(after, date, id, entry);
-  }else if(after.over > 0){
-    beep("limit");
-    toast("Limit aşıldı · bugün +" + after.over, "bad", undo);
-  }else if(cfg.warnAt > 0 && after.remaining <= cfg.warnAt){
-    beep("warn");
-    toast("Son " + after.remaining + " hakkın kaldı", "warn", undo);
-  }else{
-    toast(hhmm(t) + " kaydedildi · " + after.remaining + " hakkın kaldı", "info", undo);
-  }
-}
-function removeEntry(date, id, entry, silent){
-  persistEntry(date, id, null);
-  render();
-  if(!silent){
-    toast(hhmm(entry.t) + " kaydı silindi", "info", {label:"Geri al", fn:function(){ persistEntry(date, id, {t:entry.t, b:entry.b, n:entry.n, l:entry.l}); render(); bump(); }});
-  }
-}
-function undoLast(){
-  if(!canAct()) return;
-  var date = dayKey(Date.now()), es = getEntries(date), e = es[es.length-1];
-  if(!e) return;
-  removeEntry(date, e.id, e, false);
-}
-function bump(){
-  var n = $("#cnt");
-  n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump");
-}
-
-// ---------- modal ----------
-var lastFocus = null, pendingUndo = null;
-function openModal(html, kind){
-  var m = $("#modal"), box = $("#modal-box");
-  box.className = kind;
-  m.classList.toggle("center", kind === "labelbox");
-  box.innerHTML = html;
-  if(m.hidden){ lastFocus = document.activeElement; }
-  m.hidden = false;
-  setTimeout(function(){
-    var f = box.querySelector("[autofocus]") || box.querySelector("button,input,select");
-    if(f) f.focus();
-  }, 40);
-}
-function closeModal(){
-  var m = $("#modal");
-  if(m.hidden) return;
-  m.hidden = true;
-  $("#modal-box").innerHTML = "";
-  view = null; editing = null; pendingUndo = null;
-  if(lastFocus && lastFocus.focus) lastFocus.focus();
-}
-
-function showReached(s, date, id, entry){
-  view = "label";
-  pendingUndo = {date:date, id:id, entry:entry};
-  var lim = s.mixed ? "Bugünkü limitin doldu." : "Limitin " + s.L + ".";
-  openModal(
-    '<h2 class="lb-title" id="dlg-title">Günlük limitine ulaştın</h2>' +
-    '<p class="lb-text">Bugün <b>' + s.count + ' sigara</b> içtin. ' + lim + ' Bundan sonraki her sigara limiti aşar.</p>' +
-    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Tamam</button></div>' +
-    '<button class="lb-link" type="button" data-act="undo-entry">Yanlışlıkla mı bastın? Geri al</button>',
-    "labelbox");
-}
-function showOverConfirm(s){
-  view = "label";
-  var txt = s.over > 0
-    ? "Bugün limitini <b>" + s.over + " sigara</b> aştın."
-    : "Bugün <b>" + s.count + " sigara</b> içtin" + (s.mixed ? ", limitin doldu." : ", limitin " + s.L + ".");
-  openModal(
-    '<h2 class="lb-title" id="dlg-title">Limitin doldu</h2>' +
-    '<p class="lb-text">' + txt + ' Bu sigara limitin üstüne yazılacak.</p>' +
-    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Vazgeç</button>' +
-    '<button class="lb-btn alt" type="button" data-act="force-add">Yine de ekle</button></div>',
-    "labelbox");
-}
-
-function settingsHTML(){
-  var rows = cfg.brands.map(function(b){
-    var on = b.id === cfg.active;
-    return '<li class="brow' + (on ? " on" : "") + '">' +
-      '<button class="brow-main" type="button" data-act="activate" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
-        '<span class="radio" aria-hidden="true"></span>' +
-        '<span class="brow-text"><b>' + esc(b.name) + '</b><small>' + TYPES[b.type].label + '</small></span>' +
-        '<span class="brow-lim"><b>' + b.limit + '</b><small>/gün</small></span>' +
-      '</button>' +
-      '<button class="icon-btn" type="button" data-act="edit" data-id="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' markasını düzenle">Düzenle</button>' +
-    '</li>';
-  }).join("");
-  var hours = [0,1,2,3,4,5,6].map(function(h){
-    return '<option value="' + h + '"' + (cfg.dayStart === h ? " selected" : "") + '>' + pad(h) + ':00</option>';
-  }).join("");
-  return '' +
-    '<div class="sheet-head"><h2 id="dlg-title">Markalar ve ayarlar</h2><button class="icon-btn" type="button" data-act="close">Kapat</button></div>' +
-    '<section class="sec"><h3>Markalar</h3>' +
-      '<p class="hint">Seçtiğin marka, + düğmesiyle kaydedilir ve kalan hakkın onun limitine göre hesaplanır.</p>' +
-      '<ul class="brows">' + rows + '</ul>' +
-      '<button class="wide" type="button" data-act="new-brand">+ Marka ekle</button>' +
-    '</section>' +
-    '<section class="sec"><h3>Uyarılar</h3>' +
-      '<div class="setrow"><div><b>Önceden uyar</b><small>' + (cfg.warnAt ? "Son " + cfg.warnAt + " hak kalınca sarı uyarı" : "Kapalı, yalnızca limitte uyarır") + '</small></div>' +
-        '<div class="stepper"><button type="button" data-act="warn-dec" aria-label="Önceden uyarıyı azalt">−</button><output>' + cfg.warnAt + '</output><button type="button" data-act="warn-inc" aria-label="Önceden uyarıyı artır">+</button></div></div>' +
-      '<label class="setrow" for="set-sound"><div><b>Ses ve titreşim</b><small>Uyarılarda kısa ses, destekleyen telefonlarda titreşim</small></div>' +
-        '<input type="checkbox" id="set-sound" class="switch"' + (cfg.sound ? " checked" : "") + '></label>' +
-    '</section>' +
-    '<section class="sec"><h3>Gün</h3>' +
-      '<label class="setrow" for="set-day"><div><b>Yeni gün başlangıcı</b><small>Gece yarısından sonra içtiklerin önceki güne sayılsın istersen ileri al</small></div>' +
-        '<select id="set-day">' + hours + '</select></label>' +
-    '</section>';
-}
-function openSettings(){ view = "settings"; editing = null; openModal(settingsHTML(), "sheet"); }
-function rerenderSettings(){
-  var box = $("#modal-box"), a = document.activeElement, key = null;
-  if(a && box.contains(a)) key = a.id ? "#" + a.id : (a.dataset.act ? '[data-act="' + a.dataset.act + '"]' + (a.dataset.id ? '[data-id="' + a.dataset.id + '"]' : "") : null);
-  box.innerHTML = settingsHTML();
-  if(key){ try{ var f = box.querySelector(key); if(f) f.focus(); }catch(e){} }
-}
-
-function brandFormHTML(){
-  var isNew = !editing.id;
-  var opts = Object.keys(TYPES).map(function(k){
-    return '<label class="seg-opt"><input type="radio" name="bf-type" value="' + k + '"' + (editing.type === k ? " checked" : "") + '>' +
-      '<span>' + TYPES[k].label + '<small>öneri ' + TYPES[k].def + ' / gün</small></span></label>';
-  }).join("");
-  return '' +
-    '<div class="sheet-head"><h2 id="dlg-title">' + (isNew ? "Yeni marka" : "Markayı düzenle") + '</h2><button class="icon-btn" type="button" data-act="back">Geri</button></div>' +
-    '<form id="bf" class="bf" novalidate>' +
-      '<label class="fl" for="bf-name">Marka adı</label>' +
-      '<input id="bf-name" class="input" maxlength="40" autocomplete="off" placeholder="Örn. Marlboro Touch" value="' + esc(editing.name) + '">' +
-      '<p class="err" id="bf-err" hidden>Bir marka adı yaz.</p>' +
-      '<fieldset class="fs"><legend class="fl">Tür</legend><div class="seg">' + opts + '</div></fieldset>' +
-      '<div class="fl" id="bf-lim-label" style="margin-top:6px">Günlük limit</div>' +
-      '<div class="stepper big" role="group" aria-labelledby="bf-lim-label"><button type="button" data-act="lim-dec" aria-label="Limiti azalt">−</button><output id="bf-limit" aria-live="polite">' + editing.limit + '</output><button type="button" data-act="lim-inc" aria-label="Limiti artır">+</button></div>' +
-      '<p class="hint">Tür seçince limit öneriye ayarlanır; sonra istediğin gibi değiştirebilirsin.</p>' +
-      '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div>' +
-      (!isNew && cfg.brands.length > 1 ? '<button type="button" class="btn danger" data-act="bf-del" id="bf-del">Markayı sil</button>' : '') +
-    '</form>';
-}
-function openBrandForm(id){
-  var b = id ? cfg.brands.filter(function(x){ return x.id === id; })[0] : null;
-  editing = b ? {id:b.id, name:b.name, type:b.type, limit:b.limit, confirmDel:false}
-              : {id:null, name:"", type:"orta", limit:TYPES.orta.def, confirmDel:false};
-  view = "brand";
-  openModal(brandFormHTML(), "sheet");
-  if(!b) setTimeout(function(){ var n = $("#bf-name"); if(n) n.focus(); }, 60);
-}
-function saveBrand(){
-  var name = (editing.name || "").trim();
-  if(!name){ $("#bf-err").hidden = false; $("#bf-name").focus(); return; }
-  updateConfig(function(c){
-    if(editing.id){
-      c.brands.forEach(function(b){ if(b.id === editing.id){ b.name = name; b.type = editing.type; b.limit = editing.limit; } });
-    }else{
-      var id = "b" + Date.now().toString(36);
-      c.brands.push({id:id, name:name, type:editing.type, limit:editing.limit});
-      c.active = id;
-    }
-  });
-  toast(editing.id ? "Marka güncellendi" : name + " eklendi ve seçildi", "info");
-  openSettings();
-}
-
-// ---------- çizim ----------
-function render(){
-  var now = Date.now(), today = dayKey(now), b = activeBrand(), s = stats(today);
-
-  $("#date").textContent = dateFmt.format(keyToDate(today));
-
-  // markalar
-  var chips = cfg.brands.map(function(x){
-    return '<button class="chip" type="button" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === cfg.active) + '">' + esc(x.name) + '<span class="lim">' + x.limit + '</span></button>';
-  }).join("") + '<button class="chip more" type="button" data-act="settings">Markalar</button>';
-  var chipsEl = $("#chips");
-  if(chipsEl.innerHTML !== chips) chipsEl.innerHTML = chips;
-  $("#seedhint").hidden = !(cfgReady && cfg.brands.some(function(x){ return x.id.indexOf("ornek-") === 0 && x.name.indexOf("Örnek") === 0; }));
-
-  // sigara
-  var cig = $("#cig"), burned = Math.min(1, s.used);
-  $("#cig-body").style.width = ((1 - burned) * 100) + "%";
-  cig.dataset.state = s.count === 0 ? "fresh" : (s.used > 1 + EPS ? "over" : (s.used >= 1 - EPS ? "done" : "lit"));
-  cig.style.setProperty("--n", s.L);
-  cig.classList.toggle("no-ticks", s.mixed || s.L > 30);
-
-  // sayı
-  $("#cnt").textContent = s.count;
-  $("#of").textContent = s.mixed ? "%" + s.pct : "/ " + s.L;
-
-  var tone, text;
-  if(s.over > 0){ tone = "bad"; text = "Limit aşıldı · +" + s.over; }
-  else if(s.remaining === 0){ tone = "bad"; text = "Limit doldu"; }
-  else if(s.count === 0){ tone = "ok"; text = "Bugün limit " + s.L; }
-  else if(cfg.warnAt > 0 && s.remaining <= cfg.warnAt){ tone = "warn"; text = "Son " + s.remaining + " hakkın kaldı"; }
-  else { tone = "ok"; text = s.remaining + " hakkın kaldı"; }
-  var pill = $("#pill"); pill.dataset.tone = tone; pill.textContent = text;
-
-  var last = lastEntryOverall();
-  if(last){
-    var a = ago(now - last.t);
-    $("#since").textContent = (a ? "Son sigara " + a + " önce" : "Son sigara az önce") + " · " + hhmm(last.t);
-  }else $("#since").textContent = "Henüz kayıt yok";
-  $("#mixnote").hidden = !s.mixed;
-
-  // düğmeler
-  var add = $("#add");
-  add.disabled = !canAct();
-  add.dataset.state = s.remaining === 0 ? "full" : "";
-  $("#add-title").textContent = mode === "loading" || !cfgReady ? "Yükleniyor…" : (readOnly ? "Kayıt yapılamıyor" : "Sigara içtim");
-  $("#add-brand").textContent = b.name + " · " + TYPES[b.type].label + " · limit " + b.limit;
-  $("#undo").disabled = s.count === 0 || !canAct();
-
-  renderChart();
-  renderLog(today, s);
-
-  // durum
-  var st;
-  if(mode === "loading") st = "Kayıtlar yükleniyor…";
-  else if(mode === "db"){
-    if(readOnly) st = "Bu sayfada kayıt yapma iznin yok.";
-    else if(stale) st = "Sunucuya ulaşılamadı; gösterilen veriler güncel olmayabilir.";
-    else if(saveFailed && Object.keys(overlay).length) st = "Bazı kayıtlar henüz kaydedilmedi.";
-    else st = "Kayıtlar hesabına kaydediliyor; bu sayfayı açtığın her cihazda aynı.";
-  }else st = localBroken ? "Bu tarayıcı kayıt tutmuyor; sayfa kapanınca sayaç sıfırlanır." : "Kayıtlar bu cihazda, bu tarayıcıda tutuluyor.";
-  $("#status").textContent = st;
-}
-
-function renderChart(){
-  var keys = lastNDays(7), L = activeBrand().limit;
-  var data = keys.map(function(k){
-    var es = getEntries(k), used = 0;
-    es.forEach(function(e){ used += 1/Math.max(1, e.l || L); });
-    return {k:k, count:es.length, used:used, lim: es.length ? es.length/used : L};
-  });
-  var max = Math.max.apply(null, [1].concat(data.map(function(d){ return Math.max(d.count, d.lim); })));
-  $("#bars").innerHTML = data.map(function(d, i){
-    var isToday = i === 6;
-    var tn = d.used > 1 + EPS ? "bad" : (d.used >= 1 - EPS ? "warn" : "ok");
-    var day = isToday ? "Bugün" : DAYS_SHORT[keyToDate(d.k).getDay()];
-    return '<div class="bar-col' + (isToday ? " today" : "") + '" role="img" aria-label="' + day + ': ' + d.count + ' sigara, limit ' + nf1.format(d.lim) + '">' +
-      '<span class="bar-val">' + (d.count || "") + '</span>' +
-      '<div class="bar-area"><div class="bar" data-tone="' + tn + '" style="height:' + (d.count / max * 100) + '%"></div>' +
-      ((d.count || isToday) ? '<div class="bar-lim" style="bottom:' + (d.lim / max * 100) + '%"></div>' : '') + '</div>' +
-      '<span class="bar-day">' + day + '</span></div>';
-  }).join("");
-
-  // ortalama: penceredeki ilk kayıtlı günden itibaren
-  var earliest = Object.keys(remoteDays).concat(Object.keys(overlay)).filter(function(k){ return getEntries(k).length; }).sort()[0];
-  var avgEl = $("#avg");
-  if(!earliest){ avgEl.textContent = "Henüz veri yok"; return; }
-  var from = 0;
-  if(earliest > keys[0]) from = keys.indexOf(earliest) >= 0 ? keys.indexOf(earliest) : 0;
-  var span = data.slice(from), sum = 0, within = 0;
-  span.forEach(function(d){ sum += d.count; if(d.used <= 1 + EPS) within++; });
-  avgEl.textContent = "Ort. " + nf1.format(sum / span.length) + "/gün · " + within + "/" + span.length + " gün limit içinde";
-}
-
-function renderLog(today, s){
-  var es = s.entries.slice().reverse();
-  var brandOf = function(id){ var x = cfg.brands.filter(function(b){ return b.id === id; })[0]; return x ? x.name : ""; };
-  $("#log").innerHTML = es.length ? es.map(function(e, i){
-    return '<li><span class="t">' + hhmm(e.t) + '</span>' +
-      '<span class="n"><b>' + (es.length - i) + '.</b> ' + esc(e.n || brandOf(e.b) || "Sigara") + '</span>' +
-      '<button class="del" type="button" data-del="' + esc(e.id) + '" aria-label="' + hhmm(e.t) + ' kaydını sil">Sil</button></li>';
-  }).join("") : '<li class="empty">Henüz kayıt yok. İçtiğinde büyük turuncu düğmeye bas.</li>';
-  $("#logsum").textContent = es.length ? "İlk " + hhmm(s.entries[0].t) + " · son " + hhmm(es[0].t) : "";
-}
-
-// ---------- olaylar ----------
-$("#add").addEventListener("click", onAdd);
-$("#undo").addEventListener("click", undoLast);
-$("#settings-btn").addEventListener("click", openSettings);
-$("#chips").addEventListener("click", function(ev){
-  var b = ev.target.closest("button"); if(!b) return;
-  if(b.dataset.act === "settings"){ openSettings(); return; }
-  if(!cfgReady || readOnly) return;
-  var id = b.dataset.id;
-  if(id && id !== cfg.active) updateConfig(function(c){ c.active = id; });
-});
-$("#log").addEventListener("click", function(ev){
-  var b = ev.target.closest("[data-del]"); if(!b || !canAct()) return;
-  var date = dayKey(Date.now()), e = getEntries(date).filter(function(x){ return x.id === b.dataset.del; })[0];
-  if(e) removeEntry(date, e.id, e, false);
-});
-$("#modal").addEventListener("click", function(ev){ if(ev.target === this) closeModal(); });
-document.addEventListener("keydown", function(ev){
-  if(ev.key === "Escape" && !$("#modal").hidden){
-    if(view === "brand") openSettings(); else closeModal();
-  }
-});
-
-var box = $("#modal-box");
-box.addEventListener("click", function(ev){
-  var b = ev.target.closest("[data-act]"); if(!b) return;
-  var act = b.dataset.act;
-  if(act === "close" || act === "ok"){ closeModal(); return; }
-  if(act === "force-add"){ closeModal(); doAdd(); return; }
-  if(act === "undo-entry"){
-    var p = pendingUndo; closeModal();
-    if(p) removeEntry(p.date, p.id, p.entry, true);
-    return;
-  }
-  if(act === "back"){ openSettings(); return; }
-  if(!cfgReady || readOnly){ toast("Ayarlar henüz yüklenmedi", "info"); return; }
-  if(act === "activate"){ var id = b.dataset.id; updateConfig(function(c){ c.active = id; }); return; }
-  if(act === "edit"){ openBrandForm(b.dataset.id); return; }
-  if(act === "new-brand"){ openBrandForm(null); return; }
-  if(act === "warn-dec"){ updateConfig(function(c){ c.warnAt = Math.max(0, c.warnAt - 1); }); return; }
-  if(act === "warn-inc"){ updateConfig(function(c){ c.warnAt = Math.min(5, c.warnAt + 1); }); return; }
-  if(act === "lim-dec" || act === "lim-inc"){
-    editing.limit = Math.max(1, Math.min(60, editing.limit + (act === "lim-inc" ? 1 : -1)));
-    $("#bf-limit").textContent = editing.limit; return;
-  }
-  if(act === "bf-del"){
-    if(!editing.confirmDel){ editing.confirmDel = true; b.textContent = "Silmek için tekrar dokun"; return; }
-    var delId = editing.id, delName = editing.name;
-    updateConfig(function(c){
-      c.brands = c.brands.filter(function(x){ return x.id !== delId; });
-      if(c.active === delId && c.brands.length) c.active = c.brands[0].id;
-    });
-    toast(delName + " silindi. Geçmiş kayıtlar duruyor.", "info");
-    openSettings();
-  }
-});
-box.addEventListener("change", function(ev){
-  var t = ev.target;
-  if(t.id === "set-sound"){ var v = t.checked; updateConfig(function(c){ c.sound = v; }); return; }
-  if(t.id === "set-day"){ var h = parseInt(t.value, 10); updateConfig(function(c){ c.dayStart = h; }); return; }
-  if(t.name === "bf-type" && editing){
-    editing.type = t.value; editing.limit = TYPES[t.value].def;
-    $("#bf-limit").textContent = editing.limit;
-  }
-});
-box.addEventListener("input", function(ev){
-  if(ev.target.id === "bf-name" && editing){ editing.name = ev.target.value; $("#bf-err").hidden = true; }
-});
-box.addEventListener("submit", function(ev){
-  if(ev.target.id === "bf"){ ev.preventDefault(); if(cfgReady && !readOnly) saveBrand(); }
-});
-
-setInterval(render, 30000);
-document.addEventListener("visibilitychange", function(){ if(!document.hidden) render(); });
-
-boot();
-})();
-</script>
+<noscript><p style="padding:16px">Sigara Sayacı'nın çalışması için JavaScript gerekiyor.</p></noscript>
 </body>
 </html>

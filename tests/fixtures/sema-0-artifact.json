@@ -1,0 +1,18 @@
+{
+  "uygulama": "sigara-sayaci",
+  "sema": 0,
+  "cfg": {
+    "v": 1,
+    "brands": [{ "id": "btest2", "name": "Deneme Orta", "type": "orta", "limit": 10 }],
+    "active": "btest2", "warnAt": 2, "dayStart": 0, "sound": true
+  },
+  "days": [
+    { "kind": "day", "date": "2026-12-02", "entries": {
+      "c1": { "t": 1796198400000, "b": "btest2", "n": "Deneme Orta", "l": 10 },
+      "c2": { "t": 1796202000000, "b": "btest2", "n": "Deneme Orta", "l": 10 }
+    } },
+    { "kind": "day", "date": "2026-12-03", "entries": {
+      "c3": { "t": 1796284800000, "b": "btest2", "n": "Deneme Orta" }
+    } }
+  ]
+}

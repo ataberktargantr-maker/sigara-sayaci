@@ -1,0 +1,11 @@
+{
+  "name": "sigara-sayaci",
+  "private": true,
+  "description": "Telefona kurulabilen, internetsiz çalışan kişisel sigara sayacı (PWA).",
+  "type": "module",
+  "scripts": {
+    "test": "TZ=Europe/Istanbul node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/calistir.mjs",
+    "sunucu": "node tests/e2e/sunucu.mjs"
+  }
+}
