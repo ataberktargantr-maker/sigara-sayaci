@@ -1,6 +1,6 @@
 // Uygulamanın bellekteki durumu ve veri işlemleri. Arayüz modülleri buradan okur ve yazar.
 
-import { gunAnahtari, kullanim } from "./core/limit.js";
+import { gunAnahtari, kullanim, aralikKalan } from "./core/limit.js";
 import { ayarlariDuzenle, etkinMarka } from "./core/ayarlar.js";
 import { birlestir } from "./core/yedek.js";
 import * as depo from "./store.js";
@@ -53,6 +53,12 @@ export function durumu(gun) {
 
 export function sonKayit() { return D.kayitlar.length ? D.kayitlar[D.kayitlar.length - 1] : null; }
 export function islemYapilabilir() { return D.hazir; }
+
+/** Aralık hedefine kalan süre (ms); hedef kapalıysa 0. */
+export function aralikKalani(simdi = Date.now()) {
+  const a = D.cfg.aralik, son = sonKayit();
+  return a.acik && son ? aralikKalan(son.t, a.dk, simdi) : 0;
+}
 
 export function yeniId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 

@@ -121,6 +121,7 @@ test("bozuk alanlar temizlenir, uzun adlar kısaltılır", () => {
   assert.equal(g.ayarlar.brands[0].adet, 1);
   assert.equal(g.ayarlar.warnAt, 5);
   assert.equal(g.ayarlar.dayStart, 0);
+  assert.deepEqual(g.ayarlar.aralik, { acik: false, dk: 60 });     // eski yedekte yok: kapalı
 });
 
 test("birleştirme: cihazdaki kayıtlar kalır, yeni olanlar eklenir, tekrar etmez", () => {

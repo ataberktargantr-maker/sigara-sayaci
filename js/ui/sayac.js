@@ -1,6 +1,6 @@
 // Ana ekran: yanan sigara göstergesi, sayaç, + düğmesi, geri alma, son 7 gün ve bugünün listesi.
 
-import { D, bugun, durumu, etkin, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle } from "../durum.js";
+import { D, bugun, durumu, etkin, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani } from "../durum.js";
 import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
 import { TURLER, ornekMi } from "../core/ayarlar.js";
 import { sigaraBasi, harcama, birikim } from "../core/para.js";
@@ -58,6 +58,12 @@ export function sayacCiz() {
     const a = gecen(now - son.t);
     $("#since").textContent = (a ? "Son sigara " + a + " önce" : "Son sigara az önce") + " · " + hhmm(son.t);
   } else $("#since").textContent = "Henüz kayıt yok";
+  const ar = $("#aralik"), kalanMs = aralikKalani(now);
+  ar.hidden = !(D.cfg.aralik.acik && son);
+  if (!ar.hidden) {
+    ar.dataset.tone = kalanMs > 0 ? "bekle" : "tamam";
+    ar.textContent = kalanMs > 0 ? "Hedefe " + dakika(kalanMs) + " var" : D.cfg.aralik.dk + " dk aralık tamam";
+  }
   $("#mixnote").hidden = !s.mixed;
 
   // düğmeler
@@ -138,12 +144,31 @@ function listeCiz(s) {
   $("#logsum").textContent = es.length ? "İlk " + hhmm(s.entries[0].t) + " · son " + hhmm(es[0].t) : "";
 }
 
+/** Kalan süreyi yukarı yuvarlayarak yazar: 61 sn → "2 dk", 75 dk → "1 sa 15 dk". */
+function dakika(ms) {
+  const m = Math.ceil(ms / 60000);
+  return m < 60 ? m + " dk" : Math.floor(m / 60) + " sa" + (m % 60 ? " " + (m % 60) + " dk" : "");
+}
+
 // ---------- eylemler ----------
 function ekleTiklandi() {
   if (!islemYapilabilir()) return;
   const s = durumu(bugun());
   if (s.remaining === 0) { asimOnayi(s); return; }
+  const kalan = aralikKalani();
+  if (kalan > 0) { aralikOnayi(kalan); return; }
   ekle();
+}
+
+function aralikOnayi(kalan) {
+  const son = sonKayit();
+  modalAc(
+    '<h2 class="lb-title" id="dlg-title">Hedefe ' + dakika(kalan) + " var</h2>" +
+    '<p class="lb-text">Aralık hedefin <b>' + D.cfg.aralik.dk + " dk</b>. Son sigara " + hhmm(son.t) +
+      ", hedefe göre sonraki <b>" + hhmm(son.t + D.cfg.aralik.dk * 60000) + "</b>. Biraz daha beklemeyi dene.</p>" +
+    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Bekleyeceğim</button>' +
+    '<button class="lb-btn alt" type="button" data-act="force-add">Yine de ekle</button></div>',
+    "labelbox", "etiket");
 }
 
 function ekle() {

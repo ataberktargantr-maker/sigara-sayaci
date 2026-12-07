@@ -9,6 +9,9 @@ export const TURLER = {
 
 export const TEMALAR = ["sistem", "acik", "koyu"];
 
+/** Aralık hedefi seçenekleri (dakika). */
+export const ARALIKLAR = [15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240];
+
 export const ORNEK = {
   brands: [
     { id: "ornek-agir", name: "Örnek ağır", type: "agir", limit: 8, fiyat: null, adet: 20 },
@@ -18,7 +21,8 @@ export const ORNEK = {
   warnAt: 2,
   dayStart: 0,
   sound: true,
-  tema: "sistem"
+  tema: "sistem",
+  aralik: { acik: false, dk: 60 }
 };
 
 export function tamSayi(v, min, max, def) {
@@ -64,10 +68,16 @@ export function ayarlariDuzenle(c) {
     warnAt: tamSayi(c.warnAt, 0, 5, 2),
     dayStart: tamSayi(c.dayStart, 0, 6, 0),
     sound: c.sound !== false,
-    tema: TEMALAR.includes(c.tema) ? c.tema : "sistem"
+    tema: TEMALAR.includes(c.tema) ? c.tema : "sistem",
+    aralik: aralikDuzenle(c.aralik)
   };
   if (!out.brands.some(b => b.id === out.active)) out.active = out.brands[0].id;
   return out;
+}
+
+function aralikDuzenle(a) {
+  a = (a && typeof a === "object") ? a : {};
+  return { acik: a.acik === true, dk: tamSayi(a.dk, 5, 480, 60) };
 }
 
 export function etkinMarka(cfg) {

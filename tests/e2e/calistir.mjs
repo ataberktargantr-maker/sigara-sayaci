@@ -162,6 +162,27 @@ async function ana() {
     await s.waitForTimeout(250);
   });
 
+  await adim("aralık hedefi: erken basınca 'Hedefe … var' sorusu", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click("label[for=set-aralik]");
+    await s.waitForSelector("#set-aralik-dk");
+    await s.selectOption("#set-aralik-dk", "30");
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    const once = await sayi(s);
+    await s.click("#add");
+    await s.waitForSelector(".labelbox");
+    assert.match(await s.locator("#dlg-title").innerText(), /^Hedefe \d+ dk var$/);
+    assert.match(await s.locator("#aralik").innerText(), /^Hedefe \d+ dk var$/);
+    await s.click('[data-act="ok"]');
+    assert.equal(await sayi(s), once);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click("label[for=set-aralik]");
+    await s.waitForSelector("#set-aralik-dk", { state: "detached" });
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+  });
+
   await adim("son 2 hak: sarı uyarı", async () => {
     await ekle(s, 2);                   // 6/8
     assert.equal(await s.locator("#pill").innerText(), "Son 2 hakkın kaldı");

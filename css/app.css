@@ -313,3 +313,8 @@ html.bant-yok .kur-bandi, html.ornek-yok #seedhint{display:none}
 .birikim b{color:var(--ok)}
 .fiyat-satir{margin-top:4px}
 .fiyat-satir > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+
+/* aralık hedefi */
+.aralik{font-size:13px;font-weight:700;line-height:1.3}
+.aralik[data-tone="bekle"]{color:var(--warn-text)}
+.aralik[data-tone="tamam"]{color:var(--ok)}

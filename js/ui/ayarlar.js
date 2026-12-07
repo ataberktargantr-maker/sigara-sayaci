@@ -1,7 +1,7 @@
 // Ayarlar sayfası: markalar, uyarılar, gün başlangıcı, tema, yedekten geri yükleme, uygulama bilgisi.
 
 import { D, ayarGuncelle, iceAktar } from "../durum.js";
-import { TURLER, tamSayi, ADET_VARSAYILAN } from "../core/ayarlar.js";
+import { TURLER, tamSayi, ADET_VARSAYILAN, ARALIKLAR } from "../core/ayarlar.js";
 import { paraOku, sigaraBasi } from "../core/para.js";
 import { pad } from "../core/limit.js";
 import { yedekCoz } from "../core/yedek.js";
@@ -32,6 +32,9 @@ function ayarlarHTML() {
   }).join("");
   const saatler = [0, 1, 2, 3, 4, 5, 6].map((h) =>
     '<option value="' + h + '"' + (cfg.dayStart === h ? " selected" : "") + ">" + pad(h) + ":00</option>").join("");
+  const dkler = ARALIKLAR.indexOf(cfg.aralik.dk) >= 0 ? ARALIKLAR : ARALIKLAR.concat(cfg.aralik.dk).sort((a, b) => a - b);
+  const aralikSecenek = dkler.map((m) =>
+    '<option value="' + m + '"' + (cfg.aralik.dk === m ? " selected" : "") + ">" + (m < 60 ? m + " dk" : (m / 60 | 0) + " sa" + (m % 60 ? " " + (m % 60) + " dk" : "")) + "</option>").join("");
   const temalar = Object.keys(TEMA_ADI).map((k) =>
     '<label class="seg-opt"><input type="radio" name="set-tema" value="' + k + '"' + (cfg.tema === k ? " checked" : "") + "><span>" + TEMA_ADI[k] + "</span></label>").join("");
 
@@ -52,6 +55,14 @@ function ayarlarHTML() {
         '<div class="stepper"><button type="button" data-act="warn-dec" aria-label="Önceden uyarıyı azalt">−</button><output aria-live="polite">' + cfg.warnAt + '</output><button type="button" data-act="warn-inc" aria-label="Önceden uyarıyı artır">+</button></div></div>' +
       '<label class="setrow" for="set-sound"><div><b>Ses ve titreşim</b><small>Uyarılarda kısa ses, destekleyen telefonlarda titreşim</small></div>' +
         '<input type="checkbox" id="set-sound" class="switch"' + (cfg.sound ? " checked" : "") + "></label>" +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Hedefler</h2>' +
+      '<label class="setrow" for="set-aralik"><div><b>Aralık hedefi</b><small>İki sigara arasında en az bu kadar bekle; erken basarsan sorar</small></div>' +
+        '<input type="checkbox" id="set-aralik" class="switch"' + (cfg.aralik.acik ? " checked" : "") + "></label>" +
+      (cfg.aralik.acik
+        ? '<label class="setrow" for="set-aralik-dk"><div><b>En az</b><small>Son sigaradan sonra geçmesi gereken süre</small></div>' +
+          '<select id="set-aralik-dk">' + aralikSecenek + "</select></label>"
+        : "") +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Gün</h2>' +
       '<label class="setrow" for="set-day"><div><b>Yeni gün başlangıcı</b><small>Gece yarısından sonra içtiklerin önceki güne sayılsın istersen ileri al</small></div>' +
@@ -253,6 +264,8 @@ export function ayarlarKur() {
     const t = ev.target;
     if (!D.hazir) return;
     if (t.id === "set-sound") { const v = t.checked; ayarGuncelle((c) => { c.sound = v; }); return; }
+    if (t.id === "set-aralik") { const v = t.checked; ayarGuncelle((c) => { c.aralik.acik = v; }); return; }
+    if (t.id === "set-aralik-dk") { const m = tamSayi(t.value, 5, 480, 60); ayarGuncelle((c) => { c.aralik.dk = m; }); return; }
     if (t.id === "set-day") { const h = tamSayi(t.value, 0, 6, 0); ayarGuncelle((c) => { c.dayStart = h; }); return; }
     if (t.name === "set-tema") { const v = t.value; ayarGuncelle((c) => { c.tema = v; }); }
   });
