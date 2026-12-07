@@ -236,7 +236,7 @@ async function ana() {
     assert.equal(await s.locator("#plan-hafta").innerText(), "Bu hafta: 9");
     assert.equal(await s.locator("#plan-satir").isVisible(), true);
     // bugünün önceki kayıtları limit 8 ile kaydedildi: 4/8 = %50 kullanıldı, kalan 0,5 × 9 = 4
-    assert.match(await s.locator("#add-brand").innerText(), /limit 9$/);
+    assert.match(await s.locator("#add-brand").innerText(), /limit\s9$/);
     assert.equal(await s.locator("#pill").innerText(), "4 hakkın kaldı");
     assert.match(await s.locator("#chips").innerText(), /Örnek hafif\s*14/);   // 12 × 9/8 = 13,5 → 14
     await s.screenshot({ path: CIKTI + "05-plan-sayac.png" });

@@ -82,7 +82,8 @@ export function sayacCiz() {
   add.disabled = !islemYapilabilir();
   add.dataset.state = s.remaining === 0 ? "full" : "";
   $("#add-title").textContent = D.hazir ? "Sigara içtim" : "Yükleniyor…";
-  $("#add-brand").textContent = b.name + " · " + TURLER[b.type].label + " · limit " + s.L;
+  // Tür ve limit tek parça kalsın; dar ekranda "9" tek başına alt satıra düşmesin.
+  $("#add-brand").textContent = b.name + "\u00a0· " + (TURLER[b.type].label + " · limit " + s.L).replace(/ /g, "\u00a0");
   $("#undo").disabled = s.count === 0 || !islemYapilabilir();
   const ist = istekSayisi(today);
   $("#istek").disabled = !islemYapilabilir();
