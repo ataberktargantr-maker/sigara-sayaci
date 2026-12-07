@@ -1,18 +1,30 @@
 // Ana ekran: yanan sigara göstergesi, sayaç, + düğmesi, geri alma, son 7 gün ve bugünün listesi.
 
-import { D, bugun, durumu, etkin, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle } from "../durum.js";
+import { D, bugun, durumu, etkin, limitOf, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, kayitGuncelle, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani, istekEkle, istekKaldir, istekSayisi } from "../durum.js";
 import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
 import { TURLER, ornekMi } from "../core/ayarlar.js";
-import { $, esc, hhmm, gecen, nf1, tarihBicim, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
+import { sigaraBasi, harcama, birikim } from "../core/para.js";
+import { planLimiti, sonrakiAzalma } from "../core/plan.js";
+import { ETIKETLER, ETIKET_AD } from "../core/etiketler.js";
+import { $, esc, hhmm, gecen, nf1, tl, tarihBicim, kisaTarih, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
+import { markaFormuAc } from "./ayarlar.js";
 
 let bekleyenGeriAl = null;
+let nedenId = null;        // "Neden içtin?" sorusunun ait olduğu kayıt
+const NEDEN_SURE = 15 * 60000;
 
+// Açılışta içerik kaymasın diye bazı öğelerin görünürlüğü localStorage'da da tutulur;
+// index.html'deki küçük betik ilk boyamadan önce bunları <html> sınıfı olarak uygular.
 const ORNEK_BAYRAK = "sigara-sayaci-ornek";
+const PLAN_BAYRAK = "sigara-sayaci-plan";
 function ornekBayragi() {
   try { return localStorage.getItem(ORNEK_BAYRAK) !== "0"; } catch (e) { return false; }
 }
-export function ornekBayraginiYaz() {
-  try { localStorage.setItem(ORNEK_BAYRAK, ornekMi(D.cfg) ? "1" : "0"); } catch (e) {}
+export function bayraklariYaz() {
+  try {
+    localStorage.setItem(ORNEK_BAYRAK, ornekMi(D.cfg) ? "1" : "0");
+    localStorage.setItem(PLAN_BAYRAK, D.cfg.plan ? "1" : "0");
+  } catch (e) {}
 }
 
 export function sayacCiz() {
@@ -23,7 +35,7 @@ export function sayacCiz() {
   // markalar
   const chips = D.cfg.brands.map((x) =>
     '<button class="chip" type="button" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === D.cfg.active) + '">' +
-      esc(x.name) + '<span class="lim">' + x.limit + '</span></button>'
+      esc(x.name) + '<span class="lim">' + limitOf(x, today) + '</span></button>'
   ).join("") + '<a class="chip more" href="#/ayarlar">Markalar</a>';
   const chipsEl = $("#chips");
   if (chipsEl.innerHTML !== chips) chipsEl.innerHTML = chips;
@@ -56,24 +68,85 @@ export function sayacCiz() {
     const a = gecen(now - son.t);
     $("#since").textContent = (a ? "Son sigara " + a + " önce" : "Son sigara az önce") + " · " + hhmm(son.t);
   } else $("#since").textContent = "Henüz kayıt yok";
+  const ar = $("#aralik"), kalanMs = aralikKalani(now);
+  ar.hidden = !(D.cfg.aralik.acik && son);
+  if (!ar.hidden) {
+    ar.dataset.tone = kalanMs > 0 ? "bekle" : "tamam";
+    ar.textContent = kalanMs > 0 ? "Hedefe " + dakika(kalanMs) + " var" : D.cfg.aralik.dk + " dk aralık tamam";
+  }
   $("#mixnote").hidden = !s.mixed;
+  planSatiriCiz(today);
 
   // düğmeler
   const add = $("#add");
   add.disabled = !islemYapilabilir();
   add.dataset.state = s.remaining === 0 ? "full" : "";
   $("#add-title").textContent = D.hazir ? "Sigara içtim" : "Yükleniyor…";
-  $("#add-brand").textContent = b.name + " · " + TURLER[b.type].label + " · limit " + b.limit;
+  // Tür ve limit tek parça kalsın; dar ekranda "9" tek başına alt satıra düşmesin.
+  $("#add-brand").textContent = b.name + "\u00a0· " + (TURLER[b.type].label + " · limit " + s.L).replace(/ /g, "\u00a0");
   $("#undo").disabled = s.count === 0 || !islemYapilabilir();
+  const ist = istekSayisi(today);
+  $("#istek").disabled = !islemYapilabilir();
+  $("#istek-say").textContent = ist ? "Bugün " + ist + " kez" : "";
 
+  nedenCiz(now);
   grafikCiz();
+  harcamaCiz(today);
   listeCiz(s);
 }
 
+function nedenCiz(now) {
+  const kutu = $("#neden");
+  const e = nedenId ? D.kayitlar.find((x) => x.id === nedenId) : null;
+  // Soru yalnızca son kayıt için, etiketlenmemişse ve 15 dakika içinde gösterilir.
+  if (!e || e.g || e !== sonKayit() || now - e.t > NEDEN_SURE || !D.cfg.etiketSor) {
+    nedenId = null;
+    kutu.hidden = true;
+    return;
+  }
+  if (kutu.hidden) {
+    $("#neden-saat").textContent = hhmm(e.t);
+    kutu.hidden = false;
+  }
+}
+
+function harcamaCiz(today) {
+  const kutu = $("#harcama-ic");
+  const fiyatVar = D.cfg.brands.some((x) => x.fiyat > 0) || D.kayitlar.some((e) => typeof e.f === "number");
+  let html;
+  if (!fiyatVar) {
+    html = '<p class="hint">Markanın paket fiyatını yazarsan bugün, bu hafta ve bu ay ne harcadığını burada görürsün.</p>' +
+      '<button class="btn" type="button" data-act="fiyat-gir">Paket fiyatını yaz</button>';
+  } else {
+    const h = harcama(D.kayitlar, D.cfg.brands, today);
+    const istekGunleri = new Set(D.istekler.map((x) => x.gun));
+    const m = etkin();
+    const b = birikim({ gunler: D.gunler, istekGunleri, bugun: today, limitGun: (g) => limitOf(m, g), markalar: D.cfg.brands, varsayilanFiyat: sigaraBasi(m) });
+    const hucre = (ad, v) => "<div><dt>" + ad + "</dt><dd>" + tl(v) + "</dd></div>";
+    html = '<dl class="rakamlar">' + hucre("Bugün", h.bugun) + hucre("Bu hafta", h.hafta) + hucre("Bu ay", h.ay) + "</dl>" +
+      '<p class="birikim">' + (b.gun
+        ? "Limitin altında kaldığın " + b.gun + " günde <b>" + tl(b.toplam) + "</b> cebinde kaldı" + (b.buAy > 0 && b.buAy < b.toplam - 0.5 ? " · bu ay " + tl(b.buAy) : "") + "."
+        : "Limitin altında kaldığın günlerde içmediğin sigaraların parası burada birikir.") + "</p>" +
+      (h.fiyatsiz ? '<p class="hint">Bu ay ' + h.fiyatsiz + " sigaranın fiyatı bilinmiyor; hesaba katılmadı.</p>" : "");
+  }
+  if (kutu.innerHTML !== html) kutu.innerHTML = html;
+}
+
+function planSatiriCiz(today) {
+  const p = D.cfg.plan;
+  if (D.hazir) document.documentElement.classList.toggle("plan-var", !!p);
+  if (!p) return;
+  const bagli = D.cfg.brands.find((x) => x.id === p.marka);
+  const sonraki = sonrakiAzalma(p, today);
+  $("#plan-hafta").textContent = "Bu hafta: " + planLimiti(p, today);
+  $("#plan-not").textContent = (sonraki ? "Sonraki adım " + kisaTarih(sonraki.gun) + ": " + sonraki.limit + " · hedef " + p.hedef : "Hedefe ulaştın") +
+    (bagli && bagli.id !== D.cfg.active ? " · " + bagli.name + " için" : "");
+}
+
 function grafikCiz() {
-  const keys = sonNGun(7, Date.now(), D.cfg.dayStart), L = etkin().limit;
+  const keys = sonNGun(7, Date.now(), D.cfg.dayStart), b = etkin();
   const data = keys.map((k) => {
-    const es = gunKayitlari(k);
+    const es = gunKayitlari(k), L = limitOf(b, k);
     let used = 0;
     es.forEach((e) => { used += 1 / Math.max(1, e.l || L); });
     return { k, count: es.length, used, lim: gunLimiti(es, L) };
@@ -107,10 +180,17 @@ function listeCiz(s) {
   const markaAdi = (id) => { const x = D.cfg.brands.find((b) => b.id === id); return x ? x.name : ""; };
   $("#log").innerHTML = es.length ? es.map((e, i) =>
     '<li><span class="t">' + hhmm(e.t) + "</span>" +
-    '<span class="n"><b>' + (es.length - i) + ".</b> " + esc(e.n || markaAdi(e.b) || "Sigara") + "</span>" +
+    '<span class="n"><b>' + (es.length - i) + ".</b> " + esc(e.n || markaAdi(e.b) || "Sigara") +
+      (e.g ? ' <span class="etiket">' + ETIKET_AD[e.g] + "</span>" : "") + "</span>" +
     '<button class="del" type="button" data-del="' + esc(e.id) + '" aria-label="' + hhmm(e.t) + ' kaydını sil">Sil</button></li>'
   ).join("") : '<li class="empty">Henüz kayıt yok. İçtiğinde büyük turuncu düğmeye bas.</li>';
   $("#logsum").textContent = es.length ? "İlk " + hhmm(s.entries[0].t) + " · son " + hhmm(es[0].t) : "";
+}
+
+/** Kalan süreyi yukarı yuvarlayarak yazar: 61 sn → "2 dk", 75 dk → "1 sa 15 dk". */
+function dakika(ms) {
+  const m = Math.ceil(ms / 60000);
+  return m < 60 ? m + " dk" : Math.floor(m / 60) + " sa" + (m % 60 ? " " + (m % 60) + " dk" : "");
 }
 
 // ---------- eylemler ----------
@@ -118,14 +198,30 @@ function ekleTiklandi() {
   if (!islemYapilabilir()) return;
   const s = durumu(bugun());
   if (s.remaining === 0) { asimOnayi(s); return; }
+  const kalan = aralikKalani();
+  if (kalan > 0) { aralikOnayi(kalan); return; }
   ekle();
+}
+
+function aralikOnayi(kalan) {
+  const son = sonKayit();
+  modalAc(
+    '<h2 class="lb-title" id="dlg-title">Hedefe ' + dakika(kalan) + " var</h2>" +
+    '<p class="lb-text">Aralık hedefin <b>' + D.cfg.aralik.dk + " dk</b>. Son sigara " + hhmm(son.t) +
+      ", hedefe göre sonraki <b>" + hhmm(son.t + D.cfg.aralik.dk * 60000) + "</b>. Biraz daha beklemeyi dene.</p>" +
+    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Bekleyeceğim</button>' +
+    '<button class="lb-btn alt" type="button" data-act="force-add">Yine de ekle</button></div>',
+    "labelbox", "etiket");
 }
 
 function ekle() {
   const b = etkin(), t = Date.now(), gun = bugun(), id = yeniId();
-  const entry = { id, t, gun, b: b.id, n: b.name, l: b.limit };
+  const entry = { id, t, gun, b: b.id, n: b.name, l: limitOf(b, gun) };
+  const f = sigaraBasi(b);
+  if (f != null) entry.f = f;
   const once = durumu(gun);
   kayitEkle(entry);
+  nedenId = D.cfg.etiketSor ? id : null;
   const sonra = durumu(gun);
   bildir();
   zipla();
@@ -139,7 +235,8 @@ function ekle() {
   } else if (D.cfg.warnAt > 0 && sonra.remaining <= D.cfg.warnAt) {
     bip("warn", D.cfg.sound);
     toast("Son " + sonra.remaining + " hakkın kaldı", "warn", geriAl);
-  } else {
+  } else if (!nedenId) {
+    // "Neden içtin?" sorusu açıksa bildirim onu örtmesin; sayı ve kalan hak zaten ekranda.
     toast(hhmm(t) + " kaydedildi · " + sonra.remaining + " hakkın kaldı", "info", geriAl);
   }
 }
@@ -159,6 +256,18 @@ function sonuGeriAl() {
   if (!islemYapilabilir()) return;
   const es = gunKayitlari(bugun()), e = es[es.length - 1];
   if (e) kaldir(e, false);
+}
+
+function istekTiklandi() {
+  if (!islemYapilabilir()) return;
+  const e = { id: yeniId(), t: Date.now(), gun: bugun() };
+  istekEkle(e);
+  bildir();
+  const n = istekSayisi(e.gun);
+  toast("İçmedin · bugün " + n + ". kez direndin", "info", {
+    label: "Geri al",
+    fn: () => { istekKaldir(e.id); bildir(); }
+  });
 }
 
 function zipla() {
@@ -193,11 +302,29 @@ function asimOnayi(s) {
 export function sayacKur() {
   $("#add").addEventListener("click", ekleTiklandi);
   $("#undo").addEventListener("click", sonuGeriAl);
+  $("#istek").addEventListener("click", istekTiklandi);
   $("#chips").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");
     if (!b || !D.hazir) return;
     const id = b.dataset.id;
     if (id !== D.cfg.active) ayarGuncelle((c) => { c.active = id; });
+  });
+  $("#neden-secenek").innerHTML = ETIKETLER.map((x) =>
+    '<button class="chip" type="button" data-etiket="' + x.k + '">' + x.ad + "</button>").join("");
+  $("#neden").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-etiket], [data-neden-kapat]");
+    if (!b || !nedenId) return;
+    if (b.dataset.etiket) {
+      const e = kayitGuncelle(nedenId, { g: b.dataset.etiket });
+      if (e) toast(hhmm(e.t) + " · neden: " + ETIKET_AD[e.g], "info");
+    }
+    nedenId = null;
+    const odak = document.activeElement && $("#neden").contains(document.activeElement);
+    bildir();
+    if (odak) $("#add").focus();
+  });
+  $("#harcama-ic").addEventListener("click", (ev) => {
+    if (ev.target.closest('[data-act="fiyat-gir"]') && D.hazir) markaFormuAc(D.cfg.active);
   });
   $("#log").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-del]");

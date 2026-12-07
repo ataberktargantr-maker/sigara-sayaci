@@ -1,14 +1,18 @@
 // Ayarlar sayfası: markalar, uyarılar, gün başlangıcı, tema, yedekten geri yükleme, uygulama bilgisi.
 
-import { D, ayarGuncelle, iceAktar } from "../durum.js";
-import { TURLER, tamSayi } from "../core/ayarlar.js";
+import { D, ayarGuncelle, iceAktar, bugun, etkin, limitOf } from "../durum.js";
+import { TURLER, tamSayi, ADET_VARSAYILAN, ARALIKLAR } from "../core/ayarlar.js";
+import { paraOku, sigaraBasi } from "../core/para.js";
+import { planLimiti, planAdimlari, planHaftasi, hedefGunu } from "../core/plan.js";
 import { pad } from "../core/limit.js";
-import { yedekCoz } from "../core/yedek.js";
+import { yedekCoz, yedekOlustur } from "../core/yedek.js";
+import { csvOlustur, yedekDosyaAdi, csvDosyaAdi } from "../core/disa.js";
 import * as depo from "../store.js";
 import { SURUM } from "../surum.js";
-import { $, esc, toast, modalAc, modalKapat, modal } from "./ortak.js";
+import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni, kisaTarih } from "./ortak.js";
 
 let duzenlenen = null;     // marka formundaki taslak
+let planTaslak = null;     // plan formundaki taslak
 let gelenYedek = null;     // içe aktarma önizlemesi
 let uzerineOnay = false;
 let kalici = null;
@@ -17,19 +21,26 @@ const TEMA_ADI = { sistem: "Sistem", acik: "Açık", koyu: "Koyu" };
 
 function ayarlarHTML() {
   const cfg = D.cfg;
+  const gun = bugun();
   const satirlar = cfg.brands.map((b) => {
     const on = b.id === cfg.active;
+    const lim = limitOf(b, gun);
     return '<li class="brow' + (on ? " on" : "") + '">' +
       '<button class="brow-main" type="button" data-act="activate" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
-        '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + "</small></span>" +
-        '<span class="brow-lim"><b>' + b.limit + "</b><small>/gün</small></span>" +
+        '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + " · " +
+          (b.fiyat ? tl(b.fiyat, !Number.isInteger(b.fiyat)) + " · " + b.adet + "'li" : "fiyat yok") +
+          (lim !== b.limit ? " · planla " + b.limit + " → " + lim : "") + "</small></span>" +
+        '<span class="brow-lim"><b>' + lim + "</b><small>/gün</small></span>" +
       "</button>" +
       '<button class="icon-btn" type="button" data-act="edit" data-id="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' markasını düzenle">Düzenle</button>' +
     "</li>";
   }).join("");
   const saatler = [0, 1, 2, 3, 4, 5, 6].map((h) =>
     '<option value="' + h + '"' + (cfg.dayStart === h ? " selected" : "") + ">" + pad(h) + ":00</option>").join("");
+  const dkler = ARALIKLAR.indexOf(cfg.aralik.dk) >= 0 ? ARALIKLAR : ARALIKLAR.concat(cfg.aralik.dk).sort((a, b) => a - b);
+  const aralikSecenek = dkler.map((m) =>
+    '<option value="' + m + '"' + (cfg.aralik.dk === m ? " selected" : "") + ">" + (m < 60 ? m + " dk" : (m / 60 | 0) + " sa" + (m % 60 ? " " + (m % 60) + " dk" : "")) + "</option>").join("");
   const temalar = Object.keys(TEMA_ADI).map((k) =>
     '<label class="seg-opt"><input type="radio" name="set-tema" value="' + k + '"' + (cfg.tema === k ? " checked" : "") + "><span>" + TEMA_ADI[k] + "</span></label>").join("");
 
@@ -48,8 +59,20 @@ function ayarlarHTML() {
     '<section class="sec"><h2 class="sec-h">Uyarılar</h2>' +
       '<div class="setrow"><div><b>Önceden uyar</b><small>' + (cfg.warnAt ? "Son " + cfg.warnAt + " hak kalınca sarı uyarı" : "Kapalı, yalnızca limitte uyarır") + "</small></div>" +
         '<div class="stepper"><button type="button" data-act="warn-dec" aria-label="Önceden uyarıyı azalt">−</button><output aria-live="polite">' + cfg.warnAt + '</output><button type="button" data-act="warn-inc" aria-label="Önceden uyarıyı artır">+</button></div></div>' +
+      '<label class="setrow" for="set-neden"><div><b>"Neden içtin?" diye sor</b><small>Her kayıttan sonra isteğe bağlı tek dokunuşla not; İstatistik\'te görünür</small></div>' +
+        '<input type="checkbox" id="set-neden" class="switch"' + (cfg.etiketSor ? " checked" : "") + "></label>" +
       '<label class="setrow" for="set-sound"><div><b>Ses ve titreşim</b><small>Uyarılarda kısa ses, destekleyen telefonlarda titreşim</small></div>' +
         '<input type="checkbox" id="set-sound" class="switch"' + (cfg.sound ? " checked" : "") + "></label>" +
+    "</section>" +
+    '<section class="sec"><h2 class="sec-h">Hedefler</h2>' +
+      '<label class="setrow" for="set-aralik"><div><b>Aralık hedefi</b><small>İki sigara arasında en az bu kadar bekle; erken basarsan sorar</small></div>' +
+        '<input type="checkbox" id="set-aralik" class="switch"' + (cfg.aralik.acik ? " checked" : "") + "></label>" +
+      (cfg.aralik.acik
+        ? '<label class="setrow" for="set-aralik-dk"><div><b>En az</b><small>Son sigaradan sonra geçmesi gereken süre</small></div>' +
+          '<select id="set-aralik-dk">' + aralikSecenek + "</select></label>"
+        : "") +
+      '<div class="setrow"><div><b>Kademeli azaltma planı</b><small>' + planOzeti() + "</small></div>" +
+        '<button class="icon-btn" type="button" data-act="plan-ac">' + (cfg.plan ? "Düzenle" : "Kur") + "</button></div>" +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Gün</h2>' +
       '<label class="setrow" for="set-day"><div><b>Yeni gün başlangıcı</b><small>Gece yarısından sonra içtiklerin önceki güne sayılsın istersen ileri al</small></div>' +
@@ -59,8 +82,13 @@ function ayarlarHTML() {
       '<fieldset class="fs"><legend class="fl">Tema</legend><div class="seg seg3">' + temalar + "</div></fieldset>" +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Yedek</h2>' +
-      '<p class="hint">Kayıtların yalnızca bu cihazda durur. Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
+      '<p class="hint">Kayıtların yalnızca bu cihazda durur. Telefon değiştirirken ya da tarayıcı verileri silinirse diye ara sıra yedek al; dosyayı nereye kaydedeceğini sen seçersin. ' +
+        '<span id="son-yedek">' + sonYedekMetni() + "</span></p>" +
+      '<div class="row2 yedek-btn"><button class="btn primary" type="button" data-act="yedek-json">Yedek al (JSON)</button>' +
+        '<button class="btn" type="button" data-act="yedek-csv">Excel için CSV</button></div>' +
+      '<p class="hint">JSON yedeği bu uygulamaya geri yüklenir. CSV yalnızca tabloda incelemek içindir, geri yüklenmez.</p>' +
       '<button class="btn" type="button" data-act="ice-aktar">Yedekten geri yükle</button>' +
+      '<p class="hint">Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Uygulama</h2>' +
       '<a class="setrow link" href="#/kurulum"><div><b>Telefona kur</b><small>Android ve iPhone için adımlar</small></div><span aria-hidden="true">›</span></a>' +
@@ -99,15 +127,36 @@ function markaFormHTML() {
       '<div class="fl" id="bf-lim-label" style="margin-top:6px">Günlük limit</div>' +
       '<div class="stepper big" role="group" aria-labelledby="bf-lim-label"><button type="button" data-act="lim-dec" aria-label="Limiti azalt">−</button><output id="bf-limit" aria-live="polite">' + duzenlenen.limit + '</output><button type="button" data-act="lim-inc" aria-label="Limiti artır">+</button></div>' +
       '<p class="hint">Tür seçince limit öneriye ayarlanır; sonra istediğin gibi değiştirebilirsin.</p>' +
+      '<div class="row2 fiyat-satir">' +
+        '<div><label class="fl" for="bf-fiyat">Paket fiyatı (₺)</label>' +
+        '<input id="bf-fiyat" class="input" inputmode="decimal" autocomplete="off" placeholder="Örn. 105" value="' + esc(duzenlenen.fiyatMetin) + '"></div>' +
+        '<div><label class="fl" for="bf-adet">Paketteki adet</label>' +
+        '<input id="bf-adet" class="input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="' + esc(duzenlenen.adetMetin) + '"></div>' +
+      "</div>" +
+      '<p class="err" id="bf-fiyat-err" hidden></p>' +
+      '<p class="hint" id="bf-fiyat-not">' + fiyatNotu() + "</p>" +
       '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div>' +
       (!yeni && D.cfg.brands.length > 1 ? '<button type="button" class="btn danger" data-act="bf-del" id="bf-del">Markayı sil</button>' : "") +
     "</form>";
 }
 
-function markaFormuAc(id) {
+function fiyatOku() {
+  const fiyat = paraOku(duzenlenen.fiyatMetin);
+  const adetMetin = String(duzenlenen.adetMetin).trim();
+  const adet = /^\d+$/.test(adetMetin) ? parseInt(adetMetin, 10) : NaN;
+  return { fiyat, adet };
+}
+
+function fiyatNotu() {
+  const { fiyat, adet } = fiyatOku();
+  if (fiyat > 0 && adet >= 1 && adet <= 50) return "Sigara başı " + tl(sigaraBasi({ fiyat, adet }), true) + ". Fiyat değişince yenisini yaz; önceki kayıtlar eski fiyatla kalır.";
+  return "İsteğe bağlı. Yazarsan bugün, bu hafta ve bu ay ne harcadığını görürsün.";
+}
+
+export function markaFormuAc(id) {
   const b = id ? D.cfg.brands.find((x) => x.id === id) : null;
-  duzenlenen = b ? { id: b.id, name: b.name, type: b.type, limit: b.limit, silOnay: false }
-                 : { id: null, name: "", type: "orta", limit: TURLER.orta.def, silOnay: false };
+  duzenlenen = b ? { id: b.id, name: b.name, type: b.type, limit: b.limit, fiyatMetin: fiyatMetni(b.fiyat), adetMetin: String(b.adet), silOnay: false }
+                 : { id: null, name: "", type: "orta", limit: TURLER.orta.def, fiyatMetin: "", adetMetin: String(ADET_VARSAYILAN), silOnay: false };
   modalAc(markaFormHTML(), "sheet", "marka");
   modal.kapaninca = () => { duzenlenen = null; };
   if (!b) setTimeout(() => { const n = $("#bf-name"); if (n) n.focus(); }, 60);
@@ -116,18 +165,145 @@ function markaFormuAc(id) {
 function markaKaydet() {
   const ad = (duzenlenen.name || "").trim();
   if (!ad) { $("#bf-err").hidden = false; $("#bf-name").focus(); return; }
+  const { fiyat, adet } = fiyatOku();
+  const fe = $("#bf-fiyat-err");
+  if (Number.isNaN(fiyat) || fiyat === 0 || fiyat > 100000) {
+    fe.textContent = "Fiyatı rakamla yaz, örneğin 105 ya da 105,50."; fe.hidden = false; $("#bf-fiyat").focus(); return;
+  }
+  if (!(adet >= 1 && adet <= 50)) {
+    fe.textContent = "Paketteki adet 1 ile 50 arasında olmalı."; fe.hidden = false; $("#bf-adet").focus(); return;
+  }
   const d = duzenlenen;
   ayarGuncelle((c) => {
     if (d.id) {
-      c.brands.forEach((b) => { if (b.id === d.id) { b.name = ad; b.type = d.type; b.limit = d.limit; } });
+      c.brands.forEach((b) => { if (b.id === d.id) { b.name = ad; b.type = d.type; b.limit = d.limit; b.fiyat = fiyat; b.adet = adet; } });
     } else {
       const id = "b" + Date.now().toString(36);
-      c.brands.push({ id, name: ad, type: d.type, limit: d.limit });
+      c.brands.push({ id, name: ad, type: d.type, limit: d.limit, fiyat, adet });
       c.active = id;
     }
   });
   toast(d.id ? "Marka güncellendi" : ad + " eklendi ve seçildi", "info");
   modalKapat();
+}
+
+// ---------- dışa aktarma ----------
+const SON_YEDEK = "sigara-sayaci-son-yedek";
+
+function sonYedekMetni() {
+  let v = null;
+  try { v = localStorage.getItem(SON_YEDEK); } catch (e) {}
+  if (!v) return "Bu cihazda henüz yedek alınmadı.";
+  const d = new Date(v);
+  return "Son yedek: " + pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + ".";
+}
+
+/** iPhone/iPad: indirilen dosya ana ekran uygulamasında kaybolabildiği için paylaşım menüsü ("Dosyalar'a Kaydet") kullanılır. */
+function iosMu() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function indir(ad, metin, tur) {
+  const url = URL.createObjectURL(new Blob([metin], { type: tur }));
+  const a = document.createElement("a");
+  a.href = url; a.download = ad; a.hidden = true;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/** Dosyayı kaydeder: iPhone'da paylaşım menüsüyle, diğerlerinde indirerek. "iptal" | "tamam" döner. */
+async function disaVer(ad, metin, tur) {
+  if (iosMu() && navigator.canShare && typeof File === "function") {
+    const dosya = new File([metin], ad, { type: tur });
+    if (navigator.canShare({ files: [dosya] })) {
+      try { await navigator.share({ files: [dosya], title: ad }); return "tamam"; }
+      catch (e) { if (e && e.name === "AbortError") return "iptal"; }
+    }
+  }
+  indir(ad, metin, tur);
+  return "tamam";
+}
+
+async function yedekAl(tur) {
+  const veri = { ayarlar: D.cfg, kayitlar: D.kayitlar, istekler: D.istekler };
+  let sonuc;
+  if (tur === "json") {
+    sonuc = await disaVer(yedekDosyaAdi(), JSON.stringify(yedekOlustur(veri), null, 1), "application/json");
+    if (sonuc === "tamam") {
+      try { localStorage.setItem(SON_YEDEK, new Date().toISOString()); } catch (e) {}
+      const el = $("#son-yedek"); if (el) el.textContent = sonYedekMetni();
+      toast("Yedek hazır · " + D.kayitlar.length + " kayıt", "info");
+    }
+  } else {
+    sonuc = await disaVer(csvDosyaAdi(), csvOlustur(veri), "text/csv;charset=utf-8");
+    if (sonuc === "tamam") toast("CSV hazır · Excel ya da Google E-Tablolar'da açılır", "info");
+  }
+}
+
+// ---------- azaltma planı ----------
+function planOzeti() {
+  const p = D.cfg.plan;
+  if (!p) return "Limitin her birkaç haftada 1 azalsın";
+  const lim = planLimiti(p, bugun());
+  return "Bu hafta " + lim + " · hedef " + p.hedef + " · " + (p.hafta === 1 ? "her hafta" : p.hafta + " haftada bir") + " 1 azalır";
+}
+
+function planFormHTML() {
+  const t = planTaslak, cfg = D.cfg;
+  const bagli = cfg.brands.find((b) => b.id === t.marka) || etkin();
+  const taslakPlan = { baslangic: t.baslangic, hedef: t.hedef, hafta: t.hafta, gun: t.gun, marka: t.marka };
+  const simdiki = planHaftasi(taslakPlan, bugun());
+  const adimlar = planAdimlari(taslakPlan).map((a) => {
+    const simdi = simdiki + 1 >= a.ilkHafta && (a.sonHafta == null || simdiki + 1 <= a.sonHafta);
+    const hafta = a.sonHafta == null ? a.ilkHafta + ". hafta ve sonrası" : (a.ilkHafta === a.sonHafta ? a.ilkHafta + ". hafta" : a.ilkHafta + ".–" + a.sonHafta + ". hafta");
+    return '<li' + (simdi ? ' class="simdi"' : "") + "><span>" + hafta + "</span><small>" + kisaTarih(a.gun) + "</small><b>" + a.limit + "</b></li>";
+  }).join("");
+  const stepper = (ad, deger, etiket) =>
+    '<div class="stepper" role="group" aria-label="' + etiket + '"><button type="button" data-act="' + ad + '-dec" aria-label="' + etiket + ' azalt">−</button>' +
+    '<output id="' + ad + '" aria-live="polite">' + deger + '</output><button type="button" data-act="' + ad + '-inc" aria-label="' + etiket + ' artır">+</button></div>';
+  return "" +
+    '<div class="sheet-head"><h2 id="dlg-title">Azaltma planı</h2><button class="icon-btn" type="button" data-act="back">Kapat</button></div>' +
+    '<p class="hint">Plan <b>' + esc(bagli.name) + "</b> markasına göre kurulur. Diğer markaların limiti aynı oranda değişir. Haftalar planın başladığı günden sayılır.</p>" +
+    '<div class="sec">' +
+      '<div class="setrow"><div><b>Başlangıç limiti</b><small>İlk hafta günde</small></div>' + stepper("pl-bas", t.baslangic, "Başlangıç limitini") + "</div>" +
+      '<div class="setrow"><div><b>Hedef limit</b><small>Planın sonunda günde</small></div>' + stepper("pl-hedef", t.hedef, "Hedef limiti") + "</div>" +
+      '<div class="setrow"><div><b>Kaç haftada bir</b><small>Limit bu kadar haftada 1 azalır</small></div>' + stepper("pl-hafta", t.hafta, "Hafta sayısını") + "</div>" +
+    "</div>" +
+    '<div class="sec"><h3>Takvim</h3><ol class="plan-adimlar">' + adimlar + "</ol>" +
+      '<p class="hint">Hedefe ' + kisaTarih(hedefGunu(taslakPlan)) + " tarihinde ulaşırsın.</p></div>" +
+    '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button>' +
+      '<button type="button" class="btn primary" data-act="pl-kaydet">' + (cfg.plan ? "Kaydet" : "Planı başlat") + "</button></div>" +
+    (cfg.plan ? '<button type="button" class="btn danger" data-act="pl-bitir">' + (t.bitirOnay ? "Bitirmek için tekrar dokun" : "Planı bitir") + "</button>" : "");
+}
+
+function planFormuCiz() {
+  const kutu = $("#modal-box");
+  const a = document.activeElement, odak = a && a.dataset ? a.dataset.act : null;
+  const kaydir = kutu.scrollTop;
+  kutu.innerHTML = planFormHTML();
+  kutu.scrollTop = kaydir;
+  if (odak) { const f = kutu.querySelector('[data-act="' + odak + '"]'); if (f) f.focus(); }
+}
+
+function planFormuAc() {
+  const p = D.cfg.plan, b = etkin();
+  planTaslak = p
+    ? { baslangic: p.baslangic, hedef: p.hedef, hafta: p.hafta, gun: p.gun, marka: p.marka, bitirOnay: false }
+    : { baslangic: Math.max(2, b.limit), hedef: Math.max(1, Math.round(b.limit / 2)), hafta: 2, gun: bugun(), marka: b.id, bitirOnay: false };
+  if (planTaslak.hedef >= planTaslak.baslangic) planTaslak.hedef = planTaslak.baslangic - 1;
+  modalAc(planFormHTML(), "sheet", "plan");
+  modal.kapaninca = () => { planTaslak = null; };
+}
+
+function planAdim(act) {
+  const t = planTaslak;
+  const d = act.endsWith("-inc") ? 1 : -1;
+  if (act.indexOf("pl-bas") === 0) { t.baslangic = Math.max(2, Math.min(60, t.baslangic + d)); if (t.hedef >= t.baslangic) t.hedef = t.baslangic - 1; }
+  else if (act.indexOf("pl-hedef") === 0) t.hedef = Math.max(1, Math.min(t.baslangic - 1, t.hedef + d));
+  else if (act.indexOf("pl-hafta") === 0) t.hafta = Math.max(1, Math.min(8, t.hafta + d));
+  planFormuCiz();
 }
 
 // ---------- yedekten geri yükleme ----------
@@ -216,12 +392,17 @@ export function ayarlarKur() {
     if (act === "new-brand") { markaFormuAc(null); return; }
     if (act === "warn-dec") { ayarGuncelle((c) => { c.warnAt = Math.max(0, c.warnAt - 1); }); return; }
     if (act === "warn-inc") { ayarGuncelle((c) => { c.warnAt = Math.min(5, c.warnAt + 1); }); return; }
+    if (act === "plan-ac") { planFormuAc(); return; }
+    if (act === "yedek-json" || act === "yedek-csv") { yedekAl(act === "yedek-json" ? "json" : "csv"); return; }
     if (act === "ice-aktar") { iceAktarAc(); }
   });
   sayfa.addEventListener("change", (ev) => {
     const t = ev.target;
     if (!D.hazir) return;
     if (t.id === "set-sound") { const v = t.checked; ayarGuncelle((c) => { c.sound = v; }); return; }
+    if (t.id === "set-neden") { const v = t.checked; ayarGuncelle((c) => { c.etiketSor = v; }); return; }
+    if (t.id === "set-aralik") { const v = t.checked; ayarGuncelle((c) => { c.aralik.acik = v; }); return; }
+    if (t.id === "set-aralik-dk") { const m = tamSayi(t.value, 5, 480, 60); ayarGuncelle((c) => { c.aralik.dk = m; }); return; }
     if (t.id === "set-day") { const h = tamSayi(t.value, 0, 6, 0); ayarGuncelle((c) => { c.dayStart = h; }); return; }
     if (t.name === "set-tema") { const v = t.value; ayarGuncelle((c) => { c.tema = v; }); }
   });
@@ -246,6 +427,24 @@ export function ayarlarKur() {
           if (c.active === silId && c.brands.length) c.active = c.brands[0].id;
         });
         toast(silAd + " silindi. Geçmiş kayıtlar duruyor.", "info");
+        modalKapat();
+      }
+      return;
+    }
+    if (modal.gorunum === "plan" && planTaslak) {
+      if (act === "back") { modalKapat(); return; }
+      if (/^pl-(bas|hedef|hafta)-(inc|dec)$/.test(act)) { planAdim(act); return; }
+      if (act === "pl-kaydet") {
+        const t = planTaslak, yeni = !D.cfg.plan;
+        ayarGuncelle((c) => { c.plan = { baslangic: t.baslangic, hedef: t.hedef, hafta: t.hafta, gun: t.gun, marka: t.marka }; });
+        toast(yeni ? "Plan başladı · bu hafta " + planLimiti(D.cfg.plan, bugun()) : "Plan güncellendi", "info");
+        modalKapat();
+        return;
+      }
+      if (act === "pl-bitir") {
+        if (!planTaslak.bitirOnay) { planTaslak.bitirOnay = true; planFormuCiz(); return; }
+        ayarGuncelle((c) => { c.plan = null; });
+        toast("Plan bitti. Limitler ayarlardaki değerlere döndü.", "info");
         modalKapat();
       }
       return;
@@ -276,8 +475,13 @@ export function ayarlarKur() {
     }
   });
   kutu.addEventListener("input", (ev) => {
-    if (modal.gorunum === "marka" && ev.target.id === "bf-name" && duzenlenen) {
-      duzenlenen.name = ev.target.value; $("#bf-err").hidden = true;
+    if (modal.gorunum !== "marka" || !duzenlenen) return;
+    const id = ev.target.id;
+    if (id === "bf-name") { duzenlenen.name = ev.target.value; $("#bf-err").hidden = true; return; }
+    if (id === "bf-fiyat" || id === "bf-adet") {
+      if (id === "bf-fiyat") duzenlenen.fiyatMetin = ev.target.value; else duzenlenen.adetMetin = ev.target.value;
+      $("#bf-fiyat-err").hidden = true;
+      $("#bf-fiyat-not").textContent = fiyatNotu();
     }
   });
   kutu.addEventListener("submit", (ev) => {

@@ -98,26 +98,38 @@ async function idbIslem(ops) {
       const os = t.objectStore(s);
       if (op === "clear") os.clear(); else os[op](v);
     }
+    // İstekler verildi: işlemi beklemeden tamamla ki hemen ardından kapanan sayfada da yazılsın.
+    if (t.commit) { try { t.commit(); } catch (e) {} }
     t.oncomplete = () => res();
     t.onerror = () => rej(t.error);
     t.onabort = () => rej(t.error || new Error("İşlem iptal edildi"));
   });
 }
 
+const bekleyen = new Set();
+
+function izle(p) {
+  const q = p.catch(e => { hataBildir(e); });
+  bekleyen.add(q);
+  q.then(() => bekleyen.delete(q));
+  return q;
+}
+
 function kaydet(ops) {
   if (mod === "bellek") return Promise.resolve();
-  const p = zincir.then(async () => {
-    if (mod === "local") { lsYaz(); return; }
-    try { await idbIslem(ops); }
-    catch (e) {
-      // Safari'de arka planda kopan bağlantı: bir kez yeniden açıp dene
-      if (e && e.name === "QuotaExceededError") throw e;
-      db = null;
-      await idbIslem(ops);
-    }
-  });
-  zincir = p.catch(e => { hataBildir(e); });
-  return zincir;
+  if (mod === "local") {
+    // localStorage yazımı eşzamanlıdır; zincir yalnızca sırayı korur, bir hata sonrakileri durdurmaz.
+    zincir = zincir.then(() => lsYaz()).catch(e => { hataBildir(e); });
+    return zincir;
+  }
+  // IndexedDB işlemi hemen başlatılır: aynı depoya yazan işlemleri tarayıcı açılış sırasıyla yürütür.
+  // Bir öncekinin bitmesini beklemek, hemen ardından sayfa kapanırsa son değişikliğin kaybolmasına yol açardı.
+  return izle(idbIslem(ops).catch(async (e) => {
+    // Safari'de arka planda kopan bağlantı: bir kez yeniden açıp dene
+    if (e && e.name === "QuotaExceededError") throw e;
+    db = null;
+    await idbIslem(ops);
+  }));
 }
 
 /** Açılış: verileri yükler, varsa eski verileri taşır, anlık görüntüyü döndürür. */
@@ -211,7 +223,7 @@ export function topluYaz({ ayarlar, kayitlar, istekler }, temizle) {
 }
 
 /** Bekleyen tüm yazmalar bitene kadar bekler (güncellemeden önce çağrılır). */
-export function bosalt() { return zincir; }
+export function bosalt() { return Promise.all(Array.from(bekleyen).concat(zincir.catch(() => {}))); }
 
 export async function kaliciIste() {
   try {

@@ -3,14 +3,18 @@
 import * as depo from "./store.js";
 import { D, dinle, yukle } from "./durum.js";
 import { $, toast, modalKapat, modal } from "./ui/ortak.js";
-import { sayacCiz, sayacKur, ornekBayraginiYaz } from "./ui/sayac.js";
+import { sayacCiz, sayacKur, bayraklariYaz } from "./ui/sayac.js";
 import { ayarlarCiz, ayarlarKur, kaliciYenile } from "./ui/ayarlar.js";
 import { kurulumKur } from "./ui/kurulum.js";
+import { istatistikCiz, istatistikKur } from "./ui/istatistik.js";
+import { destekCiz, destekKur } from "./ui/destek.js";
 import { swKaydet } from "./guncelleme.js";
 
 // sayfa -> [başlık, alt menüde hangi sekme seçili görünsün]
 const SAYFALAR = {
   sayac: ["Sigara Sayacı", "sayac"],
+  istatistik: ["İstatistik", "istatistik"],
+  destek: ["Destek", "destek"],
   ayarlar: ["Ayarlar", "ayarlar"],
   kurulum: ["Telefona kur", "ayarlar"]
 };
@@ -42,6 +46,8 @@ function durumCiz() {
 function ciz() {
   sayacCiz();
   if (sayfa === "ayarlar") ayarlarCiz();
+  if (sayfa === "istatistik") istatistikCiz();
+  if (sayfa === "destek") destekCiz();
   durumCiz();
 }
 
@@ -88,7 +94,9 @@ async function basla() {
   kurulumKur();
   sayacKur();
   ayarlarKur();
-  dinle(() => { temaUygula(); ornekBayraginiYaz(); ciz(); });
+  istatistikKur();
+  destekKur();
+  dinle(() => { temaUygula(); bayraklariYaz(); ciz(); });
   window.addEventListener("hashchange", rota);
   rota();
 
@@ -106,7 +114,7 @@ async function basla() {
   const anlik = await depo.ac();
   yukle(anlik, depo.modu());
   temaUygula();
-  ornekBayraginiYaz();
+  bayraklariYaz();
   ciz();
   const tasinan = depo.tasinanSayisi();
   if (tasinan) toast(tasinan + " eski kayıt bu uygulamaya taşındı", "info");

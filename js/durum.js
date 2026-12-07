@@ -1,8 +1,9 @@
 // Uygulamanın bellekteki durumu ve veri işlemleri. Arayüz modülleri buradan okur ve yazar.
 
-import { gunAnahtari, kullanim } from "./core/limit.js";
+import { gunAnahtari, kullanim, aralikKalan } from "./core/limit.js";
 import { ayarlariDuzenle, etkinMarka } from "./core/ayarlar.js";
 import { birlestir } from "./core/yedek.js";
+import { markaLimiti } from "./core/plan.js";
 import * as depo from "./store.js";
 
 export const D = {
@@ -45,14 +46,23 @@ export function bugun() { return gunOf(Date.now()); }
 export function gunKayitlari(gun) { return D.gunler.get(gun) || []; }
 export function etkin() { return etkinMarka(D.cfg); }
 
+/** Bir markanın o günkü limiti: azaltma planı açıksa plandan, değilse ayarlardan. */
+export function limitOf(marka, gun = bugun()) { return markaLimiti(D.cfg, marka, gun); }
+
 /** Bir günün hak durumu, seçili markanın limitine göre. */
 export function durumu(gun) {
   const es = gunKayitlari(gun);
-  return Object.assign(kullanim(es, etkin().limit), { entries: es });
+  return Object.assign(kullanim(es, limitOf(etkin(), gun)), { entries: es });
 }
 
 export function sonKayit() { return D.kayitlar.length ? D.kayitlar[D.kayitlar.length - 1] : null; }
 export function islemYapilabilir() { return D.hazir; }
+
+/** Aralık hedefine kalan süre (ms); hedef kapalıysa 0. */
+export function aralikKalani(simdi = Date.now()) {
+  const a = D.cfg.aralik, son = sonKayit();
+  return a.acik && son ? aralikKalan(son.t, a.dk, simdi) : 0;
+}
 
 export function yeniId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
@@ -70,6 +80,33 @@ export function kayitEkle(e) {
   D.kayitlar.push(e);
   dizinle();
   depo.kayitYaz(e);
+}
+
+/** "İstek geldi, içmedim" kayıtları: {id, t, gun} */
+export function istekEkle(e) {
+  if (!D.cfgKayitli) ayarKaydet();
+  D.istekler.push(e);
+  D.istekler.sort((a, b) => a.t - b.t);
+  depo.istekYaz(e);
+}
+export function istekKaldir(id) {
+  D.istekler = D.istekler.filter((e) => e.id !== id);
+  depo.istekSil(id);
+}
+export function istekSayisi(gun) {
+  let n = 0;
+  for (const e of D.istekler) if (e.gun === gun) n++;
+  return n;
+}
+
+/** Kaydın bir alanını değiştirir (örn. etiket). */
+export function kayitGuncelle(id, degisiklik) {
+  const e = D.kayitlar.find((x) => x.id === id);
+  if (!e) return null;
+  Object.assign(e, degisiklik);
+  Object.keys(degisiklik).forEach((k) => { if (degisiklik[k] == null) delete e[k]; });
+  depo.kayitYaz(e);
+  return e;
 }
 
 export function kayitKaldir(id) {

@@ -6,7 +6,7 @@ const SURUM = "__SURUM__";
 const ONEK = "sigara-sayaci-";
 const ONBELLEK = ONEK + SURUM;
 
-// Ön belleğe alınacak dosyalar. tests/unit/sw.test.js bu listenin eksiksiz olduğunu denetler.
+// Ön belleğe alınacak dosyalar. tests/unit/pwa.test.js bu listenin eksiksiz olduğunu denetler.
 const DOSYALAR = [
   "index.html",
   "manifest.webmanifest",
@@ -19,10 +19,21 @@ const DOSYALAR = [
   "js/core/limit.js",
   "js/core/ayarlar.js",
   "js/core/yedek.js",
+  "js/core/para.js",
+  "js/core/plan.js",
+  "js/core/etiketler.js",
+  "js/core/istatistik.js",
+  "js/core/disa.js",
   "js/ui/ortak.js",
   "js/ui/sayac.js",
   "js/ui/ayarlar.js",
   "js/ui/kurulum.js",
+  "js/ui/grafik.js",
+  "js/ui/istatistik.js",
+  "js/ui/destek.js",
+  "js/veri.js",
+  "data/saglik.json",
+  "data/destek.json",
   "fonts/instrument-sans-latin.woff2",
   "fonts/instrument-sans-latin-ext.woff2",
   "fonts/sofia-sans-extra-condensed-latin.woff2",

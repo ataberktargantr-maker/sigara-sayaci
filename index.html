@@ -30,6 +30,7 @@
       else if (t === "koyu") k.dataset.theme = "dark";
       if (localStorage.getItem("sigara-sayaci-kur-bandi") === "kapali") k.classList.add("bant-yok");
       if (localStorage.getItem("sigara-sayaci-ornek") === "0") k.classList.add("ornek-yok");
+      if (localStorage.getItem("sigara-sayaci-plan") === "1") k.classList.add("plan-var");
     } catch (e) {}
     if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) k.classList.add("bant-yok");
   })();
@@ -78,8 +79,10 @@
         <div class="count-side">
           <span class="pill" id="pill" data-tone="ok">Bugün limit 8</span>
           <span class="since" id="since">Henüz kayıt yok</span>
+          <span class="aralik" id="aralik" hidden></span>
         </div>
       </div>
+      <div class="plan-satir" id="plan-satir"><span class="plan-ad">Azaltma planı</span><b id="plan-hafta"></b><small id="plan-not"></small></div>
       <p class="mixnote" id="mixnote" hidden>Bugün farklı limitli markalar var: her sigara kendi markasının limitine göre sayılıyor, kalan hak seçili markaya göre hesaplanıyor.</p>
     </section>
 
@@ -90,6 +93,19 @@
         <span class="add-text"><b id="add-title">Yükleniyor…</b><small id="add-brand"></small></span>
       </button>
     </div>
+
+    <button class="istek" id="istek" type="button" disabled>
+      <span class="istek-ad">İstek geldi, içmedim</span>
+      <span class="istek-say" id="istek-say"></span>
+    </button>
+
+    <section class="neden" id="neden" aria-labelledby="h-neden" hidden>
+      <div class="neden-bas">
+        <h2 class="sec-h" id="h-neden">Neden içtin? <span id="neden-saat"></span></h2>
+        <button class="kapat-btn" type="button" data-neden-kapat aria-label="Neden sorusunu kapat">×</button>
+      </div>
+      <div class="neden-secenek" id="neden-secenek"></div>
+    </section>
 
     <section class="card" aria-labelledby="h-week">
       <div class="card-head"><h2 id="h-week">Son 7 gün</h2><span class="hint" id="avg"></span></div>
@@ -102,12 +118,29 @@
       </div>
     </section>
 
+    <section class="card harcama" aria-labelledby="h-harcama">
+      <div class="card-head"><h2 id="h-harcama">Harcama</h2></div>
+      <div class="harcama-ic" id="harcama-ic"></div>
+    </section>
+
     <section class="card" aria-labelledby="h-today">
       <div class="card-head"><h2 id="h-today">Bugün</h2><span class="hint" id="logsum"></span></div>
       <ol class="log" id="log"></ol>
     </section>
 
     <p class="status" id="status">Kayıtlar yükleniyor…</p>
+  </section>
+
+  <!-- ===== İSTATİSTİK ===== -->
+  <section data-sayfa="istatistik" aria-labelledby="h-istatistik" hidden>
+    <header><h1 class="title" id="h-istatistik" tabindex="-1">İstatistik</h1></header>
+    <div class="sayfa-ic istatistik" id="istatistik-icerik"></div>
+  </section>
+
+  <!-- ===== DESTEK ===== -->
+  <section data-sayfa="destek" aria-labelledby="h-destek" hidden>
+    <header><h1 class="title" id="h-destek" tabindex="-1">Destek</h1></header>
+    <div class="sayfa-ic destek" id="destek-icerik"><p class="hint">Yükleniyor…</p></div>
   </section>
 
   <!-- ===== AYARLAR ===== -->
@@ -166,6 +199,14 @@
     <a href="#/sayac" data-sekme="sayac">
       <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="10" width="20" height="5" rx="1.5"/><path d="M7 10v5"/><path d="M18 3c0 2 2 2 2 4"/></svg></span>
       Sayaç
+    </a>
+    <a href="#/istatistik" data-sekme="istatistik">
+      <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg></span>
+      İstatistik
+    </a>
+    <a href="#/destek" data-sekme="destek">
+      <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+      Destek
     </a>
     <a href="#/ayarlar" data-sekme="ayarlar">
       <span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>

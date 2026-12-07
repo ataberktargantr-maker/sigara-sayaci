@@ -7,6 +7,8 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { baslat } from "./sunucu.mjs";
+import { SEMA, yedekCoz } from "../../js/core/yedek.js";
+import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -23,7 +25,7 @@ let gecen = 0;
 const hatalar = [];
 async function adim(ad, fn) {
   try { await fn(); gecen++; console.log("  ✓ " + ad); }
-  catch (e) { hatalar.push(ad); console.log("  ✗ " + ad + "\n    " + (e && e.message ? e.message.split("\n").slice(0, 4).join("\n    ") : e)); }
+  catch (e) { hatalar.push(ad); console.log("  ✗ " + ad + "\n    " + (e && e.message ? e.message.split("\n").slice(0, 4).join("\n    ") + "\n    " + ((e.stack || "").split("\n").find((x) => x.includes("calistir.mjs")) || "") : e)); }
 }
 
 async function yatayKaydirmaYok(sayfa, ne) {
@@ -129,12 +131,126 @@ async function ana() {
     assert.ok(fontlar, "fontlar çevrimdışı yüklenmedi");
   });
 
+  await adim("harcama: paket fiyatı girilince bugün/hafta/ay tutarı çıkıyor", async () => {
+    assert.match(await s.locator("#harcama-ic").innerText(), /paket fiyatını yazarsan/);
+    await s.click('[data-act="fiyat-gir"]');
+    await s.waitForSelector("#bf-fiyat");
+    await s.fill("#bf-fiyat", "abc");
+    await s.click('#bf button[type="submit"]');
+    assert.equal(await s.locator("#bf-fiyat-err").isVisible(), true);
+    await s.fill("#bf-fiyat", "100");
+    assert.match(await s.locator("#bf-fiyat-not").innerText(), /Sigara başı ₺5,00/);
+    await s.click('#bf button[type="submit"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+    // önceki 4 kayıt fiyatsız eklendi → şimdiki fiyatla (5 TL) sayılır
+    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺20/);
+    await ekle(s, 1);
+    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺25/);
+    const f = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").getAll(); c.onsuccess = () => r(c.result.map((e) => e.f)); };
+    }));
+    assert.equal(f.filter((x) => x === 5).length, 1, "yeni kayıt fiyatını taşımalı");
+    await s.click("#undo");
+    await s.waitForTimeout(250);
+  });
+
+  await adim("'Neden içtin?' tek dokunuşla etiket", async () => {
+    await ekle(s, 1);
+    await s.waitForSelector("#neden:not([hidden])");
+    await yatayKaydirmaYok(s, "neden satırı");
+    await dokunmaAlani(s, "neden satırı");
+    await s.screenshot({ path: CIKTI + "02-neden-ictin.png" });
+    await s.click('[data-etiket="stres"]');
+    await s.waitForSelector("#neden", { state: "hidden" });
+    assert.match(await s.locator("#log li").first().innerText(), /Stres/);
+    const g = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").getAll(); c.onsuccess = () => r(c.result.map((e) => e.g).filter(Boolean)); };
+    }));
+    assert.deepEqual(g, ["stres"]);
+    await s.click("#undo");
+    await s.waitForTimeout(250);
+  });
+
+  await adim("'İstek geldi, içmedim' sayılıyor, geri alınabiliyor, sayacı değiştirmiyor", async () => {
+    const once = await sayi(s);
+    await s.click("#istek");
+    await s.click("#istek");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 2 kez");
+    assert.match(await s.locator("#toast-msg").innerText(), /bugün 2\. kez direndin/);
+    await s.click("#toast-act");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
+    assert.equal(await sayi(s), once);
+    // cihaza yazıldı mı (yeniden yüklemeden önce)
+    await s.waitForFunction(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("istekler").objectStore("istekler").count(); c.onsuccess = () => { q.result.close(); r(c.result === 1); }; };
+    }));
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
+  });
+
   await adim("son sigarayı geri alma ve silmeyi geri alma", async () => {
     await s.click("#undo");
     assert.equal(await sayi(s), "3");
     await s.click("#toast-act");
     assert.equal(await sayi(s), "4");
     await s.waitForTimeout(250);
+  });
+
+  await adim("aralık hedefi: erken basınca 'Hedefe … var' sorusu", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click("label[for=set-aralik]");
+    await s.waitForSelector("#set-aralik-dk");
+    await s.selectOption("#set-aralik-dk", "30");
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    const once = await sayi(s);
+    await s.click("#add");
+    await s.waitForSelector(".labelbox");
+    assert.match(await s.locator("#dlg-title").innerText(), /^Hedefe \d+ dk var$/);
+    assert.match(await s.locator("#aralik").innerText(), /^Hedefe \d+ dk var$/);
+    await s.click('[data-act="ok"]');
+    assert.equal(await sayi(s), once);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click("label[for=set-aralik]");
+    await s.waitForSelector("#set-aralik-dk", { state: "detached" });
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+  });
+
+  await adim("azaltma planı: bu haftanın limiti ve diğer markalar aynı oranda", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="plan-ac"]');
+    await s.waitForSelector(".plan-adimlar");
+    await yatayKaydirmaYok(s, "plan formu");
+    await dokunmaAlani(s, "plan formu");
+    await s.click('[data-act="pl-bas-inc"]');                  // 8 → 9
+    assert.equal(await s.locator("#pl-bas").innerText(), "9");
+    await s.screenshot({ path: CIKTI + "05-plan-formu.png" });
+    await s.click('[data-act="pl-kaydet"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#plan-hafta").innerText(), "Bu hafta: 9");
+    assert.equal(await s.locator("#plan-satir").isVisible(), true);
+    // bugünün önceki kayıtları limit 8 ile kaydedildi: 4/8 = %50 kullanıldı, kalan 0,5 × 9 = 4
+    assert.match(await s.locator("#add-brand").innerText(), /limit\s9$/);
+    assert.equal(await s.locator("#pill").innerText(), "4 hakkın kaldı");
+    assert.match(await s.locator("#chips").innerText(), /Örnek hafif\s*14/);   // 12 × 9/8 = 13,5 → 14
+    await s.screenshot({ path: CIKTI + "05-plan-sayac.png" });
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.evaluate(() => document.documentElement.classList.contains("plan-var")), true);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="plan-ac"]');
+    await s.click('[data-act="pl-bitir"]');
+    await s.click('[data-act="pl-bitir"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#of").innerText(), "/ 8");
+    assert.equal(await s.locator("#plan-satir").isVisible(), false);
   });
 
   await adim("son 2 hak: sarı uyarı", async () => {
@@ -220,6 +336,89 @@ async function ana() {
     assert.equal(toplam, 12);
   });
 
+  await adim("yedek al: JSON indiriliyor, geri okunuyor; CSV Excel biçiminde", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-act="yedek-json"]');
+    assert.match(await s.locator("#son-yedek").innerText(), /henüz yedek alınmadı/);
+    const [indirme] = await Promise.all([s.waitForEvent("download"), s.click('[data-act="yedek-json"]')]);
+    assert.match(indirme.suggestedFilename(), /^sigara-sayaci-yedek-\d{4}-\d{2}-\d{2}\.json$/);
+    const metin = readFileSync(await indirme.path(), "utf8");
+    const g = yedekCoz(metin);
+    assert.equal(JSON.parse(metin).sema, SEMA);
+    const [kayit, istek] = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => {
+        const tx = q.result.transaction(["kayitlar", "istekler"]);
+        const a = tx.objectStore("kayitlar").count(), b = tx.objectStore("istekler").count();
+        tx.oncomplete = () => { q.result.close(); r([a.result, b.result]); };
+      };
+    }));
+    assert.equal(g.kayitlar.length, kayit);
+    assert.equal(g.istekler.length, istek);
+    assert.equal(g.atlanan, 0);
+    assert.match(await s.locator("#son-yedek").innerText(), /^Son yedek: \d{2}\.\d{2}\.\d{4}\.$/);
+    const [csvIndirme] = await Promise.all([s.waitForEvent("download"), s.click('[data-act="yedek-csv"]')]);
+    assert.match(csvIndirme.suggestedFilename(), /\.csv$/);
+    const csv = readFileSync(await csvIndirme.path(), "utf8");
+    assert.ok(csv.startsWith("\uFEFFTür;Tarih;Saat;Sayılan gün;Marka;Günlük limit;Sigara başı (TL);Neden\r\n"));
+    assert.equal(csv.trimEnd().split("\r\n").length, 1 + kayit + istek);
+    assert.match(csv, /\r\nİstek \(içilmedi\);/);
+    // aynı yedeği geri yüklemek hiçbir şeyi çoğaltmaz
+    await s.click('[data-act="ice-aktar"]');
+    await s.setInputFiles("#ia-dosya", { name: "yedek.json", mimeType: "application/json", buffer: Buffer.from(metin) });
+    await s.waitForSelector(".onizleme");
+    assert.match(await s.locator(".onizleme").innerText(), /Bu uygulamanın yedeği/);
+    await s.click('[data-act="ia-birlestir"]');
+    assert.match(await s.locator("#toast-msg").innerText(), /^0 kayıt eklendi/);
+  });
+
+  await adim("istatistik sayfası: grafikler, dokunarak okuma, dönem seçimi, 360 px", async () => {
+    await s.click('.altmenu a[data-sekme="istatistik"]');
+    await s.waitForSelector('[data-sayfa="istatistik"]:not([hidden]) .sg');
+    await yatayKaydirmaYok(s, "istatistik");
+    await dokunmaAlani(s, "istatistik");
+    const okuma = s.locator(".sg-okuma").first();
+    assert.match(await okuma.innerText(), /^Bu hafta · \d+(,\d)? sigara\/gün · toplam \d+$/);
+    const alan = await s.locator(".sg-alan").first().boundingBox();
+    await s.mouse.click(alan.x + 30, alan.y + alan.height / 2);         // en soldaki hafta
+    assert.match(await okuma.innerText(), /kayıt yok|sigara\/gün/);
+    assert.doesNotMatch(await okuma.innerText(), /^Bu hafta/);
+    await s.locator(".sg").first().focus();
+    await s.keyboard.press("End");
+    assert.match(await okuma.innerText(), /^Bu hafta/);
+    await s.click('label:has(input[name="ist-donem"][value="7"])');
+    assert.match(await s.locator("#h-saat + .hint").innerText(), /son 7 gün/);
+    assert.match(await s.locator(".sg-okuma").nth(2).innerText(), /en sık/);
+    await s.locator(".tablo summary").first().click();
+    assert.equal(await s.locator(".tablo table").first().isVisible(), true);
+    await s.screenshot({ path: CIKTI + "11-istatistik.png", fullPage: true });
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+  });
+
+  await adim("destek sayfası (internetsiz): sağlık zaman çizelgesi, kaynak bağlantıları", async () => {
+    await s.click('.altmenu a[data-sekme="destek"]');
+    await s.waitForSelector('[data-sayfa="destek"]:not([hidden]) .zc-liste');
+    await yatayKaydirmaYok(s, "destek");
+    await dokunmaAlani(s, "destek");
+    assert.match(await s.locator("#zc-gecen").innerText(), /\d+ (dk|sa)/);
+    const ilk = s.locator(".zc[data-dk]").first();
+    assert.match(await ilk.innerText(), /20 DAKİKA|20 dakika/i);
+    assert.match(await ilk.locator(".zc-durum").innerText(), /kaldı|Geçti/);
+    assert.equal(await s.locator(".zc.dogrulanamadi").count(), 2);
+    assert.equal(await s.locator(".zc.dogrulanamadi .zc-durum").count(), 0);
+    const linkler = await s.locator(".zc-kaynak a").evaluateAll((as) => as.map((a) => a.href));
+    assert.ok(linkler.length >= 9 && linkler.every((h) => /^https:\/\/(www\.who\.int|www\.saglik\.gov\.tr|alo171\.saglik\.gov\.tr|www\.nhs\.uk|www\.cancer\.gov)\//.test(h)), JSON.stringify(linkler));
+    // bırakma desteği: numara metin olarak da yazıyor, arama bağlantısı var
+    assert.deepEqual(await s.locator(".hat-no").allInnerTexts(), ["171", "182"]);
+    assert.deepEqual(await s.locator('.hat-tel a').evaluateAll((as) => as.map((a) => a.getAttribute("href"))), ["tel:171", "tel:182"]);
+    assert.ok(await s.locator(".belirtiler > div").count() >= 6);
+    assert.ok((await s.locator(".kaynaklar li").count()) >= 5);
+    await s.screenshot({ path: CIKTI + "12-destek.png", fullPage: true });
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+  });
+
   await adim("koyu tema", async () => {
     await s.click('input[name="set-tema"][value="koyu"]', { force: true });
     await s.goto(ADRES + "#/sayac");
@@ -296,7 +495,7 @@ async function ana() {
     await n.waitForSelector("#add:not([disabled])");
     assert.equal(await sayi(n), "2");
     const raw = await n.evaluate(() => JSON.parse(localStorage.getItem("sigara-sayaci-veri")));
-    assert.equal(raw.sema, 1);
+    assert.equal(raw.sema, SEMA);
     assert.equal(raw.kayitlar.length, 2);
   });
   await nbag.close();

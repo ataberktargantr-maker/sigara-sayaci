@@ -1,7 +1,7 @@
 // Limit hesabı testleri. Saat dilimi package.json'da Europe/Istanbul olarak sabitlenir.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { kullanim, gunAnahtari, sonNGun, gunLimiti, gunFarki } from "../../js/core/limit.js";
+import { kullanim, gunAnahtari, sonNGun, gunLimiti, gunFarki, aralikKalan } from "../../js/core/limit.js";
 
 const k = (l, n = 1) => Array.from({ length: n }, () => ({ l }));
 
@@ -89,4 +89,15 @@ test("grafikteki gün limiti: kayıtların limitlerinin uyumlu ortalaması", () 
   assert.equal(gunLimiti(k(8, 3), 12), 8);
   // 1 ağır (8) + 1 hafif (12): 2 / (1/8 + 1/12) = 9,6
   assert.ok(Math.abs(gunLimiti(k(8, 1).concat(k(12, 1)), 10) - 9.6) < 1e-9);
+});
+
+test("aralık hedefi: son sigaradan bu yana kalan süre", () => {
+  const t0 = Date.UTC(2026, 11, 7, 10, 0);
+  assert.equal(aralikKalan(t0, 60, t0 + 42 * 60000), 18 * 60000);  // "Hedefe 18 dk var"
+  assert.equal(aralikKalan(t0, 60, t0 + 60 * 60000), 0);
+  assert.equal(aralikKalan(t0, 60, t0 + 90 * 60000), 0);
+  assert.equal(aralikKalan(null, 60, t0), 0);                       // hiç kayıt yok
+  // gece yarısını geçse de son sigaradan sayılır
+  const gece = new Date(2026, 11, 6, 23, 50).getTime();
+  assert.equal(aralikKalan(gece, 30, new Date(2026, 11, 7, 0, 5).getTime()), 15 * 60000);
 });

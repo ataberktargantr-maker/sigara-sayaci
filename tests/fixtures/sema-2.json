@@ -1,0 +1,20 @@
+{
+  "uygulama": "sigara-sayaci",
+  "sema": 2,
+  "olusturma": "2026-12-07T09:00:00.000Z",
+  "ayarlar": {
+    "brands": [
+      { "id": "btest4", "name": "Deneme Ağır", "type": "agir", "limit": 8, "fiyat": 100, "adet": 20 },
+      { "id": "btest5", "name": "Deneme Uzun", "type": "orta", "limit": 10, "fiyat": 125.5, "adet": 25 }
+    ],
+    "active": "btest4", "warnAt": 2, "dayStart": 0, "sound": true, "tema": "sistem"
+  },
+  "kayitlar": [
+    { "id": "e1", "t": 1796451300000, "gun": "2026-12-05", "b": "btest4", "n": "Deneme Ağır", "l": 8, "f": 5, "g": "kahve" },
+    { "id": "e2", "t": 1796467200000, "gun": "2026-12-05", "b": "btest5", "n": "Deneme Uzun", "l": 10, "f": 5.02, "g": "stres" },
+    { "id": "e3", "t": 1796533500000, "gun": "2026-12-06", "b": "btest4", "n": "Deneme Ağır", "l": 8 }
+  ],
+  "istekler": [
+    { "id": "i1", "t": 1796542200000, "gun": "2026-12-06" }
+  ]
+}

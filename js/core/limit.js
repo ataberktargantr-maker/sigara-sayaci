@@ -70,6 +70,15 @@ export function kullanim(kayitlar, L) {
   };
 }
 
+/**
+ * Aralık hedefi: son sigaradan bu yana en az `dk` dakika geçmesi isteniyor.
+ * Hedefe kalan süreyi (ms) döndürür; hedef kapalıysa, kayıt yoksa ya da süre dolduysa 0.
+ */
+export function aralikKalan(sonT, dk, simdi) {
+  if (!sonT || !(dk > 0)) return 0;
+  return Math.max(0, sonT + dk * 60000 - simdi);
+}
+
 /** Bir günün grafikte gösterilecek "etkin limiti": kayıtların limitlerinin uyumlu ortalaması. */
 export function gunLimiti(kayitlar, L) {
   if (!kayitlar.length) return L;
