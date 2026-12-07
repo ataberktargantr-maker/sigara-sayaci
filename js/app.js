@@ -6,11 +6,13 @@ import { $, toast, modalKapat, modal } from "./ui/ortak.js";
 import { sayacCiz, sayacKur, bayraklariYaz } from "./ui/sayac.js";
 import { ayarlarCiz, ayarlarKur, kaliciYenile } from "./ui/ayarlar.js";
 import { kurulumKur } from "./ui/kurulum.js";
+import { istatistikCiz, istatistikKur } from "./ui/istatistik.js";
 import { swKaydet } from "./guncelleme.js";
 
 // sayfa -> [başlık, alt menüde hangi sekme seçili görünsün]
 const SAYFALAR = {
   sayac: ["Sigara Sayacı", "sayac"],
+  istatistik: ["İstatistik", "istatistik"],
   ayarlar: ["Ayarlar", "ayarlar"],
   kurulum: ["Telefona kur", "ayarlar"]
 };
@@ -42,6 +44,7 @@ function durumCiz() {
 function ciz() {
   sayacCiz();
   if (sayfa === "ayarlar") ayarlarCiz();
+  if (sayfa === "istatistik") istatistikCiz();
   durumCiz();
 }
 
@@ -88,6 +91,7 @@ async function basla() {
   kurulumKur();
   sayacKur();
   ayarlarKur();
+  istatistikKur();
   dinle(() => { temaUygula(); bayraklariYaz(); ciz(); });
   window.addEventListener("hashchange", rota);
   rota();

@@ -24,7 +24,7 @@ let gecen = 0;
 const hatalar = [];
 async function adim(ad, fn) {
   try { await fn(); gecen++; console.log("  ✓ " + ad); }
-  catch (e) { hatalar.push(ad); console.log("  ✗ " + ad + "\n    " + (e && e.message ? e.message.split("\n").slice(0, 4).join("\n    ") : e)); }
+  catch (e) { hatalar.push(ad); console.log("  ✗ " + ad + "\n    " + (e && e.message ? e.message.split("\n").slice(0, 4).join("\n    ") + "\n    " + ((e.stack || "").split("\n").find((x) => x.includes("calistir.mjs")) || "") : e)); }
 }
 
 async function yatayKaydirmaYok(sayfa, ne) {
@@ -181,6 +181,11 @@ async function ana() {
     await s.click("#toast-act");
     assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
     assert.equal(await sayi(s), once);
+    // cihaza yazıldı mı (yeniden yüklemeden önce)
+    await s.waitForFunction(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("istekler").objectStore("istekler").count(); c.onsuccess = () => { q.result.close(); r(c.result === 1); }; };
+    }));
     await s.reload();
     await s.waitForSelector("#add:not([disabled])");
     assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
@@ -328,6 +333,30 @@ async function ana() {
       q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").count(); c.onsuccess = () => r(c.result); };
     }));
     assert.equal(toplam, 12);
+  });
+
+  await adim("istatistik sayfası: grafikler, dokunarak okuma, dönem seçimi, 360 px", async () => {
+    await s.click('.altmenu a[data-sekme="istatistik"]');
+    await s.waitForSelector('[data-sayfa="istatistik"]:not([hidden]) .sg');
+    await yatayKaydirmaYok(s, "istatistik");
+    await dokunmaAlani(s, "istatistik");
+    const okuma = s.locator(".sg-okuma").first();
+    assert.match(await okuma.innerText(), /^Bu hafta · \d+(,\d)? sigara\/gün · toplam \d+$/);
+    const alan = await s.locator(".sg-alan").first().boundingBox();
+    await s.mouse.click(alan.x + 30, alan.y + alan.height / 2);         // en soldaki hafta
+    assert.match(await okuma.innerText(), /kayıt yok|sigara\/gün/);
+    assert.doesNotMatch(await okuma.innerText(), /^Bu hafta/);
+    await s.locator(".sg").first().focus();
+    await s.keyboard.press("End");
+    assert.match(await okuma.innerText(), /^Bu hafta/);
+    await s.click('label:has(input[name="ist-donem"][value="7"])');
+    assert.match(await s.locator("#h-saat + .hint").innerText(), /son 7 gün/);
+    assert.match(await s.locator(".sg-okuma").nth(2).innerText(), /en sık/);
+    await s.locator(".tablo summary").first().click();
+    assert.equal(await s.locator(".tablo table").first().isVisible(), true);
+    await s.screenshot({ path: CIKTI + "11-istatistik.png", fullPage: true });
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
   });
 
   await adim("koyu tema", async () => {
