@@ -154,6 +154,24 @@ async function ana() {
     await s.waitForTimeout(250);
   });
 
+  await adim("'Neden içtin?' tek dokunuşla etiket", async () => {
+    await ekle(s, 1);
+    await s.waitForSelector("#neden:not([hidden])");
+    await yatayKaydirmaYok(s, "neden satırı");
+    await dokunmaAlani(s, "neden satırı");
+    await s.screenshot({ path: CIKTI + "02-neden-ictin.png" });
+    await s.click('[data-etiket="stres"]');
+    await s.waitForSelector("#neden", { state: "hidden" });
+    assert.match(await s.locator("#log li").first().innerText(), /Stres/);
+    const g = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").getAll(); c.onsuccess = () => r(c.result.map((e) => e.g).filter(Boolean)); };
+    }));
+    assert.deepEqual(g, ["stres"]);
+    await s.click("#undo");
+    await s.waitForTimeout(250);
+  });
+
   await adim("son sigarayı geri alma ve silmeyi geri alma", async () => {
     await s.click("#undo");
     assert.equal(await sayi(s), "3");

@@ -82,6 +82,16 @@ export function kayitEkle(e) {
   depo.kayitYaz(e);
 }
 
+/** Kaydın bir alanını değiştirir (örn. etiket). */
+export function kayitGuncelle(id, degisiklik) {
+  const e = D.kayitlar.find((x) => x.id === id);
+  if (!e) return null;
+  Object.assign(e, degisiklik);
+  Object.keys(degisiklik).forEach((k) => { if (degisiklik[k] == null) delete e[k]; });
+  depo.kayitYaz(e);
+  return e;
+}
+
 export function kayitKaldir(id) {
   D.kayitlar = D.kayitlar.filter((e) => e.id !== id);
   dizinle();

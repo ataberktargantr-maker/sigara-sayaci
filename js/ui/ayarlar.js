@@ -58,6 +58,8 @@ function ayarlarHTML() {
     '<section class="sec"><h2 class="sec-h">Uyarılar</h2>' +
       '<div class="setrow"><div><b>Önceden uyar</b><small>' + (cfg.warnAt ? "Son " + cfg.warnAt + " hak kalınca sarı uyarı" : "Kapalı, yalnızca limitte uyarır") + "</small></div>" +
         '<div class="stepper"><button type="button" data-act="warn-dec" aria-label="Önceden uyarıyı azalt">−</button><output aria-live="polite">' + cfg.warnAt + '</output><button type="button" data-act="warn-inc" aria-label="Önceden uyarıyı artır">+</button></div></div>' +
+      '<label class="setrow" for="set-neden"><div><b>"Neden içtin?" diye sor</b><small>Her kayıttan sonra isteğe bağlı tek dokunuşla not; İstatistik\'te görünür</small></div>' +
+        '<input type="checkbox" id="set-neden" class="switch"' + (cfg.etiketSor ? " checked" : "") + "></label>" +
       '<label class="setrow" for="set-sound"><div><b>Ses ve titreşim</b><small>Uyarılarda kısa ses, destekleyen telefonlarda titreşim</small></div>' +
         '<input type="checkbox" id="set-sound" class="switch"' + (cfg.sound ? " checked" : "") + "></label>" +
     "</section>" +
@@ -336,6 +338,7 @@ export function ayarlarKur() {
     const t = ev.target;
     if (!D.hazir) return;
     if (t.id === "set-sound") { const v = t.checked; ayarGuncelle((c) => { c.sound = v; }); return; }
+    if (t.id === "set-neden") { const v = t.checked; ayarGuncelle((c) => { c.etiketSor = v; }); return; }
     if (t.id === "set-aralik") { const v = t.checked; ayarGuncelle((c) => { c.aralik.acik = v; }); return; }
     if (t.id === "set-aralik-dk") { const m = tamSayi(t.value, 5, 480, 60); ayarGuncelle((c) => { c.aralik.dk = m; }); return; }
     if (t.id === "set-day") { const h = tamSayi(t.value, 0, 6, 0); ayarGuncelle((c) => { c.dayStart = h; }); return; }

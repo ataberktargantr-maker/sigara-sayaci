@@ -1,14 +1,17 @@
 // Ana ekran: yanan sigara göstergesi, sayaç, + düğmesi, geri alma, son 7 gün ve bugünün listesi.
 
-import { D, bugun, durumu, etkin, limitOf, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani } from "../durum.js";
+import { D, bugun, durumu, etkin, limitOf, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, kayitGuncelle, yeniId, islemYapilabilir, bildir, ayarGuncelle, aralikKalani } from "../durum.js";
 import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
 import { TURLER, ornekMi } from "../core/ayarlar.js";
 import { sigaraBasi, harcama, birikim } from "../core/para.js";
 import { planLimiti, sonrakiAzalma } from "../core/plan.js";
+import { ETIKETLER, ETIKET_AD } from "../core/etiketler.js";
 import { $, esc, hhmm, gecen, nf1, tl, tarihBicim, kisaTarih, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
 import { markaFormuAc } from "./ayarlar.js";
 
 let bekleyenGeriAl = null;
+let nedenId = null;        // "Neden içtin?" sorusunun ait olduğu kayıt
+const NEDEN_SURE = 15 * 60000;
 
 // Açılışta içerik kaymasın diye bazı öğelerin görünürlüğü localStorage'da da tutulur;
 // index.html'deki küçük betik ilk boyamadan önce bunları <html> sınıfı olarak uygular.
@@ -82,9 +85,25 @@ export function sayacCiz() {
   $("#add-brand").textContent = b.name + " · " + TURLER[b.type].label + " · limit " + s.L;
   $("#undo").disabled = s.count === 0 || !islemYapilabilir();
 
+  nedenCiz(now);
   grafikCiz();
   harcamaCiz(today);
   listeCiz(s);
+}
+
+function nedenCiz(now) {
+  const kutu = $("#neden");
+  const e = nedenId ? D.kayitlar.find((x) => x.id === nedenId) : null;
+  // Soru yalnızca son kayıt için, etiketlenmemişse ve 15 dakika içinde gösterilir.
+  if (!e || e.g || e !== sonKayit() || now - e.t > NEDEN_SURE || !D.cfg.etiketSor) {
+    nedenId = null;
+    kutu.hidden = true;
+    return;
+  }
+  if (kutu.hidden) {
+    $("#neden-saat").textContent = hhmm(e.t);
+    kutu.hidden = false;
+  }
 }
 
 function harcamaCiz(today) {
@@ -157,7 +176,8 @@ function listeCiz(s) {
   const markaAdi = (id) => { const x = D.cfg.brands.find((b) => b.id === id); return x ? x.name : ""; };
   $("#log").innerHTML = es.length ? es.map((e, i) =>
     '<li><span class="t">' + hhmm(e.t) + "</span>" +
-    '<span class="n"><b>' + (es.length - i) + ".</b> " + esc(e.n || markaAdi(e.b) || "Sigara") + "</span>" +
+    '<span class="n"><b>' + (es.length - i) + ".</b> " + esc(e.n || markaAdi(e.b) || "Sigara") +
+      (e.g ? ' <span class="etiket">' + ETIKET_AD[e.g] + "</span>" : "") + "</span>" +
     '<button class="del" type="button" data-del="' + esc(e.id) + '" aria-label="' + hhmm(e.t) + ' kaydını sil">Sil</button></li>'
   ).join("") : '<li class="empty">Henüz kayıt yok. İçtiğinde büyük turuncu düğmeye bas.</li>';
   $("#logsum").textContent = es.length ? "İlk " + hhmm(s.entries[0].t) + " · son " + hhmm(es[0].t) : "";
@@ -197,6 +217,7 @@ function ekle() {
   if (f != null) entry.f = f;
   const once = durumu(gun);
   kayitEkle(entry);
+  nedenId = D.cfg.etiketSor ? id : null;
   const sonra = durumu(gun);
   bildir();
   zipla();
@@ -210,7 +231,8 @@ function ekle() {
   } else if (D.cfg.warnAt > 0 && sonra.remaining <= D.cfg.warnAt) {
     bip("warn", D.cfg.sound);
     toast("Son " + sonra.remaining + " hakkın kaldı", "warn", geriAl);
-  } else {
+  } else if (!nedenId) {
+    // "Neden içtin?" sorusu açıksa bildirim onu örtmesin; sayı ve kalan hak zaten ekranda.
     toast(hhmm(t) + " kaydedildi · " + sonra.remaining + " hakkın kaldı", "info", geriAl);
   }
 }
@@ -269,6 +291,20 @@ export function sayacKur() {
     if (!b || !D.hazir) return;
     const id = b.dataset.id;
     if (id !== D.cfg.active) ayarGuncelle((c) => { c.active = id; });
+  });
+  $("#neden-secenek").innerHTML = ETIKETLER.map((x) =>
+    '<button class="chip" type="button" data-etiket="' + x.k + '">' + x.ad + "</button>").join("");
+  $("#neden").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-etiket], [data-neden-kapat]");
+    if (!b || !nedenId) return;
+    if (b.dataset.etiket) {
+      const e = kayitGuncelle(nedenId, { g: b.dataset.etiket });
+      if (e) toast(hhmm(e.t) + " · neden: " + ETIKET_AD[e.g], "info");
+    }
+    nedenId = null;
+    const odak = document.activeElement && $("#neden").contains(document.activeElement);
+    bildir();
+    if (odak) $("#add").focus();
   });
   $("#harcama-ic").addEventListener("click", (ev) => {
     if (ev.target.closest('[data-act="fiyat-gir"]') && D.hazir) markaFormuAc(D.cfg.active);

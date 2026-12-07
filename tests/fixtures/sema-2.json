@@ -10,8 +10,8 @@
     "active": "btest4", "warnAt": 2, "dayStart": 0, "sound": true, "tema": "sistem"
   },
   "kayitlar": [
-    { "id": "e1", "t": 1796451300000, "gun": "2026-12-05", "b": "btest4", "n": "Deneme Ağır", "l": 8, "f": 5 },
-    { "id": "e2", "t": 1796467200000, "gun": "2026-12-05", "b": "btest5", "n": "Deneme Uzun", "l": 10, "f": 5.02 },
+    { "id": "e1", "t": 1796451300000, "gun": "2026-12-05", "b": "btest4", "n": "Deneme Ağır", "l": 8, "f": 5, "g": "kahve" },
+    { "id": "e2", "t": 1796467200000, "gun": "2026-12-05", "b": "btest5", "n": "Deneme Uzun", "l": 10, "f": 5.02, "g": "stres" },
     { "id": "e3", "t": 1796533500000, "gun": "2026-12-06", "b": "btest4", "n": "Deneme Ağır", "l": 8 }
   ],
   "istekler": [

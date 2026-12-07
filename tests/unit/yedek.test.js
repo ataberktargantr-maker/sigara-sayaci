@@ -58,6 +58,7 @@ test("şema 2 yedeği okunur: sigara başı tutar ve fiyatlar korunur", () => {
   const g = yedekCoz(oku("sema-2.json"));
   assert.equal(g.kaynakSema, 2);
   assert.deepEqual(g.kayitlar.map((e) => e.f), [5, 5.02, undefined]);
+  assert.deepEqual(g.kayitlar.map((e) => e.g), ["kahve", "stres", undefined]);
   assert.equal(g.ayarlar.brands[1].fiyat, 125.5);
   assert.equal(g.ayarlar.brands[1].adet, 25);
   assert.equal(g.istekler.length, 1);
@@ -106,13 +107,14 @@ test("bozuk alanlar temizlenir, uzun adlar kısaltılır", () => {
     kayitlar: [
       { id: "1", t: 1796371200000, gun: "2026-12-04", l: 0 },
       { id: "2", t: 1796371200000, gun: "04.12.2026" },
-      { id: "3", t: 1796371200001, gun: "2026-12-04", f: -2 },
+      { id: "3", t: 1796371200001, gun: "2026-12-04", f: -2, g: "bilinmeyen" },
       { t: 1796371200000, gun: "2026-12-04" }
     ]
   }));
   assert.equal(g.kayitlar.length, 2);
   assert.equal(g.kayitlar[0].l, undefined);
   assert.equal(g.kayitlar[1].f, undefined);          // negatif tutar atılır
+  assert.equal(g.kayitlar[1].g, undefined);          // bilinmeyen etiket atılır
   assert.equal(g.atlanan, 2);
   assert.equal(g.ayarlar.brands[0].name.length, 40);
   assert.equal(g.ayarlar.brands[0].type, "orta");

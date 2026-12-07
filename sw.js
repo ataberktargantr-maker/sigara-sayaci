@@ -21,6 +21,7 @@ const DOSYALAR = [
   "js/core/yedek.js",
   "js/core/para.js",
   "js/core/plan.js",
+  "js/core/etiketler.js",
   "js/ui/ortak.js",
   "js/ui/sayac.js",
   "js/ui/ayarlar.js",

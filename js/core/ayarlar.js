@@ -25,7 +25,8 @@ export const ORNEK = {
   sound: true,
   tema: "sistem",
   aralik: { acik: false, dk: 60 },
-  plan: null
+  plan: null,
+  etiketSor: true
 };
 
 export function tamSayi(v, min, max, def) {
@@ -73,7 +74,8 @@ export function ayarlariDuzenle(c) {
     sound: c.sound !== false,
     tema: TEMALAR.includes(c.tema) ? c.tema : "sistem",
     aralik: aralikDuzenle(c.aralik),
-    plan: planDuzenle(c.plan)
+    plan: planDuzenle(c.plan),
+    etiketSor: c.etiketSor !== false
   };
   if (!out.brands.some(b => b.id === out.active)) out.active = out.brands[0].id;
   return out;
