@@ -5,6 +5,31 @@ Kayıtlar yalnızca telefonda tutulur. Sunucu, hesap, analitik ve reklam yoktur.
 
 Adres: https://ataberktargantr-maker.github.io/sigara-sayaci/
 
+## Neler var
+
+- **Sayaç:** markalar (Ağır/Orta/Hafif/Ultra hafif), günlük limit, kalan hak, uyarılar, geri alma.
+- **Harcama:** markaya paket fiyatı ve adet yazılırsa bugün, bu hafta ve bu ay ne harcandığı;
+  limit altında kalınan günlerde cepte kalan para. Her kayıt o anki fiyatı saklar.
+- **Aralık hedefi:** iki sigara arasında en az süre; erken basınca "Hedefe 18 dk var" diye sorar.
+- **Kademeli azaltma planı:** başlangıç ve hedef limit, "her N haftada 1 azalsın". Plan kurulduğu andaki
+  markaya bağlanır; diğer markalar aynı oranla ölçeklenir. Ana ekranda "Bu hafta: 9".
+- **Neden içtin?** Her kayıttan sonra isteğe bağlı tek dokunuşluk etiket (kahve, stres…).
+- **İstek geldi, içmedim:** direnilen istekleri sayar.
+- **İstatistik:** limit içinde seri, haftalık ve aylık ortalama, saatlere göre dağılım, en sık nedenler.
+- **Destek:** son sigaradan bu yana geçen süreye göre sağlık zaman çizelgesi, ALO 171 ve sigara bırakma
+  poliklinikleri, yoksunluk belirtileri. Her bilgi kaynaklıdır (bkz. "Bilgi kaynakları").
+- **Yedek:** JSON yedek (geri yüklenir) ve Excel için CSV.
+
+## Bildirimler hakkında
+
+Uygulama içi uyarılar (sarı uyarı, limit etiketi, ses ve titreşim, aralık hedefi) uygulama açıkken çalışır.
+Uygulama kapalıyken bildirim gönderilmez, çünkü:
+
+- **Web Push** bir sunucu gerektirir; bu uygulamada sunucu yoktur ve veriler cihazdan çıkmaz.
+- **Periodic Background Sync** yalnızca kurulu uygulamada ve Android Chrome'da vardır; ne zaman çalışacağına
+  tarayıcı karar verir (saatler gecikebilir), iPhone'da yoktur. Güvenilir bir hatırlatıcı olmadığı için eklenmedi.
+- **Zamanlanmış bildirim** (Notification Triggers) tarayıcılarda yayına girmedi.
+
 ## Telefona kurulum
 
 İlk açılışta uygulama gereken her şeyi telefona indirir. Sonra uçak modunda da açılır ve sayar.
@@ -43,6 +68,23 @@ Eski sürümün verileri başka bir adreste durduğu için kendiliğinden gelmez
 2. Bu uygulamada **Ayarlar → Yedekten geri yükle**'ye dokun, dosyayı seç ya da metni yapıştır.
 3. **Birleştir**'e dokun.
 
+## Bilgi kaynakları
+
+Destek sayfasındaki bilgiler `data/saglik.json` ve `data/destek.json` dosyalarındadır. Her maddede kaynağın
+özgün cümlesi (`alinti`), kaynak bağlantısı, yayın ve erişim tarihi bulunur; dosyalarda `guncelleme` tarihi vardır.
+Kaynağı bulunamayan süreler (8 saat, 48 saat) "Doğrulanamadı" olarak gösterilir. `tests/unit/veri.test.js`,
+metinlerdeki her sayının kaynak alıntısında geçtiğini (ya da hesabının yazılı olduğunu) denetler.
+
+| Kaynak | Yayın | Erişim |
+|---|---|---|
+| [WHO: Tobacco: Health benefits of smoking cessation](https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation) | 25.02.2020 | 07.12.2026 |
+| [Sağlık Bakanlığı: Hayatınız Duman Altında Kalmasın](https://www.saglik.gov.tr/TR-102259/hayatiniz-duman-altinda-kalmasin.html) | 09.02.2024 | 07.12.2026 |
+| [ALO 171: Nasıl destek alabilirim?](https://alo171.saglik.gov.tr/TR-66752/nasil-destek-alabilirim-.html) | 21.06.2023 | 07.12.2026 |
+| [NCI: Tips for Coping with Nicotine Withdrawal and Triggers](https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet) | 03.01.2022 | 07.12.2026 |
+| [NHS: Managing nicotine withdrawal symptoms](https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms/) | tarih yok | 07.12.2026 |
+
+CDC sayfası erişim sırasında otomatik isteklere kapalıydı (HTTP 403), bu yüzden kaynak olarak kullanılmadı.
+
 ## Gizlilik
 
 - Kayıtlar ve marka adları yalnızca telefonda tutulur: önce IndexedDB, o yoksa localStorage.
@@ -62,8 +104,9 @@ js/app.js                başlatma, sayfa geçişleri, tema, güncelleme bildiri
 js/durum.js              bellekteki durum ve veri işlemleri
 js/store.js              IndexedDB / localStorage, veri şeması yükseltmeleri
 js/guncelleme.js         "Yeni sürüm hazır" akışı
-js/core/                 saf hesaplar (limit, ayarlar, yedek biçimi); birim testleri bunları çağırır
+js/core/                 saf hesaplar (limit, plan, para, istatistik, yedek, CSV); birim testleri bunları çağırır
 js/ui/                   sayfalar
+data/                    Destek sayfasının kaynaklı bilgileri (JSON)
 fonts/                   Sofia Sans Extra Condensed ve Instrument Sans (SIL OFL 1.1)
 icons/                   192 ve 512 px ikonlar (normal ve maskable), iPhone ikonu
 tests/unit/              birim testleri (node --test, ek paket gerekmez)
