@@ -183,6 +183,38 @@ async function ana() {
     await s.waitForSelector("#add:not([disabled])");
   });
 
+  await adim("azaltma planı: bu haftanın limiti ve diğer markalar aynı oranda", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="plan-ac"]');
+    await s.waitForSelector(".plan-adimlar");
+    await yatayKaydirmaYok(s, "plan formu");
+    await dokunmaAlani(s, "plan formu");
+    await s.click('[data-act="pl-bas-inc"]');                  // 8 → 9
+    assert.equal(await s.locator("#pl-bas").innerText(), "9");
+    await s.screenshot({ path: CIKTI + "05-plan-formu.png" });
+    await s.click('[data-act="pl-kaydet"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#plan-hafta").innerText(), "Bu hafta: 9");
+    assert.equal(await s.locator("#plan-satir").isVisible(), true);
+    // bugünün önceki kayıtları limit 8 ile kaydedildi: 4/8 = %50 kullanıldı, kalan 0,5 × 9 = 4
+    assert.match(await s.locator("#add-brand").innerText(), /limit 9$/);
+    assert.equal(await s.locator("#pill").innerText(), "4 hakkın kaldı");
+    assert.match(await s.locator("#chips").innerText(), /Örnek hafif\s*14/);   // 12 × 9/8 = 13,5 → 14
+    await s.screenshot({ path: CIKTI + "05-plan-sayac.png" });
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.evaluate(() => document.documentElement.classList.contains("plan-var")), true);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="plan-ac"]');
+    await s.click('[data-act="pl-bitir"]');
+    await s.click('[data-act="pl-bitir"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#of").innerText(), "/ 8");
+    assert.equal(await s.locator("#plan-satir").isVisible(), false);
+  });
+
   await adim("son 2 hak: sarı uyarı", async () => {
     await ekle(s, 2);                   // 6/8
     assert.equal(await s.locator("#pill").innerText(), "Son 2 hakkın kaldı");

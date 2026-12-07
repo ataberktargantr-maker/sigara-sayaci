@@ -27,6 +27,9 @@ export function tl(v, kurus) { return (kurus ? tl2 : tl0).format(v || 0); }
 /** Sayıyı forma yazarken: 105.5 → "105,50", 100 → "100". */
 export function fiyatMetni(v) { return v == null ? "" : (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")); }
 export const tarihBicim = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+const kisaBicim = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
+/** Gün anahtarından kısa tarih: "2026-12-14" → "14 Ara" */
+export function kisaTarih(gun) { const p = gun.split("-").map(Number); return kisaBicim.format(new Date(p[0], p[1] - 1, p[2], 12)); }
 export const GUN_KISA = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
 // ---------- toast ----------

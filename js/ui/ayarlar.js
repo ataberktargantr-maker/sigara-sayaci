@@ -1,15 +1,17 @@
 // Ayarlar sayfası: markalar, uyarılar, gün başlangıcı, tema, yedekten geri yükleme, uygulama bilgisi.
 
-import { D, ayarGuncelle, iceAktar } from "../durum.js";
+import { D, ayarGuncelle, iceAktar, bugun, etkin, limitOf } from "../durum.js";
 import { TURLER, tamSayi, ADET_VARSAYILAN, ARALIKLAR } from "../core/ayarlar.js";
 import { paraOku, sigaraBasi } from "../core/para.js";
+import { planLimiti, planAdimlari, planHaftasi, hedefGunu } from "../core/plan.js";
 import { pad } from "../core/limit.js";
 import { yedekCoz } from "../core/yedek.js";
 import * as depo from "../store.js";
 import { SURUM } from "../surum.js";
-import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni } from "./ortak.js";
+import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni, kisaTarih } from "./ortak.js";
 
 let duzenlenen = null;     // marka formundaki taslak
+let planTaslak = null;     // plan formundaki taslak
 let gelenYedek = null;     // içe aktarma önizlemesi
 let uzerineOnay = false;
 let kalici = null;
@@ -18,14 +20,17 @@ const TEMA_ADI = { sistem: "Sistem", acik: "Açık", koyu: "Koyu" };
 
 function ayarlarHTML() {
   const cfg = D.cfg;
+  const gun = bugun();
   const satirlar = cfg.brands.map((b) => {
     const on = b.id === cfg.active;
+    const lim = limitOf(b, gun);
     return '<li class="brow' + (on ? " on" : "") + '">' +
       '<button class="brow-main" type="button" data-act="activate" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
         '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + " · " +
-          (b.fiyat ? tl(b.fiyat, !Number.isInteger(b.fiyat)) + " · " + b.adet + "'li" : "fiyat yok") + "</small></span>" +
-        '<span class="brow-lim"><b>' + b.limit + "</b><small>/gün</small></span>" +
+          (b.fiyat ? tl(b.fiyat, !Number.isInteger(b.fiyat)) + " · " + b.adet + "'li" : "fiyat yok") +
+          (lim !== b.limit ? " · planla " + b.limit + " → " + lim : "") + "</small></span>" +
+        '<span class="brow-lim"><b>' + lim + "</b><small>/gün</small></span>" +
       "</button>" +
       '<button class="icon-btn" type="button" data-act="edit" data-id="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' markasını düzenle">Düzenle</button>' +
     "</li>";
@@ -63,6 +68,8 @@ function ayarlarHTML() {
         ? '<label class="setrow" for="set-aralik-dk"><div><b>En az</b><small>Son sigaradan sonra geçmesi gereken süre</small></div>' +
           '<select id="set-aralik-dk">' + aralikSecenek + "</select></label>"
         : "") +
+      '<div class="setrow"><div><b>Kademeli azaltma planı</b><small>' + planOzeti() + "</small></div>" +
+        '<button class="icon-btn" type="button" data-act="plan-ac">' + (cfg.plan ? "Düzenle" : "Kur") + "</button></div>" +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Gün</h2>' +
       '<label class="setrow" for="set-day"><div><b>Yeni gün başlangıcı</b><small>Gece yarısından sonra içtiklerin önceki güne sayılsın istersen ileri al</small></div>' +
@@ -172,6 +179,70 @@ function markaKaydet() {
   modalKapat();
 }
 
+// ---------- azaltma planı ----------
+function planOzeti() {
+  const p = D.cfg.plan;
+  if (!p) return "Limitin her birkaç haftada 1 azalsın";
+  const lim = planLimiti(p, bugun());
+  return "Bu hafta " + lim + " · hedef " + p.hedef + " · " + (p.hafta === 1 ? "her hafta" : p.hafta + " haftada bir") + " 1 azalır";
+}
+
+function planFormHTML() {
+  const t = planTaslak, cfg = D.cfg;
+  const bagli = cfg.brands.find((b) => b.id === t.marka) || etkin();
+  const taslakPlan = { baslangic: t.baslangic, hedef: t.hedef, hafta: t.hafta, gun: t.gun, marka: t.marka };
+  const simdiki = planHaftasi(taslakPlan, bugun());
+  const adimlar = planAdimlari(taslakPlan).map((a) => {
+    const simdi = simdiki + 1 >= a.ilkHafta && (a.sonHafta == null || simdiki + 1 <= a.sonHafta);
+    const hafta = a.sonHafta == null ? a.ilkHafta + ". hafta ve sonrası" : (a.ilkHafta === a.sonHafta ? a.ilkHafta + ". hafta" : a.ilkHafta + ".–" + a.sonHafta + ". hafta");
+    return '<li' + (simdi ? ' class="simdi"' : "") + "><span>" + hafta + "</span><small>" + kisaTarih(a.gun) + "</small><b>" + a.limit + "</b></li>";
+  }).join("");
+  const stepper = (ad, deger, etiket) =>
+    '<div class="stepper" role="group" aria-label="' + etiket + '"><button type="button" data-act="' + ad + '-dec" aria-label="' + etiket + ' azalt">−</button>' +
+    '<output id="' + ad + '" aria-live="polite">' + deger + '</output><button type="button" data-act="' + ad + '-inc" aria-label="' + etiket + ' artır">+</button></div>';
+  return "" +
+    '<div class="sheet-head"><h2 id="dlg-title">Azaltma planı</h2><button class="icon-btn" type="button" data-act="back">Kapat</button></div>' +
+    '<p class="hint">Plan <b>' + esc(bagli.name) + "</b> markasına göre kurulur. Diğer markaların limiti aynı oranda değişir. Haftalar planın başladığı günden sayılır.</p>" +
+    '<div class="sec">' +
+      '<div class="setrow"><div><b>Başlangıç limiti</b><small>İlk hafta günde</small></div>' + stepper("pl-bas", t.baslangic, "Başlangıç limitini") + "</div>" +
+      '<div class="setrow"><div><b>Hedef limit</b><small>Planın sonunda günde</small></div>' + stepper("pl-hedef", t.hedef, "Hedef limiti") + "</div>" +
+      '<div class="setrow"><div><b>Kaç haftada bir</b><small>Limit bu kadar haftada 1 azalır</small></div>' + stepper("pl-hafta", t.hafta, "Hafta sayısını") + "</div>" +
+    "</div>" +
+    '<div class="sec"><h3>Takvim</h3><ol class="plan-adimlar">' + adimlar + "</ol>" +
+      '<p class="hint">Hedefe ' + kisaTarih(hedefGunu(taslakPlan)) + " tarihinde ulaşırsın.</p></div>" +
+    '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button>' +
+      '<button type="button" class="btn primary" data-act="pl-kaydet">' + (cfg.plan ? "Kaydet" : "Planı başlat") + "</button></div>" +
+    (cfg.plan ? '<button type="button" class="btn danger" data-act="pl-bitir">' + (t.bitirOnay ? "Bitirmek için tekrar dokun" : "Planı bitir") + "</button>" : "");
+}
+
+function planFormuCiz() {
+  const kutu = $("#modal-box");
+  const a = document.activeElement, odak = a && a.dataset ? a.dataset.act : null;
+  const kaydir = kutu.scrollTop;
+  kutu.innerHTML = planFormHTML();
+  kutu.scrollTop = kaydir;
+  if (odak) { const f = kutu.querySelector('[data-act="' + odak + '"]'); if (f) f.focus(); }
+}
+
+function planFormuAc() {
+  const p = D.cfg.plan, b = etkin();
+  planTaslak = p
+    ? { baslangic: p.baslangic, hedef: p.hedef, hafta: p.hafta, gun: p.gun, marka: p.marka, bitirOnay: false }
+    : { baslangic: Math.max(2, b.limit), hedef: Math.max(1, Math.round(b.limit / 2)), hafta: 2, gun: bugun(), marka: b.id, bitirOnay: false };
+  if (planTaslak.hedef >= planTaslak.baslangic) planTaslak.hedef = planTaslak.baslangic - 1;
+  modalAc(planFormHTML(), "sheet", "plan");
+  modal.kapaninca = () => { planTaslak = null; };
+}
+
+function planAdim(act) {
+  const t = planTaslak;
+  const d = act.endsWith("-inc") ? 1 : -1;
+  if (act.indexOf("pl-bas") === 0) { t.baslangic = Math.max(2, Math.min(60, t.baslangic + d)); if (t.hedef >= t.baslangic) t.hedef = t.baslangic - 1; }
+  else if (act.indexOf("pl-hedef") === 0) t.hedef = Math.max(1, Math.min(t.baslangic - 1, t.hedef + d));
+  else if (act.indexOf("pl-hafta") === 0) t.hafta = Math.max(1, Math.min(8, t.hafta + d));
+  planFormuCiz();
+}
+
 // ---------- yedekten geri yükleme ----------
 const tarihGoster = (gun) => { const p = gun.split("-"); return p[2] + "." + p[1] + "." + p[0]; };
 
@@ -258,6 +329,7 @@ export function ayarlarKur() {
     if (act === "new-brand") { markaFormuAc(null); return; }
     if (act === "warn-dec") { ayarGuncelle((c) => { c.warnAt = Math.max(0, c.warnAt - 1); }); return; }
     if (act === "warn-inc") { ayarGuncelle((c) => { c.warnAt = Math.min(5, c.warnAt + 1); }); return; }
+    if (act === "plan-ac") { planFormuAc(); return; }
     if (act === "ice-aktar") { iceAktarAc(); }
   });
   sayfa.addEventListener("change", (ev) => {
@@ -290,6 +362,24 @@ export function ayarlarKur() {
           if (c.active === silId && c.brands.length) c.active = c.brands[0].id;
         });
         toast(silAd + " silindi. Geçmiş kayıtlar duruyor.", "info");
+        modalKapat();
+      }
+      return;
+    }
+    if (modal.gorunum === "plan" && planTaslak) {
+      if (act === "back") { modalKapat(); return; }
+      if (/^pl-(bas|hedef|hafta)-(inc|dec)$/.test(act)) { planAdim(act); return; }
+      if (act === "pl-kaydet") {
+        const t = planTaslak, yeni = !D.cfg.plan;
+        ayarGuncelle((c) => { c.plan = { baslangic: t.baslangic, hedef: t.hedef, hafta: t.hafta, gun: t.gun, marka: t.marka }; });
+        toast(yeni ? "Plan başladı · bu hafta " + planLimiti(D.cfg.plan, bugun()) : "Plan güncellendi", "info");
+        modalKapat();
+        return;
+      }
+      if (act === "pl-bitir") {
+        if (!planTaslak.bitirOnay) { planTaslak.bitirOnay = true; planFormuCiz(); return; }
+        ayarGuncelle((c) => { c.plan = null; });
+        toast("Plan bitti. Limitler ayarlardaki değerlere döndü.", "info");
         modalKapat();
       }
       return;

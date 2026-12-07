@@ -30,6 +30,7 @@
       else if (t === "koyu") k.dataset.theme = "dark";
       if (localStorage.getItem("sigara-sayaci-kur-bandi") === "kapali") k.classList.add("bant-yok");
       if (localStorage.getItem("sigara-sayaci-ornek") === "0") k.classList.add("ornek-yok");
+      if (localStorage.getItem("sigara-sayaci-plan") === "1") k.classList.add("plan-var");
     } catch (e) {}
     if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) k.classList.add("bant-yok");
   })();
@@ -81,6 +82,7 @@
           <span class="aralik" id="aralik" hidden></span>
         </div>
       </div>
+      <div class="plan-satir" id="plan-satir"><span class="plan-ad">Azaltma planı</span><b id="plan-hafta"></b><small id="plan-not"></small></div>
       <p class="mixnote" id="mixnote" hidden>Bugün farklı limitli markalar var: her sigara kendi markasının limitine göre sayılıyor, kalan hak seçili markaya göre hesaplanıyor.</p>
     </section>
 

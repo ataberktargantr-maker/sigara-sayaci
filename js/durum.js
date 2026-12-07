@@ -3,6 +3,7 @@
 import { gunAnahtari, kullanim, aralikKalan } from "./core/limit.js";
 import { ayarlariDuzenle, etkinMarka } from "./core/ayarlar.js";
 import { birlestir } from "./core/yedek.js";
+import { markaLimiti } from "./core/plan.js";
 import * as depo from "./store.js";
 
 export const D = {
@@ -45,10 +46,13 @@ export function bugun() { return gunOf(Date.now()); }
 export function gunKayitlari(gun) { return D.gunler.get(gun) || []; }
 export function etkin() { return etkinMarka(D.cfg); }
 
+/** Bir markanın o günkü limiti: azaltma planı açıksa plandan, değilse ayarlardan. */
+export function limitOf(marka, gun = bugun()) { return markaLimiti(D.cfg, marka, gun); }
+
 /** Bir günün hak durumu, seçili markanın limitine göre. */
 export function durumu(gun) {
   const es = gunKayitlari(gun);
-  return Object.assign(kullanim(es, etkin().limit), { entries: es });
+  return Object.assign(kullanim(es, limitOf(etkin(), gun)), { entries: es });
 }
 
 export function sonKayit() { return D.kayitlar.length ? D.kayitlar[D.kayitlar.length - 1] : null; }

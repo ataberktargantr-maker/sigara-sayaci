@@ -1,5 +1,7 @@
 // Marka türleri, örnek ayarlar ve ayarların doğrulanması. Saf modül.
 
+import { planDuzenle } from "./plan.js";
+
 export const TURLER = {
   agir: { label: "Ağır", def: 8 },
   orta: { label: "Orta", def: 10 },
@@ -22,7 +24,8 @@ export const ORNEK = {
   dayStart: 0,
   sound: true,
   tema: "sistem",
-  aralik: { acik: false, dk: 60 }
+  aralik: { acik: false, dk: 60 },
+  plan: null
 };
 
 export function tamSayi(v, min, max, def) {
@@ -69,7 +72,8 @@ export function ayarlariDuzenle(c) {
     dayStart: tamSayi(c.dayStart, 0, 6, 0),
     sound: c.sound !== false,
     tema: TEMALAR.includes(c.tema) ? c.tema : "sistem",
-    aralik: aralikDuzenle(c.aralik)
+    aralik: aralikDuzenle(c.aralik),
+    plan: planDuzenle(c.plan)
   };
   if (!out.brands.some(b => b.id === out.active)) out.active = out.brands[0].id;
   return out;
