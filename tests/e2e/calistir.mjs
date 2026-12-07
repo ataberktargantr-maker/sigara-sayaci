@@ -7,6 +7,7 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { baslat } from "./sunucu.mjs";
+import { SEMA } from "../../js/core/yedek.js";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -127,6 +128,30 @@ async function ana() {
     assert.equal(await sayi(s), "4");
     const fontlar = await s.evaluate(async () => { await document.fonts.ready; return document.fonts.check("900 40px 'Sofia Sans Extra Condensed'") && document.fonts.check("16px 'Instrument Sans'"); });
     assert.ok(fontlar, "fontlar çevrimdışı yüklenmedi");
+  });
+
+  await adim("harcama: paket fiyatı girilince bugün/hafta/ay tutarı çıkıyor", async () => {
+    assert.match(await s.locator("#harcama-ic").innerText(), /paket fiyatını yazarsan/);
+    await s.click('[data-act="fiyat-gir"]');
+    await s.waitForSelector("#bf-fiyat");
+    await s.fill("#bf-fiyat", "abc");
+    await s.click('#bf button[type="submit"]');
+    assert.equal(await s.locator("#bf-fiyat-err").isVisible(), true);
+    await s.fill("#bf-fiyat", "100");
+    assert.match(await s.locator("#bf-fiyat-not").innerText(), /Sigara başı ₺5,00/);
+    await s.click('#bf button[type="submit"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+    // önceki 4 kayıt fiyatsız eklendi → şimdiki fiyatla (5 TL) sayılır
+    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺20/);
+    await ekle(s, 1);
+    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺25/);
+    const f = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").getAll(); c.onsuccess = () => r(c.result.map((e) => e.f)); };
+    }));
+    assert.equal(f.filter((x) => x === 5).length, 1, "yeni kayıt fiyatını taşımalı");
+    await s.click("#undo");
+    await s.waitForTimeout(250);
   });
 
   await adim("son sigarayı geri alma ve silmeyi geri alma", async () => {
@@ -296,7 +321,7 @@ async function ana() {
     await n.waitForSelector("#add:not([disabled])");
     assert.equal(await sayi(n), "2");
     const raw = await n.evaluate(() => JSON.parse(localStorage.getItem("sigara-sayaci-veri")));
-    assert.equal(raw.sema, 1);
+    assert.equal(raw.sema, SEMA);
     assert.equal(raw.kayitlar.length, 2);
   });
   await nbag.close();

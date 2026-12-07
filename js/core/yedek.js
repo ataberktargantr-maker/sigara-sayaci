@@ -6,13 +6,15 @@
 //        {cfg, days: [{date, entries: {id: {t, b, n, l}}}]}         (veritabanı belgeleri)
 //      İsteğe bağlı olarak {uygulama: "sigara-sayaci", sema: 0, ...} ile sarılı olabilir.
 //   1  Bu uygulama: {uygulama, sema: 1, olusturma, ayarlar, kayitlar: [{id,t,gun,b,n,l}], istekler: []}
+//   2  Kayıtlara isteğe bağlı alanlar eklendi: f (sigara başı TL, içildiği andaki fiyat).
+//      Ayarlarda markalara fiyat/adet eklendi. Eski yedeklerde bu alanlar yoktur; varsayılanlar kullanılır.
 //
 // Yeni bir şema eklenirken: SEMA'yı artır, YUKSELT'e bir adım ekle, eski adımları asla silme.
 
 import { ayarlariDuzenle } from "./ayarlar.js";
 
 export const UYGULAMA = "sigara-sayaci";
-export const SEMA = 1;
+export const SEMA = 2;
 
 const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -33,6 +35,8 @@ export function kayitDuzenle(e, gun) {
   if (e.n != null) out.n = String(e.n).slice(0, 40);
   const l = parseInt(e.l, 10);
   if (l >= 1 && l <= 60) out.l = l;
+  const f = Number(e.f);
+  if (e.f != null && Number.isFinite(f) && f >= 0 && f <= 10000) out.f = Math.round(f * 10000) / 10000;
   return out;
 }
 
@@ -73,7 +77,9 @@ const YUKSELT = {
       istekler: [],
       _atlanan: atlanan
     };
-  }
+  },
+  // 1 → 2: yeni alanlar isteğe bağlı; veri olduğu gibi taşınır.
+  1: (o) => Object.assign({}, o, { sema: 2 })
 };
 
 /** Metni veya nesneyi okuyup güncel şemaya yükseltir. Hata mesajları kullanıcıya gösterilir. */

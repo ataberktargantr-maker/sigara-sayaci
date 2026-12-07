@@ -11,8 +11,8 @@ export const TEMALAR = ["sistem", "acik", "koyu"];
 
 export const ORNEK = {
   brands: [
-    { id: "ornek-agir", name: "Örnek ağır", type: "agir", limit: 8 },
-    { id: "ornek-hafif", name: "Örnek hafif", type: "hafif", limit: 12 }
+    { id: "ornek-agir", name: "Örnek ağır", type: "agir", limit: 8, fiyat: null, adet: 20 },
+    { id: "ornek-hafif", name: "Örnek hafif", type: "hafif", limit: 12, fiyat: null, adet: 20 }
   ],
   active: "ornek-agir",
   warnAt: 2,
@@ -29,6 +29,15 @@ export function tamSayi(v, min, max, def) {
 
 function kopya(o) { return JSON.parse(JSON.stringify(o)); }
 
+/** Paket fiyatı: pozitif sayı (kuruş hassasiyetinde) ya da bilinmiyorsa null. */
+export function fiyatDuzenle(v) {
+  const n = typeof v === "number" ? v : parseFloat(v);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.min(100000, Math.round(n * 100) / 100);
+}
+
+export const ADET_VARSAYILAN = 20;
+
 /** Her türlü girdiyi (eski sürüm, yedek, bozuk veri) geçerli ayarlara çevirir. */
 export function ayarlariDuzenle(c) {
   c = (c && typeof c === "object") ? c : {};
@@ -42,7 +51,9 @@ export function ayarlariDuzenle(c) {
             id: String(b.id).slice(0, 60),
             name: String(b.name).trim().slice(0, 40),
             type,
-            limit: tamSayi(b.limit, 1, 60, TURLER[type].def)
+            limit: tamSayi(b.limit, 1, 60, TURLER[type].def),
+            fiyat: fiyatDuzenle(b.fiyat),
+            adet: tamSayi(b.adet, 1, 50, ADET_VARSAYILAN)
           };
         })
         .filter(b => (gorulen.has(b.id) ? false : (gorulen.add(b.id), true)))

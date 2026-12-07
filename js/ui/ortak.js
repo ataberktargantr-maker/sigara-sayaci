@@ -20,6 +20,12 @@ export function gecen(ms) {
 }
 
 export const nf1 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
+const tl0 = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const tl2 = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+/** Para: toplamlar tam lira, küçük tutarlar (sigara başı) kuruşlu. */
+export function tl(v, kurus) { return (kurus ? tl2 : tl0).format(v || 0); }
+/** Sayıyı forma yazarken: 105.5 → "105,50", 100 → "100". */
+export function fiyatMetni(v) { return v == null ? "" : (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")); }
 export const tarihBicim = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
 export const GUN_KISA = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 

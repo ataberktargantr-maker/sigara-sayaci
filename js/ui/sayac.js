@@ -3,7 +3,9 @@
 import { D, bugun, durumu, etkin, gunKayitlari, sonKayit, kayitEkle, kayitKaldir, yeniId, islemYapilabilir, bildir, ayarGuncelle } from "../durum.js";
 import { EPS, sonNGun, anahtarTarih, gunLimiti } from "../core/limit.js";
 import { TURLER, ornekMi } from "../core/ayarlar.js";
-import { $, esc, hhmm, gecen, nf1, tarihBicim, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
+import { sigaraBasi, harcama, birikim } from "../core/para.js";
+import { $, esc, hhmm, gecen, nf1, tl, tarihBicim, GUN_KISA, toast, modalAc, modalKapat, modal, bip } from "./ortak.js";
+import { markaFormuAc } from "./ayarlar.js";
 
 let bekleyenGeriAl = null;
 
@@ -67,7 +69,30 @@ export function sayacCiz() {
   $("#undo").disabled = s.count === 0 || !islemYapilabilir();
 
   grafikCiz();
+  harcamaCiz(today);
   listeCiz(s);
+}
+
+function harcamaCiz(today) {
+  const kutu = $("#harcama-ic");
+  const fiyatVar = D.cfg.brands.some((x) => x.fiyat > 0) || D.kayitlar.some((e) => typeof e.f === "number");
+  let html;
+  if (!fiyatVar) {
+    html = '<p class="hint">Markanın paket fiyatını yazarsan bugün, bu hafta ve bu ay ne harcadığını burada görürsün.</p>' +
+      '<button class="btn" type="button" data-act="fiyat-gir">Paket fiyatını yaz</button>';
+  } else {
+    const h = harcama(D.kayitlar, D.cfg.brands, today);
+    const istekGunleri = new Set(D.istekler.map((x) => x.gun));
+    const L = etkin().limit;
+    const b = birikim({ gunler: D.gunler, istekGunleri, bugun: today, limitGun: () => L, markalar: D.cfg.brands, varsayilanFiyat: sigaraBasi(etkin()) });
+    const hucre = (ad, v) => "<div><dt>" + ad + "</dt><dd>" + tl(v) + "</dd></div>";
+    html = '<dl class="rakamlar">' + hucre("Bugün", h.bugun) + hucre("Bu hafta", h.hafta) + hucre("Bu ay", h.ay) + "</dl>" +
+      '<p class="birikim">' + (b.gun
+        ? "Limitin altında kaldığın " + b.gun + " günde <b>" + tl(b.toplam) + "</b> cebinde kaldı" + (b.buAy > 0 && b.buAy < b.toplam - 0.5 ? " · bu ay " + tl(b.buAy) : "") + "."
+        : "Limitin altında kaldığın günlerde içmediğin sigaraların parası burada birikir.") + "</p>" +
+      (h.fiyatsiz ? '<p class="hint">Bu ay ' + h.fiyatsiz + " sigaranın fiyatı bilinmiyor; hesaba katılmadı.</p>" : "");
+  }
+  if (kutu.innerHTML !== html) kutu.innerHTML = html;
 }
 
 function grafikCiz() {
@@ -124,6 +149,8 @@ function ekleTiklandi() {
 function ekle() {
   const b = etkin(), t = Date.now(), gun = bugun(), id = yeniId();
   const entry = { id, t, gun, b: b.id, n: b.name, l: b.limit };
+  const f = sigaraBasi(b);
+  if (f != null) entry.f = f;
   const once = durumu(gun);
   kayitEkle(entry);
   const sonra = durumu(gun);
@@ -198,6 +225,9 @@ export function sayacKur() {
     if (!b || !D.hazir) return;
     const id = b.dataset.id;
     if (id !== D.cfg.active) ayarGuncelle((c) => { c.active = id; });
+  });
+  $("#harcama-ic").addEventListener("click", (ev) => {
+    if (ev.target.closest('[data-act="fiyat-gir"]') && D.hazir) markaFormuAc(D.cfg.active);
   });
   $("#log").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-del]");

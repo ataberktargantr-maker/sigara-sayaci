@@ -1,12 +1,13 @@
 // Ayarlar sayfası: markalar, uyarılar, gün başlangıcı, tema, yedekten geri yükleme, uygulama bilgisi.
 
 import { D, ayarGuncelle, iceAktar } from "../durum.js";
-import { TURLER, tamSayi } from "../core/ayarlar.js";
+import { TURLER, tamSayi, ADET_VARSAYILAN } from "../core/ayarlar.js";
+import { paraOku, sigaraBasi } from "../core/para.js";
 import { pad } from "../core/limit.js";
 import { yedekCoz } from "../core/yedek.js";
 import * as depo from "../store.js";
 import { SURUM } from "../surum.js";
-import { $, esc, toast, modalAc, modalKapat, modal } from "./ortak.js";
+import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni } from "./ortak.js";
 
 let duzenlenen = null;     // marka formundaki taslak
 let gelenYedek = null;     // içe aktarma önizlemesi
@@ -22,7 +23,8 @@ function ayarlarHTML() {
     return '<li class="brow' + (on ? " on" : "") + '">' +
       '<button class="brow-main" type="button" data-act="activate" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
-        '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + "</small></span>" +
+        '<span class="brow-text"><b>' + esc(b.name) + "</b><small>" + TURLER[b.type].label + " · " +
+          (b.fiyat ? tl(b.fiyat, !Number.isInteger(b.fiyat)) + " · " + b.adet + "'li" : "fiyat yok") + "</small></span>" +
         '<span class="brow-lim"><b>' + b.limit + "</b><small>/gün</small></span>" +
       "</button>" +
       '<button class="icon-btn" type="button" data-act="edit" data-id="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' markasını düzenle">Düzenle</button>' +
@@ -99,15 +101,36 @@ function markaFormHTML() {
       '<div class="fl" id="bf-lim-label" style="margin-top:6px">Günlük limit</div>' +
       '<div class="stepper big" role="group" aria-labelledby="bf-lim-label"><button type="button" data-act="lim-dec" aria-label="Limiti azalt">−</button><output id="bf-limit" aria-live="polite">' + duzenlenen.limit + '</output><button type="button" data-act="lim-inc" aria-label="Limiti artır">+</button></div>' +
       '<p class="hint">Tür seçince limit öneriye ayarlanır; sonra istediğin gibi değiştirebilirsin.</p>' +
+      '<div class="row2 fiyat-satir">' +
+        '<div><label class="fl" for="bf-fiyat">Paket fiyatı (₺)</label>' +
+        '<input id="bf-fiyat" class="input" inputmode="decimal" autocomplete="off" placeholder="Örn. 105" value="' + esc(duzenlenen.fiyatMetin) + '"></div>' +
+        '<div><label class="fl" for="bf-adet">Paketteki adet</label>' +
+        '<input id="bf-adet" class="input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="' + esc(duzenlenen.adetMetin) + '"></div>' +
+      "</div>" +
+      '<p class="err" id="bf-fiyat-err" hidden></p>' +
+      '<p class="hint" id="bf-fiyat-not">' + fiyatNotu() + "</p>" +
       '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div>' +
       (!yeni && D.cfg.brands.length > 1 ? '<button type="button" class="btn danger" data-act="bf-del" id="bf-del">Markayı sil</button>' : "") +
     "</form>";
 }
 
-function markaFormuAc(id) {
+function fiyatOku() {
+  const fiyat = paraOku(duzenlenen.fiyatMetin);
+  const adetMetin = String(duzenlenen.adetMetin).trim();
+  const adet = /^\d+$/.test(adetMetin) ? parseInt(adetMetin, 10) : NaN;
+  return { fiyat, adet };
+}
+
+function fiyatNotu() {
+  const { fiyat, adet } = fiyatOku();
+  if (fiyat > 0 && adet >= 1 && adet <= 50) return "Sigara başı " + tl(sigaraBasi({ fiyat, adet }), true) + ". Fiyat değişince yenisini yaz; önceki kayıtlar eski fiyatla kalır.";
+  return "İsteğe bağlı. Yazarsan bugün, bu hafta ve bu ay ne harcadığını görürsün.";
+}
+
+export function markaFormuAc(id) {
   const b = id ? D.cfg.brands.find((x) => x.id === id) : null;
-  duzenlenen = b ? { id: b.id, name: b.name, type: b.type, limit: b.limit, silOnay: false }
-                 : { id: null, name: "", type: "orta", limit: TURLER.orta.def, silOnay: false };
+  duzenlenen = b ? { id: b.id, name: b.name, type: b.type, limit: b.limit, fiyatMetin: fiyatMetni(b.fiyat), adetMetin: String(b.adet), silOnay: false }
+                 : { id: null, name: "", type: "orta", limit: TURLER.orta.def, fiyatMetin: "", adetMetin: String(ADET_VARSAYILAN), silOnay: false };
   modalAc(markaFormHTML(), "sheet", "marka");
   modal.kapaninca = () => { duzenlenen = null; };
   if (!b) setTimeout(() => { const n = $("#bf-name"); if (n) n.focus(); }, 60);
@@ -116,13 +139,21 @@ function markaFormuAc(id) {
 function markaKaydet() {
   const ad = (duzenlenen.name || "").trim();
   if (!ad) { $("#bf-err").hidden = false; $("#bf-name").focus(); return; }
+  const { fiyat, adet } = fiyatOku();
+  const fe = $("#bf-fiyat-err");
+  if (Number.isNaN(fiyat) || fiyat === 0 || fiyat > 100000) {
+    fe.textContent = "Fiyatı rakamla yaz, örneğin 105 ya da 105,50."; fe.hidden = false; $("#bf-fiyat").focus(); return;
+  }
+  if (!(adet >= 1 && adet <= 50)) {
+    fe.textContent = "Paketteki adet 1 ile 50 arasında olmalı."; fe.hidden = false; $("#bf-adet").focus(); return;
+  }
   const d = duzenlenen;
   ayarGuncelle((c) => {
     if (d.id) {
-      c.brands.forEach((b) => { if (b.id === d.id) { b.name = ad; b.type = d.type; b.limit = d.limit; } });
+      c.brands.forEach((b) => { if (b.id === d.id) { b.name = ad; b.type = d.type; b.limit = d.limit; b.fiyat = fiyat; b.adet = adet; } });
     } else {
       const id = "b" + Date.now().toString(36);
-      c.brands.push({ id, name: ad, type: d.type, limit: d.limit });
+      c.brands.push({ id, name: ad, type: d.type, limit: d.limit, fiyat, adet });
       c.active = id;
     }
   });
@@ -276,8 +307,13 @@ export function ayarlarKur() {
     }
   });
   kutu.addEventListener("input", (ev) => {
-    if (modal.gorunum === "marka" && ev.target.id === "bf-name" && duzenlenen) {
-      duzenlenen.name = ev.target.value; $("#bf-err").hidden = true;
+    if (modal.gorunum !== "marka" || !duzenlenen) return;
+    const id = ev.target.id;
+    if (id === "bf-name") { duzenlenen.name = ev.target.value; $("#bf-err").hidden = true; return; }
+    if (id === "bf-fiyat" || id === "bf-adet") {
+      if (id === "bf-fiyat") duzenlenen.fiyatMetin = ev.target.value; else duzenlenen.adetMetin = ev.target.value;
+      $("#bf-fiyat-err").hidden = true;
+      $("#bf-fiyat-not").textContent = fiyatNotu();
     }
   });
   kutu.addEventListener("submit", (ev) => {

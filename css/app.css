@@ -301,3 +301,15 @@ html.bant-yok .kur-bandi, html.ornek-yok #seedhint{display:none}
 .chips{min-height:44px}
 .bars{min-height:161px}
 .log{min-height:50px}
+
+/* harcama */
+.harcama-ic{display:flex;flex-direction:column;gap:12px;min-height:96px}
+.harcama-ic .btn{align-self:flex-start}
+.rakamlar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.rakamlar div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rakamlar dt{font-size:12px;color:var(--muted);font-weight:600}
+.rakamlar dd{margin:0;font-family:var(--display);font-weight:900;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.birikim{margin:0;font-size:14px;line-height:1.4;border-top:1px solid var(--line);padding-top:10px}
+.birikim b{color:var(--ok)}
+.fiyat-satir{margin-top:4px}
+.fiyat-satir > div{display:flex;flex-direction:column;gap:6px;min-width:0}
