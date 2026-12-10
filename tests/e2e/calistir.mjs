@@ -479,6 +479,14 @@ async function ana() {
     await s.fill("#rh-q", "zippo");
     await s.locator(".rh-kayit:visible > summary").first().click();
     assert.match(await s.locator(".rh-kayit[open]").innerText(), /Türkiye fiyat aralığı\s*Doğrulanamadı/);
+    await s.fill("#rh-q", "");
+    await s.selectOption("#rh-filtre", "pazar");
+    assert.equal(await s.locator("#rh-sayi").innerText(), "1 kayıt gösteriliyor");
+    const pazar = await s.locator('.rh-bolumler[data-bolum="pazar"]').innerText();
+    assert.match(pazar, /KKK, Blogger, King, Joy, Blue, Seal ve Match/);
+    assert.match(pazar, /Doğrulanamadı:/);
+    await s.selectOption("#rh-filtre", "markalar");
+    await s.fill("#rh-q", "zippo");
     await yatayKaydirmaYok(s, "çakmaklar");
     await dokunmaAlani(s, "çakmaklar");
     await s.screenshot({ path: CIKTI + "16-rehber-cakmaklar.png" });

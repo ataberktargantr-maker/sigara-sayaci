@@ -24,7 +24,8 @@ Adres: https://ataberktargantr-maker.github.io/sigara-sayaci/
     yalnızca adı ve paketteki adedi doldurur.
   - *Zararlı maddeler:* dumandaki maddeler (FDA HPHC, IARC grubu), nikotinin yarı ömrü, pasif içicilik,
     ısıtılmış tütün ve e-sigara karşılaştırması.
-  - *Çakmaklar:* türler, markalar, çocuk kilidi standartları, uçakta taşıma, gaz doldurma.
+  - *Çakmaklar:* türler, markalar, Türkiye pazarı (2007 tarihli kaynak), çocuk kilidi standartları, uçakta taşıma,
+    gaz doldurma.
 - **Yedek:** JSON yedek (geri yüklenir) ve Excel için CSV.
 
 ## Bildirimler hakkında

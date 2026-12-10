@@ -10,7 +10,7 @@ import { atif, alintilar, kaynakSatiri, kaynakListesi } from "./kaynak.js";
 const ALTLAR = {
   sigaralar: { ad: "Sigaralar", baslik: "Sigaralar (Türkiye)", ozet: "Türkiye'de satış belgesi olan sigaralar: şirket, marka ve çeşit. Yasal sınırlar ve pakette yazanlar." },
   zararli: { ad: "Zararlı maddeler", baslik: "Zararlı maddeler", ozet: "Dumandaki zararlı maddeler, vücuttaki etkileri ve IARC kanser grupları. Nikotin, pasif içicilik." },
-  cakmaklar: { ad: "Çakmaklar", baslik: "Çakmaklar", ozet: "Çakmak türleri, markalar ve güvenlik: çocuk kilidi, uçakta taşıma, gaz doldurma." }
+  cakmaklar: { ad: "Çakmaklar", baslik: "Çakmaklar", ozet: "Çakmak türleri, markalar, Türkiye pazarı ve güvenlik: çocuk kilidi, uçakta taşıma, gaz doldurma." }
 };
 
 const DG = '<b class="dg">Doğrulanamadı</b>';
@@ -264,7 +264,7 @@ function zararliFiltre(kutu) {
 
 function cakmaklarHTML(d) {
   const k = d.kaynaklar;
-  const sec = secenek("", "Tüm bölümler") + secenek("turler", "Türler") + secenek("markalar", "Markalar") + secenek("guvenlik", "Güvenlik");
+  const sec = secenek("", "Tüm bölümler") + secenek("turler", "Türler") + secenek("markalar", "Markalar") + secenek("pazar", "Türkiye pazarı") + secenek("guvenlik", "Güvenlik");
   const kayit = (ad, nesne, alanlar) => {
     const tum = alanlar.map((a) => nesne[a.id]);
     const ara = aramaMetni([ad].concat(dolu(tum).map((x) => x.metin)).join(" "));
@@ -274,9 +274,10 @@ function cakmaklarHTML(d) {
   };
   const turler = d.turler.map((t) => kayit(t.ad, t, d.turAlanlari)).join("");
   const markalar = d.markalar.map((m) => kayit(m.ad, m, d.markaAlanlari)).join("");
-  const guvenlik = d.guvenlik.map((g, i) =>
-    '<section class="card rh-kayit" data-ara="' + esc(aramaMetni(g.baslik + " " + g.maddeler.map((m) => m.metin).join(" "))) + '" aria-labelledby="h-rh-g' + i + '">' +
-      '<div class="card-head"><h4 id="h-rh-g' + i + '">' + esc(g.baslik) + "</h4></div>" +
+  // Madde listesi olan bölümler (Türkiye pazarı, güvenlik): her başlık bir kart.
+  const kartlar = (liste, onek) => (liste || []).map((g, i) =>
+    '<section class="card rh-kayit" data-ara="' + esc(aramaMetni(g.baslik + " " + g.maddeler.map((m) => m.metin).join(" "))) + '" aria-labelledby="h-rh-' + onek + i + '">' +
+      '<div class="card-head"><h4 id="h-rh-' + onek + i + '">' + esc(g.baslik) + "</h4></div>" +
       '<ul class="rh-maddeler">' + g.maddeler.map((m) => "<li>" + deger(m, k) + "</li>").join("") + "</ul>" +
       kaynakAlti(g.maddeler, k) +
     "</section>").join("");
@@ -290,7 +291,8 @@ function cakmaklarHTML(d) {
     "</section>" +
     bolum("turler", "Çakmak türleri", "Bir türe dokununca çalışma prensibi, yakıtı, rüzgâr dayanımı, dolumu, bakımı, artı ve eksileri açılır.", turler) +
     bolum("markalar", "Markalar", "Fiyatlar için doğrulanabilir bir kaynak bulunamadı; bu yüzden fiyat yazılmaz.", markalar) +
-    bolum("guvenlik", "Güvenlik", "", guvenlik) +
+    bolum("pazar", "Türkiye pazarı", "Bu bölümdeki bilgiler tek bir eski gazete yazısından; bugünkü durumu göstermeyebilir. Pazar payları marka sıralaması olacağı için yazılmadı.", kartlar(d.pazar, "p")) +
+    bolum("guvenlik", "Güvenlik", "", kartlar(d.guvenlik, "g")) +
     kaynakListesi([d], "h-rh-kaynaklar");
 }
 
