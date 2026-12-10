@@ -1,7 +1,7 @@
 {
  "surum": 1,
  "guncelleme": "2026-12-10",
- "aciklama": "Çakmak türleri, markalar ve güvenlik kuralları. Markalar belirli bir ölçüte göre sıralanmadı; sıra bir değerlendirme ya da öneri değildir. Fiyatlar doğrulanamadığı için gösterilmez.",
+ "aciklama": "Çakmak türleri, markalar, Türkiye pazarı ve güvenlik kuralları. Markalar belirli bir ölçüte göre sıralanmadı; sıra bir değerlendirme ya da öneri değildir. Fiyatlar doğrulanamadığı için gösterilmez.",
  "kaynaklar": {
   "iata-67": {
    "ad": "IATA Dangerous Goods Regulations, 67. baskı (1 Ocak 2026), Tablo 2.3.A: Provisions for Dangerous Goods Carried by Passengers or Crew",
@@ -30,6 +30,14 @@
    "kisa": "Resmî Gazete, 2016",
    "url": "https://www.resmigazete.gov.tr/eskiler/2016/05/20160503-3.htm",
    "yayin": "2016-05-03",
+   "erisim": "2026-12-10"
+  },
+  "hurriyet-2007": {
+   "ad": "Hürriyet, Erkan Çelebi: Çakmak, 'çakar çakmaz çakıyor' pazar 50 milyon doları buluyor (köşe yazısı, 3 Haziran 2007)",
+   "kisa": "Hürriyet, 2007",
+   "dil": "tr",
+   "url": "https://www.hurriyet.com.tr/yazarlar/erkan-celebi/cakmak-cakar-cakmaz-cakiyor-pazar-50-milyon-dolari-buluyor-6637271",
+   "yayin": "2007-06-03",
    "erisim": "2026-12-10"
   },
   "w-lighter": {
@@ -226,7 +234,15 @@
    "dolum": null,
    "bakim": null,
    "arti": null,
-   "eksi": null
+   "eksi": {
+    "metin": "Bir sektör haberine göre elektronik çakmaklar ortalama 5 bin kez çakılabilir; taşlılarda bu sayı 15 bine kadar çıkar.",
+    "kaynak": [
+     {
+      "id": "hurriyet-2007",
+      "alinti": "Sektörde satışa sunulan elektronik çakmaklar ortalama 5 bin kez çakılabilecek kullanım ömrüne sahipken, bu taşlılarda 15 bine kadar çıkabiliyor."
+     }
+    ]
+   }
   },
   {
    "ad": "Turbo / jet",
@@ -571,10 +587,33 @@
   },
   {
    "ad": "Tokai",
-   "mense": null,
+   "mense": {
+    "metin": "Japon Tokai firmasının markası. Türkiye'de 1987'de Azmüsebat üretmeye başladı; 2007'de de Türkiye'deki üreticisi Azmüsebat'tı.",
+    "kaynak": [
+     {
+      "id": "hurriyet-2007",
+      "alinti": "1987 yılında, Japon Tokai firmasının doldurulmayan tip çakmaklarını Türkiye’de üretmeye başlayan Azmüsebat"
+     },
+     {
+      "id": "hurriyet-2007",
+      "alinti": "Tokai’nin üreticisi Azmüsebat Yönetim Kurulu Başkanı Bekir Hulusi Cansu"
+     }
+    ],
+    "turetilen": {
+     "2007": "Kaynağın yayın tarihi: 3 Haziran 2007."
+    }
+   },
    "kurulus": null,
    "modeller": null,
-   "doldurulur": null,
+   "doldurulur": {
+    "metin": "Türkiye'de 1987'de üretilmeye başlanan Tokai çakmakları doldurulmayan tipti. Bugünkü modeller doğrulanamadı.",
+    "kaynak": [
+     {
+      "id": "hurriyet-2007",
+      "alinti": "1987 yılında, Japon Tokai firmasının doldurulmayan tip çakmaklarını Türkiye’de üretmeye başlayan Azmüsebat"
+     }
+    ]
+   },
    "yakit": null,
    "fiyat": null
   },
@@ -745,6 +784,95 @@
    "doldurulur": null,
    "yakit": null,
    "fiyat": null
+  }
+ ],
+ "pazar": [
+  {
+   "baslik": "Bir gazete yazısına göre",
+   "maddeler": [
+    {
+     "metin": "2007'de Türkiye'de yılda 120 milyon adetten fazla çakmak satılıyordu; kullan-at çakmak pazarı 50 milyon dolara ulaşmıştı.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Türkiye’de satılan yıllık çakmak miktarının 120 milyon adedi aşması"
+      },
+      {
+       "id": "hurriyet-2007",
+       "alinti": "\"kullan at çakmak\" pazarı, 50 milyon dolarlık hacme ulaştı."
+      }
+     ],
+     "turetilen": {
+      "2007": "Kaynağın yayın tarihi: 3 Haziran 2007."
+     }
+    },
+    {
+     "metin": "Pazarda 50 firma, 100'e yakın markayla yer alıyordu. Kullan-at çakmaklar toplam pazarın yüzde 70'iydi.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "50 farklı firmanın 100’e yakın markayla yer aldığı Türkiye pazarından"
+      },
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Kullan at ürünler, toplam çakmak pazarından da yüzde 70 pay alıyor."
+      }
+     ]
+    },
+    {
+     "metin": "Yazıda adı geçen markalar: Tokai, Cricket, BIC ve Clipper; ayrıca düşük fiyatla öne çıkmaya çalışan KKK, Blogger, King, Joy, Blue, Seal ve Match.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Tokai ile Cricket, Bic, Clipper gibi dünya markalarıyla rekabet ettiği"
+      },
+      {
+       "id": "hurriyet-2007",
+       "alinti": "KKK, Blogger, King, Joy, Blue, Seal, Match gibi markalar da düşük fiyat avantajıyla ön plana çıkmaya çalışıyor."
+      }
+     ]
+    },
+    {
+     "metin": "Çakmaklar Hollanda, İspanya, Fransa ve Uzakdoğu ülkelerinden ithal ediliyordu; Tokai ise Türkiye'de üretiliyordu.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Hollanda, İspanya, Fransa’nın yanı sıra Uzakdoğu ülkelerinden ithalatın gerçekleştiği Türkiye’de"
+      },
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Japon Tokai firmasının doldurulmayan tip çakmaklarını Türkiye’de üretmeye başlayan Azmüsebat"
+      }
+     ]
+    },
+    {
+     "metin": "Cricket'i Swedish Match üretiyordu; BIC'i Türkiye'ye Bahar Ticaret getiriyordu.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Swedish Match’ın ürettiği Cricket’in"
+      },
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Bic’in ithalatçısı Bahar Ticaret’in ortaklarından Orhan Hakyemez"
+      }
+     ]
+    },
+    {
+     "metin": "Satışların yüzde 90'ı kuruyemişçi, bakkal ve market gibi yerlerde, sigarayla birlikte yapılıyordu.",
+     "kaynak": [
+      {
+       "id": "hurriyet-2007",
+       "alinti": "Türkiye’de çakmak satışlarının yüzde 90’ı kuruyemişçi, bakkal, market gibi satış noktalarda, sigarayla birlikte gerçekleşiyor."
+      }
+     ]
+    },
+    {
+     "metin": "Doğrulanamadı: Türkiye çakmak pazarına dair güncel bir kaynak bulunamadı. KKK, Blogger, King, Joy, Blue, Seal ve Match markalarının menşe, kuruluş, model ve yakıt bilgileri de doğrulanamadı.",
+     "kaynak": [],
+     "dogrulanamadi": true
+    }
+   ]
   }
  ],
  "guvenlik": [
