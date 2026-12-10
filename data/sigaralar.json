@@ -1,0 +1,2134 @@
+{
+ "surum": 1,
+ "guncelleme": "2026-12-10",
+ "aciklama": "Türkiye'de piyasaya arz uygunluk belgesi olan sigaralar: şirket → marka → çeşit. Liste TADAB'ın resmî listesinden alındı. Marka sahibi ve menşei yalnızca kaynakta açıkça yazıyorsa gösterilir.",
+ "kaynaklar": {
+  "tadab-sigara": {
+   "ad": "T.C. Tarım ve Orman Bakanlığı, Tütün ve Alkol Dairesi (TADAB): Piyasaya Arz Uygunluk Belgeli Sigara Listesi (sigara.xls)",
+   "kisa": "TADAB sigara listesi",
+   "url": "https://www.tarimorman.gov.tr/TADAB/Belgeler/T%C3%BCt%C3%BCn%20Mamulleri/A.5.%20%C4%B0c_piyasaya_arz_edilen_tutun_mamulleri_listesi/sigara.xls",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "rg-2019": {
+   "ad": "Resmî Gazete, 1 Mart 2019, Sayı 30701: Tütün Mamullerinin Üretim Şekline, Etiketlenmesine ve Denetlenmesine İlişkin Usul ve Esaslar",
+   "kisa": "Resmî Gazete, 2019",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190301-5.htm",
+   "yayin": "2019-03-01",
+   "erisim": "2026-12-07"
+  },
+  "rg-2005": {
+   "ad": "Resmî Gazete, 6 Ocak 2005, Sayı 25692: Tütün Mamullerinin Zararlarından Korumaya Yönelik Üretim Şekline, Etiketlenmesine ve Denetlenmesine İlişkin Usul ve Esaslar Hakkında Yönetmelik (yürürlükten kalktı)",
+   "kisa": "Resmî Gazete, 2005",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2005/01/20050106-14.htm",
+   "yayin": "2005-01-06",
+   "erisim": "2026-12-07"
+  },
+  "nci-light": {
+   "ad": "ABD Ulusal Kanser Enstitüsü (NCI): \"Light\" Cigarettes and Cancer Risk",
+   "kisa": "NCI, 2010",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/light-cigarettes-fact-sheet",
+   "yayin": "2010-10-28",
+   "erisim": "2026-12-07"
+  },
+  "w-marlboro": {
+   "ad": "Wikipedia (İngilizce): Marlboro",
+   "kisa": "Wikipedia: Marlboro",
+   "url": "https://en.wikipedia.org/w/index.php?title=Marlboro&oldid=1388234516",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-parliament": {
+   "ad": "Wikipedia (İngilizce): Parliament (cigarette)",
+   "kisa": "Wikipedia: Parliament (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Parliament_(cigarette)&oldid=1386383333",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-camel": {
+   "ad": "Wikipedia (İngilizce): Camel (cigarette)",
+   "kisa": "Wikipedia: Camel (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Camel_(cigarette)&oldid=1388424382",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-winston": {
+   "ad": "Wikipedia (İngilizce): Winston (cigarette)",
+   "kisa": "Wikipedia: Winston (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Winston_(cigarette)&oldid=1389940024",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-kent": {
+   "ad": "Wikipedia (İngilizce): Kent (cigarette)",
+   "kisa": "Wikipedia: Kent (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Kent_(cigarette)&oldid=1384826099",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-lucky": {
+   "ad": "Wikipedia (İngilizce): Lucky Strike",
+   "kisa": "Wikipedia: Lucky Strike",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lucky_Strike&oldid=1384822310",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-chesterfield": {
+   "ad": "Wikipedia (İngilizce): Chesterfield (cigarette)",
+   "kisa": "Wikipedia: Chesterfield (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chesterfield_(cigarette)&oldid=1385530106",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-lm": {
+   "ad": "Wikipedia (İngilizce): L&M",
+   "kisa": "Wikipedia: L&M",
+   "url": "https://en.wikipedia.org/w/index.php?title=L%26M&oldid=1389713634",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-lark": {
+   "ad": "Wikipedia (İngilizce): Lark (cigarette)",
+   "kisa": "Wikipedia: Lark (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lark_(cigarette)&oldid=1389712424",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-muratti": {
+   "ad": "Wikipedia (İngilizce): Muratti (cigarette)",
+   "kisa": "Wikipedia: Muratti (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Muratti_(cigarette)&oldid=1384830760",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-davidoff": {
+   "ad": "Wikipedia (İngilizce): Davidoff",
+   "kisa": "Wikipedia: Davidoff",
+   "url": "https://en.wikipedia.org/w/index.php?title=Davidoff&oldid=1389790738",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-west": {
+   "ad": "Wikipedia (İngilizce): West (cigarette)",
+   "kisa": "Wikipedia: West (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=West_(cigarette)&oldid=1384824068",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-pallmall": {
+   "ad": "Wikipedia (İngilizce): Pall Mall (cigarette)",
+   "kisa": "Wikipedia: Pall Mall (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Pall_Mall_(cigarette)&oldid=1384823352",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-rothmans": {
+   "ad": "Wikipedia (İngilizce): Rothmans International",
+   "kisa": "Wikipedia: Rothmans International",
+   "url": "https://en.wikipedia.org/w/index.php?title=Rothmans_International&oldid=1388554360",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-dunhill": {
+   "ad": "Wikipedia (İngilizce): Dunhill (cigarette)",
+   "kisa": "Wikipedia: Dunhill (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Dunhill_(cigarette)&oldid=1384826029",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-viceroy": {
+   "ad": "Wikipedia (İngilizce): Viceroy (cigarette)",
+   "kisa": "Wikipedia: Viceroy (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Viceroy_(cigarette)&oldid=1384825767",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-esse": {
+   "ad": "Wikipedia (İngilizce): Esse (cigarette)",
+   "kisa": "Wikipedia: Esse (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Esse_(cigarette)&oldid=1384831652",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-ld": {
+   "ad": "Wikipedia (İngilizce): LD (cigarette)",
+   "kisa": "Wikipedia: LD (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=LD_(cigarette)&oldid=1384828653",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-lb": {
+   "ad": "Wikipedia (İngilizce): Lambert & Butler",
+   "kisa": "Wikipedia: Lambert & Butler",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lambert_%26_Butler&oldid=1381402267",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-tekel": {
+   "ad": "Wikipedia (İngilizce): Tekel",
+   "kisa": "Wikipedia: Tekel",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tekel&oldid=1388923201",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "w-vogue": {
+   "ad": "Wikipedia (İngilizce): Vogue (cigarette)",
+   "kisa": "Wikipedia: Vogue (cigarette)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Vogue_(cigarette)&oldid=1384828933",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  }
+ },
+ "giris": [
+  {
+   "baslik": "Türkiye'de yasal üst sınırlar",
+   "maddeler": [
+    {
+     "metin": "Her sigara için en fazla 10 mg katran (zifir), 1 mg nikotin ve 10 mg karbon monoksit.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "(1) Piyasaya arz edilen her bir adet sigara için azami emisyon seviyeleri 10 miligram zifir, 1 miligram nikotin ve 10 miligram karbon monoksit olmalıdır."
+      }
+     ]
+    },
+    {
+     "metin": "Ölçüm makineyle yapılır: katran TS ISO 4387, nikotin TS ISO 10315, karbon monoksit TS 11665 ISO 8454 standardına göre.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "Sigaraların zifir, nikotin ve karbon monoksit emisyonları, zifir için TS ISO 4387, nikotin için TS ISO 10315 ve karbon monoksit için TS 11665 ISO 8454 sayılı standartlara göre ölçülür."
+      }
+     ]
+    },
+    {
+     "metin": "Bir pakette 20 sigara bulunur.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "(10) Sigara birim paketi 20 adet sigara içerir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Değerler pakette yazıyor mu?",
+   "maddeler": [
+    {
+     "metin": "2005 yönetmeliği katran, nikotin ve karbon monoksit değerlerinin paketin bir yan yüzüne yazılmasını istiyordu.",
+     "kaynak": [
+      {
+       "id": "rg-2005",
+       "alinti": "Sigaraların bu Yönetmeliğin 6 ncı maddesindeki metotlara göre ölçülen zifir, nikotin ve karbon monoksit bırakımları, sigara paketinin bir yan uzun yüzüne Türkçe olarak ve ilgili yüzeyin en az yüzde onunu (% 10 unu) kaplayacak şekilde yazılır."
+      }
+     ],
+     "turetilen": {
+      "2005": "Yönetmeliğin yayım tarihi: Resmî Gazete, 6 Ocak 2005."
+     }
+    },
+    {
+     "metin": "2019 yönetmeliği bu eski yönetmeliği kaldırdı. Yeni yönetmelikte değerlerin pakete yazılmasını isteyen bir madde bulamadık.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "(1) 6/1/2005 tarihli ve 25692 sayılı Resmî Gazete'de yayımlanan Tütün Mamullerinin Zararlarından Korumaya Yönelik Üretim Şekline, Etiketlenmesine ve Denetlenmesine İlişkin Usul ve Esaslar Hakkında Yönetmelik yürürlükten kaldırılmıştır."
+      }
+     ],
+     "turetilen": {
+      "2019": "Yönetmeliğin yayım yılı (Resmî Gazete, 1 Mart 2019).",
+      "2005": "Kaynakta 6/1/2005 olarak geçer."
+     }
+    },
+    {
+     "metin": "Marka ve ayırt edici ibare nikotin, katran ya da karbon monoksit bilgisi içeremez.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "c) Nikotin, zifir veya karbon monoksit emisyonları ile ilgili bilgi içeren ya da atıfta bulunan,"
+      }
+     ]
+    },
+    {
+     "metin": "Yönetmelik, AB'nin 2014/40 sayılı tütün direktifine uyum için hazırlandı.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "yakınlaştırılması ile ilgili ve 2001/37/AT sayılı Direktifi yürürlükten kaldıran 3/4/2014 tarihli ve 2014/40/AB sayılı Avrupa Parlamentosu ve Konsey Direktifi hükümlerine uyum çerçevesinde hazırlanmıştır."
+      }
+     ]
+    },
+    {
+     "metin": "Bu yüzden aşağıdaki listede katran, nikotin ve karbon monoksit her çeşit için \"Doğrulanamadı\" görünür. Başka ülkedeki değerler Türkiye'deki çeşide yazılmadı.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "c) Nikotin, zifir veya karbon monoksit emisyonları ile ilgili bilgi içeren ya da atıfta bulunan,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Makine ölçümü gerçek maruziyeti düşük gösterir",
+   "maddeler": [
+    {
+     "metin": "Makine, içen kişinin ne kadar katran soluduğunu öngöremez.",
+     "kaynak": [
+      {
+       "id": "nci-light",
+       "alinti": "When analyzed by a smoking machine, the smoke from a so-called light cigarette has a lower yield of tar than the smoke from a regular cigarette. However, a machine cannot predict how much tar a smoker inhales."
+      }
+     ]
+    },
+    {
+     "metin": "Daha derin, uzun ve sık nefes daha fazla katran demektir. Dudak ya da parmak filtredeki havalandırma deliklerini kapatabilir.",
+     "kaynak": [
+      {
+       "id": "nci-light",
+       "alinti": "Taking deeper, longer, and more frequent puffs will lead to greater tar exposure. Also, a smoker's lips or fingers may block the air ventilation holes in the filter, leading to greater tar exposure (7)."
+      }
+     ]
+    },
+    {
+     "metin": "Nikotin ihtiyacı yüzünden içenler daha derin ya da daha sık nefes alabilir, günde fazladan sigara içebilir.",
+     "kaynak": [
+      {
+       "id": "nci-light",
+       "alinti": "Because smokers crave nicotine, they may inhale more deeply; take larger, more rapid, or more frequent puffs; or smoke extra cigarettes each day to get enough nicotine to satisfy their craving."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "\"Light\" ya da \"hafif\" daha az zararlı değil",
+   "maddeler": [
+    {
+     "metin": "Light sigaralar normal sigaralardan daha güvenli değildir; sigaranın sağlık risklerini azaltmaz.",
+     "kaynak": [
+      {
+       "id": "nci-light",
+       "alinti": "However, light cigarettes are no safer than regular cigarettes."
+      },
+      {
+       "id": "nci-light",
+       "alinti": "The bottom line is that light cigarettes do not reduce the health risks of smoking."
+      }
+     ]
+    },
+    {
+     "metin": "Sigara tasarımındaki değişikliklerin hastalık riskini düşürmediği gösterildi.",
+     "kaynak": [
+      {
+       "id": "nci-light",
+       "alinti": "Also, studies have shown that changes in cigarette design have not lowered the risk of disease caused by cigarettes (1)."
+      }
+     ]
+    },
+    {
+     "metin": "Türkiye'de marka ve ibare, bir ürünün diğerlerinden daha az zararlı olduğunu ima edemez.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "ç) Belirli bir tütün mamulünün diğerlerinden daha az zararlı olduğunu, dumanın bazı zararlı bileşenlerinin etkisini azaltmayı amaçladığını, enerji verici, iyileştirici, gençleştirici, doğal, organik özelliklere sahip olduğunu gösteren, başka olumlu sağlık veya yaşam tarzı faydaları sağladığını öne süren veya ima eden,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Düz paket",
+   "maddeler": [
+    {
+     "metin": "Tüm paketlerin dış yüzü aynı renktedir (Pantone 448 C mat). Bu yüzden çeşitler için ayrı bir renk kodu yoktur.",
+     "kaynak": [
+      {
+       "id": "rg-2019",
+       "alinti": "(1) Tütün mamulleri birim paketleri ve grupmanlarının dış yüzey rengi ve tonu Pantone 448 C Mat bitişli,"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ortak": {
+  "adet": {
+   "metin": "20",
+   "kaynak": [
+    {
+     "id": "rg-2019",
+     "alinti": "(10) Sigara birim paketi 20 adet sigara içerir."
+    }
+   ]
+  },
+  "diger": {
+   "aciklama": "Resmî listede çeşit için yazan diğer ögeler (ör. KS, SLIMS, BOX). Kısaltmaların açılımı listede verilmiyor."
+  },
+  "dogrulanamadi": [
+   "renk",
+   "uzunluk",
+   "filtre",
+   "kapsul",
+   "harman",
+   "fiyat",
+   "katran",
+   "nikotin",
+   "co"
+  ]
+ },
+ "listeKaynak": {
+  "metin": "10 şirket, 255 çeşit.",
+  "kaynak": [
+   {
+    "id": "tadab-sigara",
+    "alinti": "Piyasaya Arz Uygunluk Belgeli Sigara Listesi"
+   }
+  ],
+  "turetilen": {
+   "10": "Listedeki şirket sayfalarının sayısı.",
+   "255": "Listedeki çeşit satırlarının sayısı."
+  }
+ },
+ "sirketler": [
+  {
+   "ad": "ALC Sigara Sanayi ve Ticaret Limited Şirketi",
+   "sayfa": "ALC",
+   "markalar": [
+    {
+     "ad": "Calbor",
+     "cesitler": [
+      {
+       "ibare": "Edge",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Midnight",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slim Black",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Yellow",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Waletta",
+     "cesitler": [
+      {
+       "ibare": "Midnight",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    }
+   ]
+  },
+  {
+   "ad": "Atlas Tobacco Tütün ve Tütün Mamulleri Sanayi ve Ticaret Anonim Şirketi",
+   "sayfa": "ATLAS TOBACCO",
+   "markalar": [
+    {
+     "ad": "Macson",
+     "cesitler": [
+      {
+       "ibare": "Blue Label",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Aqua Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Mavi Kısa",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Kırmızı Kısa",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Amber",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Phatrons",
+     "cesitler": [
+      {
+       "ibare": "Q Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Navy Blue",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Senthinel",
+     "cesitler": [
+      {
+       "ibare": "Slims Diverse",
+       "diger": "(SLIMS KS BOX)"
+      },
+      {
+       "ibare": "Slims Black",
+       "diger": "(SLIMS KS BOX)"
+      },
+      {
+       "ibare": "Slims Gray",
+       "diger": "(SLIMS KS BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Seiss",
+     "cesitler": [
+      {
+       "ibare": "Blue Line",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Turquoise",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    }
+   ]
+  },
+  {
+   "ad": "BAT Tütün Mamulleri Sanayi ve Ticaret AŞ.",
+   "sayfa": "BAT",
+   "markalar": [
+    {
+     "ad": "Dunhill",
+     "cesitler": [
+      {
+       "ibare": "Double Blue",
+       "diger": "(KS OCTAGONAL BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "İngiliz markası.",
+      "kaynak": [
+       {
+        "id": "w-dunhill",
+        "alinti": "Dunhill is a British cigarette brand owned and manufactured by Alfred Dunhill Limited and British American Tobacco."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Alfred Dunhill Limited ve British American Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-dunhill",
+        "alinti": "Dunhill is a British cigarette brand owned and manufactured by Alfred Dunhill Limited and British American Tobacco."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Kent",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Grey",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Line Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Range Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Range Grey",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Drange Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Drange Grey Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slims Black",
+       "diger": "(SLIMS KS BOX)"
+      },
+      {
+       "ibare": "Slims Blue Long",
+       "diger": "(SLIMS BOX)"
+      },
+      {
+       "ibare": "Slims Grey",
+       "diger": "(SLIMS KS BOX)"
+      },
+      {
+       "ibare": "Slims Grey Long",
+       "diger": "(SLIMS BOX)"
+      },
+      {
+       "ibare": "Slims Navy Long",
+       "diger": "(SLIMS BOX)"
+      },
+      {
+       "ibare": "Slims Night Black",
+       "diger": "(SLIMS NIGHT BLACK)"
+      },
+      {
+       "ibare": "Switch",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Switch Dark Blue",
+       "diger": "(KS OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "Switch Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Switch Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "D Range Black",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-kent",
+        "alinti": "Kent is an American brand of cigarettes, currently owned and manufactured by R.J. Reynolds Tobacco Company in the United States and British American Tobacco elsewhere."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında British American Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-kent",
+        "alinti": "Kent is an American brand of cigarettes, currently owned and manufactured by R.J. Reynolds Tobacco Company in the United States and British American Tobacco elsewhere."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Lucky Strike",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue Long",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-lucky",
+        "alinti": "Lucky Strike is an American brand of cigarettes owned by the British American Tobacco group."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "British American Tobacco grubu.",
+      "kaynak": [
+       {
+        "id": "w-lucky",
+        "alinti": "Lucky Strike is an American brand of cigarettes owned by the British American Tobacco group."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Maltepe",
+     "cesitler": [
+      {
+       "ibare": "Kırmızı Uzun",
+       "diger": "(SP)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Pall Mall",
+     "cesitler": [
+      {
+       "ibare": "Amber",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "İngiliz markası.",
+      "kaynak": [
+       {
+        "id": "w-pallmall",
+        "alinti": "Pall Mall (/ˌpɛlˈmɛl/, /ˌpælˈmæl/ or adopted/ˌpɔːlˈmɔːl/) is a British brand of cigarettes produced by British American Tobacco."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "British American Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-pallmall",
+        "alinti": "Pall Mall (/ˌpɛlˈmɛl/, /ˌpælˈmæl/ or adopted/ˌpɔːlˈmɔːl/) is a British brand of cigarettes produced by British American Tobacco."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Rothmans",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "D Range Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Demi Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Drange Black Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Navy",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Navy Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Drange Dark Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slims Blue Long",
+       "diger": "(SLIMS BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "İngiliz şirketi Rothmans International'ın markası.",
+      "kaynak": [
+       {
+        "id": "w-rothmans",
+        "alinti": "Rothmans International PLC was a British tobacco manufacturer. Its brands included Rothmans, Player's, and Dunhill, all of which are still sold (mainly by British American Tobacco)."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Bugün başlıca British American Tobacco satıyor.",
+      "kaynak": [
+       {
+        "id": "w-rothmans",
+        "alinti": "Rothmans International PLC was a British tobacco manufacturer. Its brands included Rothmans, Player's, and Dunhill, all of which are still sold (mainly by British American Tobacco)."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Samsun",
+     "cesitler": [
+      {
+       "ibare": "Kırmızı Uzun",
+       "diger": "(SP)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Tekel 2000",
+     "cesitler": [
+      {
+       "ibare": "D Range Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Kırmızı",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Kırmızı Uzun",
+       "diger": "(SP)"
+      },
+      {
+       "ibare": "Mavi",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Mavi Uzun",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Tekel 2001",
+     "cesitler": [
+      {
+       "ibare": "Kırmızı",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Kırmızı Uzun",
+       "diger": "(SP)"
+      },
+      {
+       "ibare": "Mavi",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Mavi Uzun",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Viceroy",
+     "cesitler": [
+      {
+       "ibare": "Navy",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Navy Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red Long",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-viceroy",
+        "alinti": "Viceroy is an American brand of cigarettes, currently owned and manufactured by R. J. Reynolds Tobacco Company in the United States and British American Tobacco outside of the United States."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında British American Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-viceroy",
+        "alinti": "Viceroy is an American brand of cigarettes, currently owned and manufactured by R. J. Reynolds Tobacco Company in the United States and British American Tobacco outside of the United States."
+       }
+      ]
+     }
+    }
+   ],
+   "not": {
+    "metin": "British American Tobacco, Tekel'in sigara işini Haziran 2008'de satın aldı.",
+    "kaynak": [
+     {
+      "id": "w-tekel",
+      "alinti": "British American Tobacco acquired Tekel's cigarette business assets in June 2008."
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Boğaziçi Sigara ve Tütüncülük Sanayi ve Ticaret AŞ.",
+   "sayfa": "BOĞAZİÇİ",
+   "markalar": [
+    {
+     "ad": "Hazar",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue 84.0 mm",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red 99.0 mm",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "HD",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Blue Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Dore Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Ocean Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red Line",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Sky Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue 84mm",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue 99mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "White Line",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Medley",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "White 99.0 mm",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "MMC",
+     "cesitler": [
+      {
+       "ibare": "C Grey",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "C Grey 99mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Ice Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Ice Blue 99mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue 99mm",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "President",
+     "cesitler": [
+      {
+       "ibare": "Cerulean",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Cerulean 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Ocean Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red Line",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Rosso",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sea Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "White Line",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Point",
+     "cesitler": [
+      {
+       "ibare": "Blue Slims",
+       "diger": "(BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Toros 2005",
+     "cesitler": [
+      {
+       "ibare": "Blue 84.0 mm",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue 99.0 mm",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red 84.0 mm",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red 99.0 mm",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Violet",
+     "cesitler": [
+      {
+       "ibare": "Slims",
+       "diger": "(BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Winner",
+     "cesitler": [
+      {
+       "ibare": "Blue Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Dore Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Red Slims",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Rosso",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Rouge",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Tf",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    }
+   ]
+  },
+  {
+   "ad": "Imperial Tobacco Sigara ve Tütüncülük Sanayi ve Ticaret AŞ.",
+   "sayfa": "IMPERIAL",
+   "markalar": [
+    {
+     "ad": "Bianca",
+     "cesitler": [
+      {
+       "ibare": "Rose Slims",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Davidoff",
+     "cesitler": [
+      {
+       "ibare": "Burgundy",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "C Line Blue",
+       "diger": "(KS OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "Ivory",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "Ivory Slims",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "White Slims",
+       "diger": "(OCTAGONAL BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "İsviçre markası.",
+      "kaynak": [
+       {
+        "id": "w-davidoff",
+        "alinti": "Davidoff is a Swiss premium brand of cigars, cigarettes and smoker's accessories."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Sigara markası 2006'dan beri Imperial Brands'in.",
+      "kaynak": [
+       {
+        "id": "w-davidoff",
+        "alinti": "The Davidoff cigarette brand has been owned by Imperial Brands after purchasing it in 2006."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Imperial Classic",
+     "cesitler": [
+      {
+       "ibare": "Red Sl",
+       "diger": "(BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "L&B",
+     "cesitler": [
+      {
+       "ibare": "Ks",
+       "diger": "(KS BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "Lambert & Butler: 1834'te Londra'da kurulmuş İngiliz şirketi.",
+      "kaynak": [
+       {
+        "id": "w-lb",
+        "alinti": "Lambert & Butler is a former English tobacco manufacturing company, established in 1834 in Clerkenwell, Central London, which operated as a private business until 1901, when it merged with other UK manufacturers to form the Imperial Tobacco Company."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Imperial Brands.",
+      "kaynak": [
+       {
+        "id": "w-lb",
+        "alinti": "Nowadays, L&B is a brand owned and commercialised by Imperial Brands."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Polo",
+     "cesitler": [
+      {
+       "ibare": "Slims Blue",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slims Grey",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "West",
+     "cesitler": [
+      {
+       "ibare": "Navy",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Grey",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "Alman markası.",
+      "kaynak": [
+       {
+        "id": "w-west",
+        "alinti": "West is a German brand of cigarettes, owned and manufactured by the British tobacco corporation Imperial Brands."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Imperial Brands.",
+      "kaynak": [
+       {
+        "id": "w-west",
+        "alinti": "West is a German brand of cigarettes, owned and manufactured by the British tobacco corporation Imperial Brands."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ad": "JTI Tütün Ürünleri Sanayi AŞ.",
+   "sayfa": "JTI",
+   "markalar": [
+    {
+     "ad": "Camel",
+     "cesitler": [
+      {
+       "ibare": "Black",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Brown",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Deep Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Deep Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slender Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Blue Line",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Dark Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Gray",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Gray Line",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Yellow",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Yellow Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Yellow Sp",
+       "diger": "(KS SP)"
+      },
+      {
+       "ibare": "Zone",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "White Slender",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "Slims Q Line",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-camel",
+        "alinti": "Camel is an American brand of cigarettes, currently owned and manufactured by the R. J. Reynolds Tobacco Company in the United States and by Japan Tobacco outside the U.S."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında Japan Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-camel",
+        "alinti": "Camel is an American brand of cigarettes, currently owned and manufactured by the R. J. Reynolds Tobacco Company in the United States and by Japan Tobacco outside the U.S."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "LD",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slender Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slims",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": {
+      "metin": "Japan Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-ld",
+        "alinti": "LD (short for Liggett Ducat, the name of the original manufacturer) is an international brand of cigarettes, currently owned by Japan Tobacco."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Monte Carlo",
+     "cesitler": [
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slender Dark Blue",
+       "diger": "(KS BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Winston",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Deep Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Slender Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slender Blue Long",
+       "diger": "(OCTAGONAL BOX)"
+      },
+      {
+       "ibare": "Slender Dark Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Deep Blue",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Gray",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Zone",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slender Q Line",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Slims Blue",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Slims Gray",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Slims Zone",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Slims Q Line",
+       "diger": "(BOX)"
+      },
+      {
+       "ibare": "Wave",
+       "diger": "(KS SP)"
+      },
+      {
+       "ibare": "Xsence Black",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Xsence Gray",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Xsence Q Line",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-winston",
+        "alinti": "Winston is an American brand of cigarettes, currently owned and manufactured by ITG Brands, subsidiary of Imperial Tobacco in the United States and by Japan Tobacco outside the U.S."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında Japan Tobacco.",
+      "kaynak": [
+       {
+        "id": "w-winston",
+        "alinti": "Winston is an American brand of cigarettes, currently owned and manufactured by ITG Brands, subsidiary of Imperial Tobacco in the United States and by Japan Tobacco outside the U.S."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ad": "KT&G Tütün Mamulleri Sanayi ve Ticaret AŞ.",
+   "sayfa": "KT&G",
+   "markalar": [
+    {
+     "ad": "Esse",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(SLIM BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "Güney Kore markası.",
+      "kaynak": [
+       {
+        "id": "w-esse",
+        "alinti": "Country South Korea"
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Korea Tobacco & Ginseng (KT&G).",
+      "kaynak": [
+       {
+        "id": "w-esse",
+        "alinti": "Esse is a brand of cigarettes, currently owned and manufactured by the Korea Tobacco & Ginseng Corporation."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Philip Morris Tütün Mamulleri Sanayi ve Ticaret AŞ.",
+   "sayfa": "PHILIP MORRIS",
+   "markalar": [
+    {
+     "ad": "Chesterfield",
+     "cesitler": [
+      {
+       "ibare": "Mode Navy",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Navy Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Navy Blue",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "Adını ABD'deki Chesterfield County, Virginia'dan alır.",
+      "kaynak": [
+       {
+        "id": "w-chesterfield",
+        "alinti": "Chesterfield is a brand of cigarette, named after Chesterfield County, Virginia."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Kaynağa göre sahibi Altria, üreticisi Philip Morris USA.",
+      "kaynak": [
+       {
+        "id": "w-chesterfield",
+        "alinti": "The brand is owned by conglomerate Altria and produced by its subsidiary Philip Morris USA."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "L&M",
+     "cesitler": [
+      {
+       "ibare": "Red Label",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red Label Lb",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-lm",
+        "alinti": "L&M is an American brand of cigarettes, owned and manufactured by Altria and Philip Morris International."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Altria ve Philip Morris International.",
+      "kaynak": [
+       {
+        "id": "w-lm",
+        "alinti": "L&M is an American brand of cigarettes, owned and manufactured by Altria and Philip Morris International."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Lark",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Blue Long",
+       "diger": "(RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-lark",
+        "alinti": "Lark is an American brand of cigarettes, owned by Altria Group, and manufactured by Philip Morris USA in the United States and Philip Morris International for the rest of the world."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında Philip Morris International üretir.",
+      "kaynak": [
+       {
+        "id": "w-lark",
+        "alinti": "Lark is an American brand of cigarettes, owned by Altria Group, and manufactured by Philip Morris USA in the United States and Philip Morris International for the rest of the world."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Marlboro",
+     "cesitler": [
+      {
+       "ibare": "Edge",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Edge Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Edge Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Edge Slims",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Edge Sky",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Red Long",
+       "diger": "(SP)"
+      },
+      {
+       "ibare": "Touch",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue Rcb",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue Slims",
+       "diger": "(KS BOX)"
+      },
+      {
+       "ibare": "Touch Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Gray Rcb",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch White",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch White Rcb",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-marlboro",
+        "alinti": "Marlboro (US: /ˈmɑːlˌbʌroʊ/, UK: /ˈmɑːrlbərə, ˈmɔːl-/) is an American brand of cigarettes owned and manufactured by Philip Morris USA (a branch of Altria) within the United States and by Philip Morris International (PMI, now separate from Altria) in most global territories outside the US."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında çoğu ülkede Philip Morris International (PMI); ABD'de Philip Morris USA.",
+      "kaynak": [
+       {
+        "id": "w-marlboro",
+        "alinti": "Marlboro (US: /ˈmɑːlˌbʌroʊ/, UK: /ˈmɑːrlbərə, ˈmɔːl-/) is an American brand of cigarettes owned and manufactured by Philip Morris USA (a branch of Altria) within the United States and by Philip Morris International (PMI, now separate from Altria) in most global territories outside the US."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Muratti",
+     "cesitler": [
+      {
+       "ibare": "Blu Line",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Mode Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Rosso",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": {
+      "metin": "1821'de İstanbul'da kuruldu; 1880'lerde Batı Avrupa'ya taşındı.",
+      "kaynak": [
+       {
+        "id": "w-muratti",
+        "alinti": "The company was founded in Istanbul by Greek tobacco trader Basil Muratoglu, in 1821. He moved the company to Western Europe in the 1880s, after the Ottoman Empire monopolized the tobacco industry—in 1885 the company was established in Berlin, Germany, and in 1887 in London, Great Britain."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "Philip Morris International.",
+      "kaynak": [
+       {
+        "id": "w-muratti",
+        "alinti": "Muratti is a brand of cigarettes, currently owned and manufactured by Philip Morris International."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Parliament",
+     "cesitler": [
+      {
+       "ibare": "Aqua Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Aqua Blue Slims",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Midnight",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Midnight Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Midnight Reserve",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Night Blue Long",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Night Blue Pack",
+       "diger": "(SP)"
+      },
+      {
+       "ibare": "Reserve",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Midnight Reserve Long",
+       "diger": "(SP)"
+      }
+     ],
+     "mense": {
+      "metin": "ABD markası.",
+      "kaynak": [
+       {
+        "id": "w-parliament",
+        "alinti": "Parliament is an American brand of cigarettes, currently owned and manufactured by Philip Morris USA in the United States and Philip Morris International outside of the United States."
+       }
+      ]
+     },
+     "sahip": {
+      "metin": "ABD dışında Philip Morris International.",
+      "kaynak": [
+       {
+        "id": "w-parliament",
+        "alinti": "Parliament is an American brand of cigarettes, currently owned and manufactured by Philip Morris USA in the United States and Philip Morris International outside of the United States."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Royal Tobacco Sigara ve Tütün Mamulleri Sanayi Ticaret AŞ.",
+   "sayfa": "ROYAL",
+   "markalar": [
+    {
+     "ad": "Captain Black",
+     "cesitler": [
+      {
+       "ibare": "Navy Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue Slims",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Navy Blue Conpact",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Sky Blue Conpact",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Grey Slims",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "G",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slims G",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "Conpact G",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Instark",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Dark Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Gray",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slims Blue",
+       "diger": "(RC BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "JXB",
+     "cesitler": [
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Yellow",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    }
+   ]
+  },
+  {
+   "ad": "Vtn Tobacco Sigara San. Ve Tic. Ltd. Şti",
+   "sayfa": "VTN TOBACCO",
+   "markalar": [
+    {
+     "ad": "Borton",
+     "cesitler": [
+      {
+       "ibare": "Red",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "White",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Yellow",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Edge",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Sitey",
+     "cesitler": [
+      {
+       "ibare": "Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Slims",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    },
+    {
+     "ad": "Wentor",
+     "cesitler": [
+      {
+       "ibare": "Midnight",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "Touch Blue",
+       "diger": "(KS RC BOX)"
+      },
+      {
+       "ibare": "5000.0",
+       "diger": "(KS RC BOX)"
+      }
+     ],
+     "mense": null,
+     "sahip": null
+    }
+   ]
+  }
+ ],
+ "listedeYok": [
+  {
+   "marka": "Vogue",
+   "bilgi": {
+    "metin": "Güncel listede yok. Listenin iptal sayfasına göre Vogue çeşitlerinin belgesi 2019-12-06 tarihinde iptal edildi.",
+    "kaynak": [
+     {
+      "id": "tadab-sigara",
+      "alinti": "PİYASAYA ARZ UYGUNLUK BELGESİ İPTAL EDİLEN SİGARA LİSTESİ: BAT, VOGUE, BLEUE, (SLIMS BOX), iptal 2019-12-06, Geçici 1. Madde****; BAT, VOGUE, MENTHE, (SLIMS BOX), iptal 2019-12-06, Geçici 1. Madde****"
+     },
+     {
+      "id": "w-vogue",
+      "alinti": "Vogue is a cigarette brand, currently owned and manufactured by British American Tobacco."
+     }
+    ]
+   }
+  }
+ ]
+}

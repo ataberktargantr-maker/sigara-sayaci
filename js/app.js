@@ -8,6 +8,7 @@ import { ayarlarCiz, ayarlarKur, kaliciYenile } from "./ui/ayarlar.js";
 import { kurulumKur } from "./ui/kurulum.js";
 import { istatistikCiz, istatistikKur } from "./ui/istatistik.js";
 import { destekCiz, destekKur } from "./ui/destek.js";
+import { rehberCiz, rehberKur, rehberBaslik } from "./ui/rehber.js";
 import { swKaydet } from "./guncelleme.js";
 
 // sayfa -> [başlık, alt menüde hangi sekme seçili görünsün]
@@ -15,10 +16,12 @@ const SAYFALAR = {
   sayac: ["Sigara Sayacı", "sayac"],
   istatistik: ["İstatistik", "istatistik"],
   destek: ["Destek", "destek"],
+  rehber: ["Rehber", "rehber"],
   ayarlar: ["Ayarlar", "ayarlar"],
   kurulum: ["Telefona kur", "ayarlar"]
 };
 let sayfa = null;
+let alt = "";        // Rehber'in alt sayfası: sigaralar, zararli, cakmaklar
 
 const TEMA_RENK = { acik: "#E9EBE7", koyu: "#121311" };
 
@@ -48,22 +51,26 @@ function ciz() {
   if (sayfa === "ayarlar") ayarlarCiz();
   if (sayfa === "istatistik") istatistikCiz();
   if (sayfa === "destek") destekCiz();
+  if (sayfa === "rehber") rehberCiz(alt);
   durumCiz();
 }
 
 function rota() {
-  const h = (location.hash || "").replace(/^#\/?/, "");
-  const yeni = SAYFALAR[h] ? h : "sayac";
+  const parca = (location.hash || "").replace(/^#\/?/, "").split("/");
+  const yeni = SAYFALAR[parca[0]] ? parca[0] : "sayac";
+  const yeniAlt = yeni === "rehber" ? (parca[1] || "") : "";
   if (modal.gorunum && sayfa !== null && yeni !== sayfa) modalKapat();
   document.querySelectorAll("[data-sayfa]").forEach((s) => { s.hidden = s.dataset.sayfa !== yeni; });
   const sekme = SAYFALAR[yeni][1];
   document.querySelectorAll(".altmenu a").forEach((a) => {
     if (a.dataset.sekme === sekme) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  document.title = yeni === "sayac" ? "Sigara Sayacı" : SAYFALAR[yeni][0] + " · Sigara Sayacı";
+  const altAd = yeni === "rehber" ? rehberBaslik(yeniAlt) : null;
+  document.title = yeni === "sayac" ? "Sigara Sayacı" : (altAd ? altAd + " · " : "") + SAYFALAR[yeni][0] + " · Sigara Sayacı";
   const ilk = sayfa === null;
-  const degisti = yeni !== sayfa;
+  const degisti = yeni !== sayfa || yeniAlt !== alt;
   sayfa = yeni;
+  alt = yeniAlt;
   ciz();
   if (yeni === "ayarlar" && D.hazir) kaliciYenile();
   if (degisti && !ilk) {
@@ -96,6 +103,7 @@ async function basla() {
   ayarlarKur();
   istatistikKur();
   destekKur();
+  rehberKur();
   dinle(() => { temaUygula(); bayraklariYaz(); ciz(); });
   window.addEventListener("hashchange", rota);
   rota();

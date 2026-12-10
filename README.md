@@ -18,6 +18,13 @@ Adres: https://ataberktargantr-maker.github.io/sigara-sayaci/
 - **İstatistik:** limit içinde seri, haftalık ve aylık ortalama, saatlere göre dağılım, en sık nedenler.
 - **Destek:** son sigaradan bu yana geçen süreye göre sağlık zaman çizelgesi, ALO 171 ve sigara bırakma
   poliklinikleri, yoksunluk belirtileri. Her bilgi kaynaklıdır (bkz. "Bilgi kaynakları").
+- **Rehber:** tarafsız bilgi sayfaları; arama ve filtre var.
+  - *Sigaralar:* Türkiye'de satış belgesi olan sigaralar (şirket → marka → çeşit), yasal üst sınırlar,
+    pakette yazanlar, makine ölçümü ve "light" hakkında bilgi. Marka formunda **Listeden seç** bu listeyi kullanır;
+    yalnızca adı ve paketteki adedi doldurur.
+  - *Zararlı maddeler:* dumandaki maddeler (FDA HPHC, IARC grubu), nikotinin yarı ömrü, pasif içicilik,
+    ısıtılmış tütün ve e-sigara karşılaştırması.
+  - *Çakmaklar:* türler, markalar, çocuk kilidi standartları, uçakta taşıma, gaz doldurma.
 - **Yedek:** JSON yedek (geri yüklenir) ve Excel için CSV.
 
 ## Bildirimler hakkında
@@ -70,10 +77,16 @@ Eski sürümün verileri başka bir adreste durduğu için kendiliğinden gelmez
 
 ## Bilgi kaynakları
 
-Destek sayfasındaki bilgiler `data/saglik.json` ve `data/destek.json` dosyalarındadır. Her maddede kaynağın
+Destek sayfasındaki bilgiler `data/saglik.json` ve `data/destek.json`, Rehber'deki bilgiler `data/sigaralar.json`,
+`data/zararli.json` ve `data/cakmaklar.json` dosyalarındadır. Her maddede kaynağın
 özgün cümlesi (`alinti`), kaynak bağlantısı, yayın ve erişim tarihi bulunur; dosyalarda `guncelleme` tarihi vardır.
-Kaynağı bulunamayan süreler (8 saat, 48 saat) "Doğrulanamadı" olarak gösterilir. `tests/unit/veri.test.js`,
-metinlerdeki her sayının kaynak alıntısında geçtiğini (ya da hesabının yazılı olduğunu) denetler.
+Kaynağı bulunamayan bilgi (ör. Destek'te 8 saat ve 48 saat; Rehber'de sigara çeşitlerinin katran, nikotin,
+karbon monoksit değerleri ve fiyatlar) "Doğrulanamadı" olarak gösterilir; başka ülkedeki bir değer Türkiye'deki
+çeşidin değeriymiş gibi yazılmaz. `tests/unit/veri.test.js`, metinlerdeki her sayının kaynak alıntısında
+geçtiğini (ya da hesabının yazılı olduğunu) denetler. Rehber kaynaklarının tam listesi uygulamada, her sayfanın
+sonundaki "Kaynaklar" bölümündedir.
+
+Destek sayfasının kaynakları:
 
 | Kaynak | Yayın | Erişim |
 |---|---|---|
@@ -106,7 +119,7 @@ js/store.js              IndexedDB / localStorage, veri şeması yükseltmeleri
 js/guncelleme.js         "Yeni sürüm hazır" akışı
 js/core/                 saf hesaplar (limit, plan, para, istatistik, yedek, CSV); birim testleri bunları çağırır
 js/ui/                   sayfalar
-data/                    Destek sayfasının kaynaklı bilgileri (JSON)
+data/                    Destek ve Rehber sayfalarının kaynaklı bilgileri (JSON)
 fonts/                   Sofia Sans Extra Condensed ve Instrument Sans (SIL OFL 1.1)
 icons/                   192 ve 512 px ikonlar (normal ve maskable), iPhone ikonu
 tests/unit/              birim testleri (node --test, ek paket gerekmez)
