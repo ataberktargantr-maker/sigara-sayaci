@@ -485,6 +485,8 @@ async function ana() {
     const pazar = await s.locator('.rh-bolumler[data-bolum="pazar"]').innerText();
     assert.match(pazar, /KKK, Blogger, King, Joy, Blue, Seal ve Match/);
     assert.match(pazar, /Doğrulanamadı:/);
+    await s.locator('.rh-bolumler[data-bolum="pazar"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await s.screenshot({ path: CIKTI + "16b-rehber-cakmak-pazari.png" });
     await s.selectOption("#rh-filtre", "markalar");
     await s.fill("#rh-q", "zippo");
     await yatayKaydirmaYok(s, "çakmaklar");
