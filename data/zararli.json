@@ -1,0 +1,1446 @@
+{
+ "surum": 1,
+ "guncelleme": "2026-12-10",
+ "aciklama": "Sigara dumanındaki başlıca zararlı maddeler. Etki sınıfları FDA'nın HPHC listesinden, kanser grupları IARC sınıflandırma listesinden alındı. Kaynakta olmayan bilgi \"Doğrulanamadı\" olarak gösterilir.",
+ "kaynaklar": {
+  "iarc-liste": {
+   "ad": "IARC Monografları: List of Classifications (Agents classified by the IARC Monographs, Volumes 1–143; son güncelleme 2026-12-04)",
+   "kisa": "IARC sınıflandırma listesi",
+   "url": "https://monographs.iarc.who.int/list-of-classifications/",
+   "yayin": "2026-12-04",
+   "erisim": "2026-12-10"
+  },
+  "iarc-gruplar": {
+   "ad": "IARC Monografları: Agents Classified by the IARC Monographs, Volumes 1–143",
+   "kisa": "IARC grupları",
+   "url": "https://monographs.iarc.who.int/agents-classified-by-the-iarc/",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "fda-hphc": {
+   "ad": "ABD Gıda ve İlaç Dairesi (FDA): Harmful and Potentially Harmful Constituents (HPHCs)",
+   "kisa": "FDA HPHC listesi",
+   "url": "https://www.fda.gov/tobacco-products/tobacco-products-ingredients-components/harmful-and-potentially-harmful-constituents-hphcs",
+   "yayin": "2026-04-23",
+   "erisim": "2026-12-07"
+  },
+  "fda-kimyasal": {
+   "ad": "FDA: Chemicals in Tobacco Products and Your Health",
+   "kisa": "FDA, 2026",
+   "url": "https://www.fda.gov/tobacco-products/health-effects-tobacco-use/chemicals-tobacco-products-and-your-health",
+   "yayin": "2026-04-22",
+   "erisim": "2026-12-07"
+  },
+  "nci-harms": {
+   "ad": "ABD Ulusal Kanser Enstitüsü (NCI): Harms of Cigarette Smoking and Health Benefits of Quitting",
+   "kisa": "NCI, 2017",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet",
+   "yayin": "2017-12-19",
+   "erisim": "2026-12-07"
+  },
+  "atsdr-benzen": {
+   "ad": "ABD Zehirli Maddeler ve Hastalık Kayıt Ajansı (ATSDR): Benzene – ToxFAQs",
+   "kisa": "ATSDR, benzen",
+   "url": "https://www.atsdr.cdc.gov/toxfaqs/tfacts3.pdf",
+   "yayin": null,
+   "erisim": "2026-12-07"
+  },
+  "benowitz": {
+   "ad": "Benowitz NL. Pharmacology of Nicotine: Addiction, Smoking-Induced Disease, and Therapeutics. Annual Review of Pharmacology and Toxicology, 2009",
+   "kisa": "Benowitz, 2009",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2946180/",
+   "yayin": "2009-01-01",
+   "erisim": "2026-12-10"
+  },
+  "who-tutun": {
+   "ad": "Dünya Sağlık Örgütü (WHO): Tobacco – Fact sheet",
+   "kisa": "WHO, 2026",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+   "yayin": "2026-06-26",
+   "erisim": "2026-12-10"
+  },
+  "who-esigara": {
+   "ad": "Dünya Sağlık Örgütü (WHO): Tobacco: E-cigarettes (Soru-cevap)",
+   "kisa": "WHO, e-sigara",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "rg-2019": {
+   "ad": "Resmî Gazete, 1 Mart 2019, Sayı 30701: Tütün Mamullerinin Üretim Şekline, Etiketlenmesine ve Denetlenmesine İlişkin Usul ve Esaslar",
+   "kisa": "Resmî Gazete, 2019",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190301-5.htm",
+   "yayin": "2019-03-01",
+   "erisim": "2026-12-07"
+  },
+  "w-formaldehit": {
+   "ad": "Wikipedia (İngilizce): Formaldehyde",
+   "kisa": "Wikipedia: Formaldehyde",
+   "url": "https://en.wikipedia.org/w/index.php?title=Formaldehyde&oldid=1385640592",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-asetaldehit": {
+   "ad": "Wikipedia (İngilizce): Acetaldehyde",
+   "kisa": "Wikipedia: Acetaldehyde",
+   "url": "https://en.wikipedia.org/w/index.php?title=Acetaldehyde&oldid=1382962790",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-akrolein": {
+   "ad": "Wikipedia (İngilizce): Acrolein",
+   "kisa": "Wikipedia: Acrolein",
+   "url": "https://en.wikipedia.org/w/index.php?title=Acrolein&oldid=1379995172",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-hcn": {
+   "ad": "Wikipedia (İngilizce): Hydrogen cyanide",
+   "kisa": "Wikipedia: Hydrogen cyanide",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hydrogen_cyanide&oldid=1389143704",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-co": {
+   "ad": "Wikipedia (İngilizce): Carbon monoxide",
+   "kisa": "Wikipedia: Carbon monoxide",
+   "url": "https://en.wikipedia.org/w/index.php?title=Carbon_monoxide&oldid=1390641680",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-butadien": {
+   "ad": "Wikipedia (İngilizce): 1,3-Butadiene",
+   "kisa": "Wikipedia: 1,3-Butadiene",
+   "url": "https://en.wikipedia.org/w/index.php?title=Butadiene&oldid=1380036148",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-po210": {
+   "ad": "Wikipedia (İngilizce): Polonium-210",
+   "kisa": "Wikipedia: Polonium-210",
+   "url": "https://en.wikipedia.org/w/index.php?title=Polonium-210&oldid=1367028731",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-arsenik": {
+   "ad": "Wikipedia (İngilizce): Arsenic",
+   "kisa": "Wikipedia: Arsenic",
+   "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&oldid=1388642242",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-amonyak": {
+   "ad": "Wikipedia (İngilizce): Ammonia",
+   "kisa": "Wikipedia: Ammonia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ammonia&oldid=1390652300",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-bap": {
+   "ad": "Wikipedia (İngilizce): Benzo(a)pyrene",
+   "kisa": "Wikipedia: Benzo(a)pyrene",
+   "url": "https://en.wikipedia.org/w/index.php?title=Benzo(a)pyrene&oldid=1381422562",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-akrilonitril": {
+   "ad": "Wikipedia (İngilizce): Acrylonitrile",
+   "kisa": "Wikipedia: Acrylonitrile",
+   "url": "https://en.wikipedia.org/w/index.php?title=Acrylonitrile&oldid=1385819033",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-naftilamin": {
+   "ad": "Wikipedia (İngilizce): 2-Naphthylamine",
+   "kisa": "Wikipedia: 2-Naphthylamine",
+   "url": "https://en.wikipedia.org/w/index.php?title=2-Naphthylamine&oldid=1380031753",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-aminobifenil": {
+   "ad": "Wikipedia (İngilizce): 4-Aminobiphenyl",
+   "kisa": "Wikipedia: 4-Aminobiphenyl",
+   "url": "https://en.wikipedia.org/w/index.php?title=4-Aminobiphenyl&oldid=1387294398",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-tsna": {
+   "ad": "Wikipedia (İngilizce): Tobacco-specific nitrosamines",
+   "kisa": "Wikipedia: Tobacco-specific nitrosamines",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tobacco-specific_nitrosamines&oldid=1167116201",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-nnk": {
+   "ad": "Wikipedia (İngilizce): Nicotine-derived nitrosamine ketone (NNK)",
+   "kisa": "Wikipedia: Nicotine-derived nitrosamine ketone (NNK)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Nicotine-derived_nitrosamine_ketone&oldid=1380064440",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-nnn": {
+   "ad": "Wikipedia (İngilizce): N-Nitrosonornicotine",
+   "kisa": "Wikipedia: N-Nitrosonornicotine",
+   "url": "https://en.wikipedia.org/w/index.php?title=N-Nitrosonornicotine&oldid=1337861423",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-katran": {
+   "ad": "Wikipedia (İngilizce): Tar (tobacco residue)",
+   "kisa": "Wikipedia: Tar (tobacco residue)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tar_(tobacco_residue)&oldid=1368411354",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-kadmiyum": {
+   "ad": "Wikipedia (İngilizce): Cadmium",
+   "kisa": "Wikipedia: Cadmium",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cadmium&oldid=1385441068",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-kursun": {
+   "ad": "Wikipedia (İngilizce): Lead poisoning",
+   "kisa": "Wikipedia: Lead poisoning",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lead_poisoning&oldid=1390647587",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  }
+ },
+ "iarcGruplar": {
+  "1": {
+   "metin": "Grup 1: insanlarda kanserojen.",
+   "kaynak": [
+    {
+     "id": "iarc-gruplar",
+     "alinti": "Group 1 Carcinogenic to humans"
+    }
+   ]
+  },
+  "2A": {
+   "metin": "Grup 2A: insanlarda muhtemelen kanserojen.",
+   "kaynak": [
+    {
+     "id": "iarc-gruplar",
+     "alinti": "Group 2A Probably carcinogenic to humans"
+    }
+   ]
+  },
+  "2B": {
+   "metin": "Grup 2B: insanlarda kanserojen olabilir.",
+   "kaynak": [
+    {
+     "id": "iarc-gruplar",
+     "alinti": "Group 2B Possibly carcinogenic to humans"
+    }
+   ]
+  },
+  "3": {
+   "metin": "Grup 3: insanlarda kanserojenliği açısından sınıflandırılamıyor.",
+   "kaynak": [
+    {
+     "id": "iarc-gruplar",
+     "alinti": "Group 3 Not classifiable as to its carcinogenicity to humans"
+    }
+   ]
+  }
+ },
+ "maddeler": [
+  {
+   "ad": "Nikotin",
+   "en": "Nicotine",
+   "ne": {
+    "metin": "Tütün bitkisinin kendisinde bulunan, bağımlılık yapan bir kimyasal; bu yüzden tüm tütün ürünlerinde vardır.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "Nicotine is a highly addictive chemical found in the tobacco plant itself and is therefore present in all tobacco products."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Bitkiden gelir; üretimde eklenmez.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "Nicotine is a highly addictive chemical found in the tobacco plant itself and is therefore present in all tobacco products."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: üremeye ya da gelişime zararlı; bağımlılık yapıcı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Nicotine: Reproductive or Developmental Toxicant, Addictive"
+      }
+     ]
+    },
+    {
+     "metin": "Bağımlılığı sürdüren nikotindir; ağır hastalık ve ölüme yol açan ise dumandaki diğer kimyasalların karışımıdır.",
+     "kaynak": [
+      {
+       "id": "fda-kimyasal",
+       "alinti": "This mix of chemicals—not nicotine—is what causes serious disease and death in tobacco users."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "IARC sınıflandırma listesinde (Cilt 1–143) ayrı kaydı yok.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Agents Classified by the IARC Monographs, Volumes 1–143"
+     }
+    ],
+    "grup": null
+   }
+  },
+  {
+   "ad": "Katran (zifir)",
+   "en": "Tar",
+   "ne": {
+    "metin": "Su ve nikotin çıkarıldıktan sonra kalan ham duman yoğuşuğu.",
+    "kaynak": [
+     {
+      "id": "rg-2019",
+      "alinti": "Zifir: Su ve nikotin içermeyen ham duman kondensatını,"
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütünün yanmasıyla oluşan reçinemsi parçacıklardır.",
+    "kaynak": [
+     {
+      "id": "w-katran",
+      "alinti": "Tar is the name for the resinous, combusted particulate matter made by the burning of tobacco and other plant material in the act of smoking."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "Dumandaki mutajen ve kanserojen maddelerin çoğunu içerir; zamanla akciğerlere zarar verir.",
+     "kaynak": [
+      {
+       "id": "w-katran",
+       "alinti": "Tar includes the majority of mutagenic and carcinogenic agents in tobacco smoke."
+      },
+      {
+       "id": "w-katran",
+       "alinti": "Tar is toxic and damages the smoker's lungs over time through various biochemical and mechanical processes."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "IARC sınıflandırma listesinde (Cilt 1–143) ayrı kaydı yok.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Agents Classified by the IARC Monographs, Volumes 1–143"
+     }
+    ],
+    "grup": null
+   }
+  },
+  {
+   "ad": "Karbon monoksit (CO)",
+   "en": "Carbon monoxide",
+   "ne": {
+    "metin": "Renksiz, kokusuz ve tatsız, zehirli ve yanıcı bir gaz.",
+    "kaynak": [
+     {
+      "id": "w-co",
+      "alinti": "Carbon monoxide (chemical formula CO) is a poisonous, flammable gas that is colorless, odorless, flavorless, and slightly less dense than air."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün dumanından yayılır.",
+    "kaynak": [
+     {
+      "id": "w-co",
+      "alinti": "CO may be emitted from tobacco smoke and generated from malfunctioning fuel-burning stoves (wood, kerosene, natural gas, propane) and fuel-burning heating systems (wood, oil, natural gas) and from blocked flues connected to these appliances."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "Kanın oksijen taşıma yeteneğini azaltır. Bırakınca birkaç saat içinde kandaki düzeyi düşmeye başlar.",
+     "kaynak": [
+      {
+       "id": "nci-harms",
+       "alinti": "Within a few hours, the level of carbon monoxide in the blood begins to decline. (Carbon monoxide reduces the blood's ability to carry oxygen.)"
+      }
+     ]
+    },
+    {
+     "metin": "FDA'ya göre: üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Carbon monoxide: Reproductive or Developmental Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "IARC sınıflandırma listesinde (Cilt 1–143) ayrı kaydı yok.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Agents Classified by the IARC Monographs, Volumes 1–143"
+     }
+    ],
+    "grup": null
+   }
+  },
+  {
+   "ad": "Formaldehit",
+   "en": "Formaldehyde",
+   "ne": {
+    "metin": "Keskin kokulu, renksiz bir gaz; sanayide reçine yapımında kullanılır.",
+    "kaynak": [
+     {
+      "id": "w-formaldehit",
+      "alinti": "is a pungent colorless gas mainly used in the production of industrial resins, such as for particle board, coatings, plastics, pulp, paper, synthetic fibers, and textiles."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Karbon bileşiklerinin yanması sırasında ara ürün olarak oluşur; kaynaklarından biri tütün dumanıdır.",
+    "kaynak": [
+     {
+      "id": "w-formaldehit",
+      "alinti": "Formaldehyde is an intermediate in the oxidation (or combustion) of methane and other carbon compounds from sources such as forest fires, automobile exhaust, and tobacco smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; solunum sistemine zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Formaldehyde: Carcinogen, Respiratory Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Formaldehyde — Group 1 — Volume Sup 7, 62, 88, 100F — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Benzen",
+   "en": "Benzene",
+   "ne": {
+    "metin": "Petrol kokulu, renksiz ve çok yanıcı bir sıvı; havaya hızla buharlaşır.",
+    "kaynak": [
+     {
+      "id": "atsdr-benzen",
+      "alinti": "Benzene is a colorless liquid with a petroleum-like odor. It evaporates into the air very quickly and dissolves in water. It is highly flammable."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Sigara dumanında bulunur. Benzene en sık maruz kalma yolu sigara içmek ya da başkasının dumanını solumaktır.",
+    "kaynak": [
+     {
+      "id": "atsdr-benzen",
+      "alinti": "It is also found in human-made sources like cigarette smoke and motor vehicle exhaust."
+     },
+     {
+      "id": "atsdr-benzen",
+      "alinti": "The most common ways to be exposed to benzene are by smoking cigarettes or breathing in cigarette smoke from other people (second-hand smoke)."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; kalp ve damarlara zararlı; üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Benzene: Carcinogen, Cardiovascular Toxicant, Reproductive or Developmental Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Benzene — Group 1 — Volume 29, Sup 7, 100F, 120 — 2018"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Asetaldehit",
+   "en": "Acetaldehyde",
+   "ne": {
+    "metin": "Oda sıcaklığına yakın kaynayan, renksiz bir sıvı ya da gaz; doğada da yaygındır.",
+    "kaynak": [
+     {
+      "id": "w-asetaldehit",
+      "alinti": "It is a colorless liquid or gas, boiling near room temperature. It is one of the most important aldehydes, occurring widely in nature and being produced on a large scale in industry."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Dumandaki asetaldehitin başlıca öncülü selülozdur.",
+    "kaynak": [
+     {
+      "id": "w-asetaldehit",
+      "alinti": "Cellulose has been shown to be the primary precursor that makes acetaldehyde a significant constituent of tobacco smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; solunum sistemine zararlı; bağımlılık yapıcı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Acetaldehyde: Carcinogen, Respiratory Toxicant, Addictive"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 2B. (Alkollü içki tüketimiyle ilişkili asetaldehit ayrı kayıtta Grup 1.)",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Acetaldehyde — Group 2B — Volume 36, Sup 7, 71 — 1999"
+     },
+     {
+      "id": "iarc-liste",
+      "alinti": "Acetaldehyde associated with consumption of alcoholic beverages — Group 1 — Volume 100E — 2012"
+     }
+    ],
+    "grup": "2B"
+   }
+  },
+  {
+   "ad": "Akrolein",
+   "en": "Acrolein",
+   "ne": {
+    "metin": "En basit doymamış aldehit; kötü ve keskin kokulu, renksiz bir sıvı.",
+    "kaynak": [
+     {
+      "id": "w-akrolein",
+      "alinti": "Acrolein (systematic name: propenal) is the simplest unsaturated aldehyde. It is a colorless liquid with a foul and acrid aroma."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Dumandaki miktarı sigaranın türüne ve eklenen gliserine bağlıdır.",
+    "kaynak": [
+     {
+      "id": "w-akrolein",
+      "alinti": "The acrolein content in cigarette smoke depends on the type of cigarette and added glycerin, making up to 220 μg acrolein per cigarette."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: solunum sistemine zararlı; kalp ve damarlara zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Acrolein: Respiratory Toxicant, Cardiovascular Toxicant"
+      }
+     ]
+    },
+    {
+     "metin": "Sigara dumanında solunum yolu kanserleriyle en çok ilişkilendirilen yedi zehirli maddeden biri.",
+     "kaynak": [
+      {
+       "id": "w-akrolein",
+       "alinti": "Acrolein is one of seven toxicants in cigarette smoke that are most associated with respiratory tract carcinogenesis."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 2A.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Acrolein — Group 2A — Volume 63, Sup 7, 128 — 2021 online"
+     }
+    ],
+    "grup": "2A"
+   }
+  },
+  {
+   "ad": "NNK",
+   "en": "4-(Methylnitrosamino)-1-(3-pyridyl)-1-butanone",
+   "ne": {
+    "metin": "Nikotinden türeyen, tütüne özgü bir nitrozamin.",
+    "kaynak": [
+     {
+      "id": "w-nnk",
+      "alinti": "Nicotine-derived nitrosamine ketone (NNK) is one of the key tobacco-specific nitrosamines (TSNAs) derived from nicotine."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün yaprağı kürlenirken oluşur; yanma sırasında da üretilir.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "As the tobacco leaves are cured, dangerous chemicals can form. These chemicals, called tobacco-specific nitrosamines, (TSNAs), remain in the tobacco leaves after the curing process."
+     },
+     {
+      "id": "w-nnk",
+      "alinti": "NNK is both found in cured tobacco and produced during its burning (pyrolysis)."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "4-(Methylnitrosamino)-1-(3-pyridyl)-1-butanone (NNK): Carcinogen"
+      }
+     ]
+    },
+    {
+     "metin": "Tütüne özgü nitrozaminlerin akciğer, pankreas, yemek borusu ve ağız kanserlerinde önemli rol oynadığına dair güçlü kanıt var.",
+     "kaynak": [
+      {
+       "id": "w-tsna",
+       "alinti": "Thus, considerable evidence supports the role of tobacco-specific nitrosamines as important causative factors for cancers of the lung, pancreas, esophagus, and oral cavity in people who use tobacco products."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1 (NNN ile birlikte).",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "N'-Nitrosonornicotine (NNN) and 4-(N-Nitrosomethylamino)-1-(3-pyridyl)-1-butanone (NNK) — Group 1 — Volume Sup 7, 89, 100E — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "NNN",
+   "en": "N-Nitrosonornicotine",
+   "ne": {
+    "metin": "Tütün kürlenirken ve işlenirken oluşan, tütüne özgü bir nitrozamin.",
+    "kaynak": [
+     {
+      "id": "w-nnn",
+      "alinti": "N-Nitrosonornicotine (NNN) is a tobacco-specific nitrosamine produced during the curing and processing of tobacco."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Yaklaşık yarısı yanmamış tütünden gelir, kalanı yanma sırasında oluşur.",
+    "kaynak": [
+     {
+      "id": "w-nnn",
+      "alinti": "Roughly half of the NNN originates in the unburnt tobacco, with the remainder being formed during burning."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "N-Nitrosonornicotine (NNN): Carcinogen"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1 (NNK ile birlikte).",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "N'-Nitrosonornicotine (NNN) and 4-(N-Nitrosomethylamino)-1-(3-pyridyl)-1-butanone (NNK) — Group 1 — Volume Sup 7, 89, 100E — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Polonyum-210",
+   "en": "Polonium-210",
+   "ne": {
+    "metin": "Radyoaktif bir element (polonyum izotopu); alfa ışıması yaparak bozunur.",
+    "kaynak": [
+     {
+      "id": "nci-harms",
+      "alinti": "Polonium-210 (a radioactive chemical element)"
+     },
+     {
+      "id": "w-po210",
+      "alinti": "Polonium-210 (210Po, Po-210, historically radium F) is an isotope of polonium. It undergoes alpha decay"
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün yapraklarına yapışır ve orada birikir.",
+    "kaynak": [
+     {
+      "id": "w-po210",
+      "alinti": "In particular, 210Po attaches to, and concentrates in, tobacco leaves."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Polonium-210: Carcinogen"
+      }
+     ]
+    },
+    {
+     "metin": "En tehlikeli olduğu yol sigara dumanıyla solunmasıdır.",
+     "kaynak": [
+      {
+       "id": "w-po210",
+       "alinti": "As a result, 210Po is most dangerous when inhaled from cigarette smoke."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Bu izotop için ayrı kayıt yok. Vücuda alınan, alfa parçacığı yayan radyonüklitler Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Radionuclides, alpha-particle-emitting, internally deposited — Group 1 — Volume 78, 100D — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Arsenik",
+   "en": "Arsenic",
+   "ne": {
+    "metin": "Zehirliliğiyle bilinen bir yarı metal (element).",
+    "kaynak": [
+     {
+      "id": "w-arsenik",
+      "alinti": "It is a metalloid and one of the pnictogens, and therefore shares many properties with its group 15 neighbors phosphorus and antimony. Arsenic is notoriously toxic."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün dumanının bileşenlerinden biridir; nasıl girdiği: Doğrulanamadı.",
+    "kaynak": [
+     {
+      "id": "w-arsenik",
+      "alinti": "Arsenic is itself a constituent of tobacco smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; kalp ve damarlara zararlı; üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Arsenic: Carcinogen, Cardiovascular Toxicant, Reproductive or Developmental Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1 (arsenik ve inorganik bileşikleri).",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Arsenic and inorganic arsenic compounds — Group 1 — Volume 23, Sup 7, 100C — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Kadmiyum",
+   "en": "Cadmium",
+   "ne": {
+    "metin": "Zehirli bir metal; pillerde de bulunur.",
+    "kaynak": [
+     {
+      "id": "nci-harms",
+      "alinti": "Cadmium (a toxic metal)"
+     },
+     {
+      "id": "fda-kimyasal",
+      "alinti": "Cadmium is a carcinogen and is also found in batteries"
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün bitkisi büyürken topraktan ve gübreden emer. Genel nüfusta kadmiyuma maruz kalmanın en önemli tek kaynağı sigaradır.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "As the tobacco plant grows, it absorbs chemicals—like cadmium, lead, and nitrates—from the soil and fertilizer."
+     },
+     {
+      "id": "w-kadmiyum",
+      "alinti": "Tobacco smoking is the most important single source of cadmium exposure in the general population."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; solunum sistemine zararlı; üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Cadmium: Carcinogen, Respiratory Toxicant, Reproductive or Developmental Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1 (kadmiyum ve bileşikleri).",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Cadmium and cadmium compounds — Group 1 — Volume 58, 100C — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Kurşun",
+   "en": "Lead",
+   "ne": {
+    "metin": "Zehirli bir metal; eskiden ev boyalarında kullanılırdı.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "Cadmium is a carcinogen and is also found in batteries, while lead is a chemical that was once used in house paint. Cadmium and lead are both toxic metals."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün bitkisi büyürken topraktan ve gübreden emer.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "As the tobacco plant grows, it absorbs chemicals—like cadmium, lead, and nitrates—from the soil and fertilizer."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; kalp ve damarlara zararlı; üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Lead: Carcinogen, Cardiovascular Toxicant, Reproductive or Developmental Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "İnorganik kurşun bileşikleri Grup 2A; metal kurşun ayrı kayıtta Grup 2B.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Lead compounds, inorganic — Group 2A — Volume Sup 7, 87 — 2006"
+     },
+     {
+      "id": "iarc-liste",
+      "alinti": "Lead — Group 2B — Volume 23, Sup 7 — 1987"
+     }
+    ],
+    "grup": "2A"
+   }
+  },
+  {
+   "ad": "Amonyak",
+   "en": "Ammonia",
+   "ne": {
+    "metin": "Azot ve hidrojenden oluşan, keskin kokulu, renksiz bir gaz.",
+    "kaynak": [
+     {
+      "id": "w-amonyak",
+      "alinti": "Ammonia is an inorganic chemical compound of nitrogen and hydrogen with the formula NH3. A stable binary hydride and the simplest pnictogen hydride, ammonia is a colourless gas with a distinctive pungent smell."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Üretimde, nikotin emilimini artırmak için eklenebilir.",
+    "kaynak": [
+     {
+      "id": "fda-kimyasal",
+      "alinti": "During manufacturing, ammonia—a chemical found in household cleaning products—along with other chemicals may be added to increase nicotine absorption."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: solunum sistemine zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Ammonia: Respiratory Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "IARC sınıflandırma listesinde (Cilt 1–143) ayrı kaydı yok.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Agents Classified by the IARC Monographs, Volumes 1–143"
+     }
+    ],
+    "grup": null
+   }
+  },
+  {
+   "ad": "Hidrojen siyanür",
+   "en": "Hydrogen cyanide",
+   "ne": {
+    "metin": "Çok zehirli ve yanıcı bir sıvı; oda sıcaklığının biraz üstünde kaynar.",
+    "kaynak": [
+     {
+      "id": "w-hcn",
+      "alinti": "It is a highly toxic and flammable liquid that boils slightly above room temperature"
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Tütün dumanının bileşenlerinden biridir; nasıl oluştuğu: Doğrulanamadı.",
+    "kaynak": [
+     {
+      "id": "w-hcn",
+      "alinti": "HCN is a constituent of tobacco smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: solunum sistemine zararlı; kalp ve damarlara zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Hydrogen cyanide: Respiratory Toxicant, Cardiovascular Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "IARC sınıflandırma listesinde (Cilt 1–143) ayrı kaydı yok.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Agents Classified by the IARC Monographs, Volumes 1–143"
+     }
+    ],
+    "grup": null
+   }
+  },
+  {
+   "ad": "1,3-Bütadien",
+   "en": "1,3-Butadiene",
+   "ne": {
+    "metin": "Kolayca sıvılaşan, renksiz bir gaz; sentetik kauçuk yapımında kullanılır.",
+    "kaynak": [
+     {
+      "id": "w-butadien",
+      "alinti": "It is a colorless gas that is easily condensed to a liquid. It is important industrially as a precursor to synthetic rubber."
+     }
+    ]
+   },
+   "dumanda": null,
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; solunum sistemine zararlı; üremeye ya da gelişime zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "1,3-Butadiene: Carcinogen, Respiratory Toxicant, Reproductive or Developmental Toxicant"
+      }
+     ]
+    },
+    {
+     "metin": "Bazı araştırmacılara göre sigara dumanındaki en güçlü kanserojen.",
+     "kaynak": [
+      {
+       "id": "w-butadien",
+       "alinti": "Some researchers have concluded it is the most potent carcinogen in cigarette smoke, twice as potent as the runner up acrylonitrile."
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "1,3-Butadiene — Group 1 — Volume Sup 7, 54, 71, 97, 100F — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Benzo[a]piren",
+   "en": "Benzo[a]pyrene",
+   "ne": {
+    "metin": "Organik maddenin eksik yanmasıyla oluşan bir polisiklik aromatik hidrokarbon (PAH).",
+    "kaynak": [
+     {
+      "id": "w-bap",
+      "alinti": "Benzo[a]pyrene (BaP or B[a]P) is a polycyclic aromatic hydrocarbon (PAH) and the result of incomplete combustion of organic matter"
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Organik maddenin yanmasından çıkan tüm dumanlarda, sigara dumanında da bulunur.",
+    "kaynak": [
+     {
+      "id": "w-bap",
+      "alinti": "It is also found in coal tar, in automobile exhaust fumes (especially from diesel engines), in all smoke resulting from the combustion of organic material (including cigarette smoke), and in charbroiled food."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Benzo[a]pyrene: Carcinogen"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Benzo[a]pyrene — Group 1 — Volume Sup 7, 92, 100F — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "Akrilonitril",
+   "en": "Acrylonitrile",
+   "ne": {
+    "metin": "Renksiz, uçucu bir sıvı; plastik yapımında kullanılır, düşük dozda zehirlidir.",
+    "kaynak": [
+     {
+      "id": "w-akrilonitril",
+      "alinti": "It is a colorless, volatile liquid."
+     },
+     {
+      "id": "w-akrilonitril",
+      "alinti": "It is toxic at low doses."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "İnsanların maruz kalma yollarından biri sigara dumanıdır.",
+    "kaynak": [
+     {
+      "id": "w-akrilonitril",
+      "alinti": "Pathways of exposure for humans include emissions, auto exhaust, and cigarette smoke that can expose the human subject directly if they inhale or smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen; solunum sistemine zararlı.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "Acrylonitrile: Carcinogen, Respiratory Toxicant"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "Acrylonitrile — Group 1 — Volume 19, Sup 7, 71, 136 — 2025 online"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "2-Naftilamin",
+   "en": "2-Naphthylamine",
+   "ne": {
+    "metin": "Eskiden boya yapımında kullanılan, bilinen bir kanserojen.",
+    "kaynak": [
+     {
+      "id": "w-naftilamin",
+      "alinti": "It was formerly used to make azo dyes, but it is a known carcinogen and has largely been replaced by less toxic compounds."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "Sigara dumanında bulunur; mesane kanserine katkısından şüphelenilir.",
+    "kaynak": [
+     {
+      "id": "w-naftilamin",
+      "alinti": "2-Naphthylamine is found in cigarette smoke and suspected to contribute to the development of bladder cancer."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "2-Aminonaphthalene: Carcinogen"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "2-Naphthylamine — Group 1 — Volume 4, Sup 7, 99, 100F — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  },
+  {
+   "ad": "4-Aminobifenil",
+   "en": "4-Aminobiphenyl",
+   "ne": {
+    "metin": "Eskiden kauçuk ve boya sanayinde kullanılan zehirli bir amin.",
+    "kaynak": [
+     {
+      "id": "w-aminobifenil",
+      "alinti": "4-Aminobiphenyl was commonly used in the past as a rubber antioxidant and an intermediate for dyes. It is toxic, with the most common exposure route through contact with chemical dyes or inhalation of cigarette smoke."
+     }
+    ]
+   },
+   "dumanda": {
+    "metin": "En yaygın maruz kalma yollarından biri sigara dumanını solumaktır.",
+    "kaynak": [
+     {
+      "id": "w-aminobifenil",
+      "alinti": "It is toxic, with the most common exposure route through contact with chemical dyes or inhalation of cigarette smoke."
+     }
+    ]
+   },
+   "etki": [
+    {
+     "metin": "FDA'ya göre: kanserojen.",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "4-Aminobiphenyl: Carcinogen"
+      }
+     ]
+    }
+   ],
+   "iarc": {
+    "metin": "Grup 1.",
+    "kaynak": [
+     {
+      "id": "iarc-liste",
+      "alinti": "4-Aminobiphenyl — Group 1 — Volume 1, Sup 7, 99, 100F — 2012"
+     }
+    ],
+    "grup": "1"
+   }
+  }
+ ],
+ "konular": [
+  {
+   "baslik": "Dumanda kaç kimyasal var?",
+   "maddeler": [
+    {
+     "metin": "Tütün dumanında 7.000'den fazla kimyasal var; en az 250'si zararlı, bunların en az 69'u kansere yol açabilir.",
+     "kaynak": [
+      {
+       "id": "nci-harms",
+       "alinti": "Of the more than 7,000 chemicals in tobacco smoke, at least 250 are known to be harmful, including hydrogen cyanide, carbon monoxide, and ammonia (1, 2, 5)."
+      },
+      {
+       "id": "nci-harms",
+       "alinti": "Among the 250 known harmful chemicals in tobacco smoke, at least 69 can cause cancer."
+      }
+     ]
+    },
+    {
+     "metin": "FDA'nın zararlı ve potansiyel zararlı bileşenler listesinde 111 madde var (2012'de 93, Nisan 2026'da 18 madde eklendi).",
+     "kaynak": [
+      {
+       "id": "fda-hphc",
+       "alinti": "FDA published a preliminary list of 93 HPHCs in March 2012, and updated the list with an additional 18 HPHCs in April 2026."
+      },
+      {
+       "id": "fda-kimyasal",
+       "alinti": "FDA has a list of 111 HPHCs found in tobacco products and tobacco smoke and/or aerosol that are linked to cancer, cardiovascular disease, respiratory conditions, reproductive problems, and addiction."
+      }
+     ]
+    },
+    {
+     "metin": "Kimyasallar üç aşamada girer: bitki topraktan emer, yaprak kürlenirken oluşur, sigara yanarken yenileri oluşur.",
+     "kaynak": [
+      {
+       "id": "fda-kimyasal",
+       "alinti": "As the tobacco plant grows, it absorbs chemicals—like cadmium, lead, and nitrates—from the soil and fertilizer."
+      },
+      {
+       "id": "fda-kimyasal",
+       "alinti": "As the tobacco leaves are cured, dangerous chemicals can form."
+      },
+      {
+       "id": "fda-kimyasal",
+       "alinti": "Once a cigarette is lit, still more chemicals are formed in the burning process that weren't present in the growing and manufacturing stages."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Nikotin: yarı ömür ve bağımlılık",
+   "maddeler": [
+    {
+     "metin": "Duman akciğerlerden kana hızla geçer; nikotin saniyeler içinde beyne ulaşır.",
+     "kaynak": [
+      {
+       "id": "benowitz",
+       "alinti": "Smoking is a highly efficient form of drug administration, as the drug enters the circulation rapidly through the lungs and moves into the brain within seconds."
+      }
+     ]
+    },
+    {
+     "metin": "Nikotinin yarı ömrü ortalama yaklaşık 2 saat; yıkım ürünü kotininin yarı ömrü yaklaşık 16 saat.",
+     "kaynak": [
+      {
+       "id": "benowitz",
+       "alinti": "The half-life of nicotine averages ~2 h, while the half-life of cotinine averages ~16 h."
+      }
+     ]
+    },
+    {
+     "metin": "Düzenli içimde nikotin 6–9 saat içinde vücutta birikir; maruziyet günün 24 saatine yayılır.",
+     "kaynak": [
+      {
+       "id": "benowitz",
+       "alinti": "However, consistent with the half-life of two hours, nicotine accumulates in the body over six to nine hours of regular smoking. Thus, smoking results not in intermittent and transient exposure to nicotine, but in an exposure that lasts 24 hours per day."
+      }
+     ],
+     "turetilen": {
+      "6": "Kaynakta 'six to nine hours' (altı ila dokuz saat) diye geçer.",
+      "9": "Kaynakta 'six to nine hours' (altı ila dokuz saat) diye geçer."
+     }
+    },
+    {
+     "metin": "Nikotin beyindeki nikotinik reseptörlere bağlanır ve başta dopamin olmak üzere sinir ileticilerini salgılatır; dopamin haz duygusunun sinyalidir.",
+     "kaynak": [
+      {
+       "id": "benowitz",
+       "alinti": "Stimulation of central nAChRs by nicotine results in the release of a variety of neurotransmitters in the brain, most importantly dopamine."
+      },
+      {
+       "id": "benowitz",
+       "alinti": "Dopamine release signals a pleasurable experience, and is critical to the reinforcing effects of nicotine and other drugs of abuse (13)."
+      }
+     ]
+    },
+    {
+     "metin": "Tekrarlayan kullanımda tolerans gelişir ve beyindeki reseptör sayısı artar. Gece uykusu gibi aralarda bu reseptörler boşalınca istek ve yoksunluk başlayabilir.",
+     "kaynak": [
+      {
+       "id": "benowitz",
+       "alinti": "With repeated exposure to nicotine, tolerance (neuroadaptation) develops to some, but not all, of the effects of nicotine (20). Concurrent with this neuroadaptation is an increase in the number of nAChR binding sites in the brain."
+      },
+      {
+       "id": "benowitz",
+       "alinti": "It has been suggested that craving and withdrawal symptoms begin in chronic smokers when previously desensitized α4β2* nAChRs become unoccupied and recover to a responsive state during periods of abstinence such as during nighttime sleep (21)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Pasif içicilik",
+   "maddeler": [
+    {
+     "metin": "Pasif duman, yanan üründen çıkan yan duman ile içicinin dışarı verdiği dumanın karışımıdır.",
+     "kaynak": [
+      {
+       "id": "nci-harms",
+       "alinti": "Secondhand smoke (also called environmental tobacco smoke, involuntary smoking, and passive smoking) is the combination of \"sidestream\" smoke (the smoke given off by a burning tobacco product) and \"mainstream\" smoke (the smoke exhaled by a smoker) (4, 5, 10, 11)."
+      }
+     ]
+    },
+    {
+     "metin": "IARC'ye göre pasif tütün dumanı Grup 1'dir (insanlarda kanserojen).",
+     "kaynak": [
+      {
+       "id": "iarc-liste",
+       "alinti": "Tobacco smoke, secondhand — Group 1 — Volume 83, 100E — 2012"
+      }
+     ]
+    },
+    {
+     "metin": "Pasif dumana maruz kalmanın güvenli bir düzeyi yok. Her yıl 1,6 milyondan fazla kişinin erken ölümüne yol açıyor.",
+     "kaynak": [
+      {
+       "id": "who-tutun",
+       "alinti": "There is no safe level of exposure to second-hand tobacco smoke. Second-hand smoke causes serious cardiovascular and respiratory diseases, including coronary heart disease and lung cancer, and kills more than 1.6 million people prematurely every year (1)."
+      }
+     ]
+    },
+    {
+     "metin": "Pasif dumana maruz kalan çocuklarda ani bebek ölümü sendromu, kulak enfeksiyonu, zatürre ve bronşit riski artar; astım ataklarının sıklığı ve şiddeti artabilir.",
+     "kaynak": [
+      {
+       "id": "nci-harms",
+       "alinti": "Children exposed to secondhand smoke are at an increased risk of SIDS, ear infections, colds, pneumonia, and bronchitis. Secondhand smoke exposure can also increase the frequency and severity of asthma symptoms among children who have asthma."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Isıtılmış tütün ve e-sigara (kısa karşılaştırma)",
+   "tablo": [
+    {
+     "ad": "Sigara",
+     "nasil": {
+      "metin": "Tütün yakılır; yanma sırasında yeni kimyasallar oluşur.",
+      "kaynak": [
+       {
+        "id": "fda-kimyasal",
+        "alinti": "Once a cigarette is lit, still more chemicals are formed in the burning process that weren't present in the growing and manufacturing stages."
+       }
+      ]
+     },
+     "icerik": {
+      "metin": "Nikotin ve 7.000'den fazla kimyasal.",
+      "kaynak": [
+       {
+        "id": "nci-harms",
+        "alinti": "Of the more than 7,000 chemicals in tobacco smoke, at least 250 are known to be harmful, including hydrogen cyanide, carbon monoxide, and ammonia (1, 2, 5)."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "Isıtılmış tütün",
+     "nasil": {
+      "metin": "Tütün yakılmaz, ısıtılır; nikotin ve zehirli kimyasallar içeren aerosol çıkar.",
+      "kaynak": [
+       {
+        "id": "who-tutun",
+        "alinti": "Heated tobacco products (HTPs) are tobacco products that produce aerosols containing nicotine and toxic chemicals upon heating of the tobacco, or activation of a device containing the tobacco."
+       }
+      ]
+     },
+     "icerik": {
+      "metin": "WHO'ya göre sigara dumanındakilere benzer zehirli emisyonlar; birçoğu kansere yol açabilir.",
+      "kaynak": [
+       {
+        "id": "who-tutun",
+        "alinti": "HTPs contain tobacco and emit toxic emissions that are similar to those found in cigarettes smoke, many of which can cause cancer."
+       }
+      ]
+     }
+    },
+    {
+     "ad": "E-sigara",
+     "nasil": {
+      "metin": "Tütün içermez; bir sıvı ısıtılarak solunan aerosol üretilir. Sıvıda nikotin olabilir de olmayabilir de.",
+      "kaynak": [
+       {
+        "id": "who-esigara",
+        "alinti": "These systems heat a liquid to create aerosols that are inhaled by the user. These so-called e-liquids may or may not contain nicotine (but do not contain tobacco)."
+       }
+      ]
+     },
+     "icerik": {
+      "metin": "Emisyon genellikle nikotin ve başka zehirli maddeler içerir. Bazı aerosollerde formaldehit, akrolein ve asetaldehit de bulunur.",
+      "kaynak": [
+       {
+        "id": "who-esigara",
+        "alinti": "E-cigarette emissions typically contain nicotine and other toxic substances that are harmful to both users and non-users who are exposed to the aerosols second-hand."
+       },
+       {
+        "id": "fda-kimyasal",
+        "alinti": "Other chemicals found in cigarette smoke, like formaldehyde, acrolein, and acetaldehyde, are also found in some e-cigarette aerosols."
+       }
+      ]
+     }
+    }
+   ],
+   "maddeler": [
+    {
+     "metin": "FDA: Ön çalışmalar, nikotin bağımlısı yetişkinler için tamamen e-sigaraya geçmenin yanan sigaradan daha az zararlı olabileceğini düşündürüyor.",
+     "kaynak": [
+      {
+       "id": "fda-kimyasal",
+       "alinti": "Preliminary studies suggest switching completely to e-cigarettes could be less harmful than combustible cigarettes for adults who already have a nicotine addiction."
+      }
+     ]
+    },
+    {
+     "metin": "WHO: Hem tütün ürünleri hem e-sigaralar sağlık riski taşır; en güvenli yol ikisini de kullanmamaktır.",
+     "kaynak": [
+      {
+       "id": "who-esigara",
+       "alinti": "Both tobacco products and ENDS pose risks to health. The safest approach is not to use either."
+      }
+     ]
+    },
+    {
+     "metin": "WHO: Isıtılmış tütün ürünleri tütün kullanımını bırakmaya yardım etmez.",
+     "kaynak": [
+      {
+       "id": "who-tutun",
+       "alinti": "HTPs are tobacco products, do not help smokers to end tobacco use"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -419,6 +419,104 @@ async function ana() {
     await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
   });
 
+  await adim("rehber (internetsiz): üç sayfa, arama, filtre, kaynaklar", async () => {
+    await s.click('.altmenu a[data-sekme="rehber"]');
+    await s.waitForSelector('[data-sayfa="rehber"]:not([hidden]) .rh-ana');
+    assert.equal(await s.locator('.altmenu a[aria-current="page"]').getAttribute("data-sekme"), "rehber");
+    await yatayKaydirmaYok(s, "rehber");
+    await dokunmaAlani(s, "rehber");
+    await s.screenshot({ path: CIKTI + "13-rehber.png" });
+
+    // Sigaralar: şirket → marka → çeşit; katran/nikotin/CO ve fiyat "Doğrulanamadı"
+    await s.click('.rh-kart[href="#/rehber/sigaralar"]');
+    await s.waitForSelector("#rh-q");
+    assert.match(await s.title(), /^Sigaralar · Rehber/);
+    assert.equal(await s.locator("#rh-sayi").innerText(), "255 çeşit gösteriliyor");
+    await yatayKaydirmaYok(s, "sigaralar");
+    await dokunmaAlani(s, "sigaralar");
+    await s.fill("#rh-q", "MARLBORO touch");
+    assert.match(await s.locator("#rh-sayi").innerText(), /^\d+ çeşit/);
+    const gorunen = await s.locator(".rh-cesit:visible > summary span").allInnerTexts();
+    assert.ok(gorunen.length > 0 && gorunen.every((x) => /^Marlboro Touch/.test(x)), JSON.stringify(gorunen));
+    await s.fill("#rh-q", "zzqq");
+    assert.equal(await s.locator("#rh-yok").isVisible(), true);
+    await s.fill("#rh-q", "");
+    await s.selectOption("#rh-filtre", { label: "Philip Morris Tütün Mamulleri Sanayi ve Ticaret AŞ." });
+    assert.equal(await s.locator(".rh-sirket:visible").count(), 1);
+    const cesit = s.locator(".rh-cesit:visible").first();
+    await cesit.locator("> summary").click();
+    await cesit.locator(".rh-ic dl").waitFor();   // içerik açılınca doldurulur
+    const ic = await cesit.locator(".rh-ic").innerText();
+    for (const alan of ["Renk kodu", "Filtre tipi", "Kapsül", "Tütün harmanı", "Güncel fiyat", "Katran (mg)", "Nikotin (mg)", "Karbon monoksit (mg)"]) {
+      assert.match(ic, new RegExp(alan.replace(/[()]/g, "\\$&") + "\\s*Doğrulanamadı"), alan);
+    }
+    assert.match(ic, /Paketteki adet\s*20/);
+    await yatayKaydirmaYok(s, "sigara çeşidi");
+    await dokunmaAlani(s, "sigara çeşidi");
+    await cesit.scrollIntoViewIfNeeded();
+    await s.screenshot({ path: CIKTI + "14-rehber-sigaralar.png" });
+
+    // Zararlı maddeler: IARC grubuna göre filtre
+    await s.click('.rh-sekmeler a[href="#/rehber/zararli"]');
+    await s.waitForSelector('.rh-sekmeler a[href="#/rehber/zararli"][aria-current="page"]');
+    assert.equal(await s.locator("#rh-sayi").innerText(), "20 madde gösteriliyor");
+    await s.selectOption("#rh-filtre", "1");
+    const rozetler = await s.locator(".rh-madde:visible .rozet").allInnerTexts();
+    assert.ok(rozetler.length >= 10 && rozetler.every((r) => r === "IARC Grup 1"), JSON.stringify(rozetler));
+    await s.fill("#rh-q", "polonyum");
+    assert.equal(await s.locator(".rh-madde:visible").count(), 1);
+    await s.locator(".rh-madde:visible > summary").click();
+    assert.match(await s.locator(".rh-madde[open]").innerText(), /Dumanda nereden gelir\?/);
+    await yatayKaydirmaYok(s, "zararlı maddeler");
+    await dokunmaAlani(s, "zararlı maddeler");
+    await s.screenshot({ path: CIKTI + "15-rehber-zararli.png" });
+
+    // Çakmaklar: bölüm filtresi, fiyat yazılmıyor
+    await s.click('.rh-sekmeler a[href="#/rehber/cakmaklar"]');
+    await s.waitForSelector('.rh-sekmeler a[href="#/rehber/cakmaklar"][aria-current="page"]');
+    await s.selectOption("#rh-filtre", "markalar");
+    assert.equal(await s.locator("#rh-sayi").innerText(), "12 kayıt gösteriliyor");
+    await s.fill("#rh-q", "zippo");
+    await s.locator(".rh-kayit:visible > summary").first().click();
+    assert.match(await s.locator(".rh-kayit[open]").innerText(), /Türkiye fiyat aralığı\s*Doğrulanamadı/);
+    await yatayKaydirmaYok(s, "çakmaklar");
+    await dokunmaAlani(s, "çakmaklar");
+    await s.screenshot({ path: CIKTI + "16-rehber-cakmaklar.png" });
+
+    // Tarafsızlık: görsel yok; bağlantıların hepsi kaynak (https), kaynak listesinde tarih var
+    assert.equal(await s.locator('[data-sayfa="rehber"] img').count(), 0);
+    const linkler = await s.locator('[data-sayfa="rehber"] a[target="_blank"]').evaluateAll((as) => as.map((a) => a.href));
+    assert.ok(linkler.length >= 10 && linkler.every((h) => h.startsWith("https://")), JSON.stringify(linkler.slice(0, 5)));
+    assert.match(await s.locator(".kaynaklar li").first().innerText(), /erişim: \d{2}\.\d{2}\.\d{4}/);
+  });
+
+  await adim("marka formu: 'Listeden seç' yalnızca adı ve adedi dolduruyor", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+    await s.click('[data-act="new-brand"]');
+    await s.waitForSelector("#bf");
+    await s.click('input[name="bf-type"][value="ultra"]', { force: true });
+    await s.fill("#bf-fiyat", "150");
+    await s.fill("#bf-adet", "25");
+    await s.click('[data-act="bf-liste"]');
+    await s.waitForSelector(".ms-liste");
+    await yatayKaydirmaYok(s, "listeden seç");
+    await dokunmaAlani(s, "listeden seç");
+    await s.fill("#ms-q", "PARLİAMENT aqua");   // Türkçe büyük harf ve İ/I farkı gözetilmez
+    const secenekler = await s.locator(".ms-sec:visible").allInnerTexts();
+    assert.ok(secenekler.length > 0 && secenekler.every((x) => /^Parliament Aqua/.test(x)), JSON.stringify(secenekler));
+    await s.screenshot({ path: CIKTI + "17-listeden-sec.png" });
+    const ilk = secenekler[0].split("\n")[0];
+    await s.locator(".ms-sec:visible").first().click();
+    await s.waitForSelector("#bf");
+    assert.equal(await s.inputValue("#bf-name"), ilk);
+    assert.equal(await s.inputValue("#bf-adet"), "20");
+    assert.equal(await s.inputValue("#bf-fiyat"), "150");
+    assert.equal(await s.locator('input[name="bf-type"][value="ultra"]').isChecked(), true);
+    await s.click('#bf [data-act="back"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+  });
+
   await adim("koyu tema", async () => {
     await s.click('input[name="set-tema"][value="koyu"]', { force: true });
     await s.goto(ADRES + "#/sayac");

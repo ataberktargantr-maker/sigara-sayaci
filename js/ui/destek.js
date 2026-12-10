@@ -4,6 +4,7 @@
 import { D, sonKayit } from "../durum.js";
 import { veriYukle } from "../veri.js";
 import { $, esc, hhmm } from "./ortak.js";
+import { tarih, atif, alintilar, kaynakSatiri, kaynakListesi } from "./kaynak.js";
 
 let saglik = null;      // data/saglik.json
 let destek = null;      // data/destek.json
@@ -19,36 +20,6 @@ export function sureMetni(ms) {
   if (gun < 60) return gun + " gün";
   if (gun < 730) return Math.floor(gun / 30) + " ay";
   return Math.floor(gun / 365) + " yıl";
-}
-
-const tarih = (g) => { const p = g.split("-"); return p[2] + "." + p[1] + "." + p[0]; };
-const dil = (id) => (/^(who|nci|nhs)/.test(id) ? "en" : "tr");
-
-function kaynakLinki(k) {
-  return '<a class="kaynak-link" href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.kisa) + "</a>";
-}
-
-/** Metnin yanına kısa atıf: (NCI, 2022; NHS) */
-function atif(m, kaynaklar) {
-  return ' <span class="atif">(' + m.kaynak.map((x) => esc(kaynaklar[x.id].kisa)).join("; ") + ")</span>";
-}
-
-/** Bir kartın maddelerindeki alıntılar, açılır kutuda. */
-function alintilar(maddeler, kaynaklar, baslik) {
-  const parcalar = [];
-  for (const m of maddeler) {
-    for (const x of m.kaynak) {
-      parcalar.push('<blockquote lang="' + dil(x.id) + '"><p>' + esc(x.alinti) + "</p><cite>" + esc(kaynaklar[x.id].kisa) +
-        (m.turetilen ? " · " + esc(Object.values(m.turetilen)[0]) : "") + "</cite></blockquote>");
-    }
-  }
-  return '<details class="alinti"><summary>' + (baslik || "Kaynakta ne yazıyor?") + "</summary>" + parcalar.join("") + "</details>";
-}
-
-function kaynakSatiri(maddeler, kaynaklar) {
-  const idler = [];
-  maddeler.forEach((m) => m.kaynak.forEach((x) => { if (idler.indexOf(x.id) < 0) idler.push(x.id); }));
-  return '<div class="zc-kaynak"><span>Kaynak:</span>' + idler.map((id) => kaynakLinki(kaynaklar[id])).join("") + "</div>";
 }
 
 function zamanHTML() {
@@ -105,24 +76,6 @@ function yoksunlukHTML() {
     "</section>";
 }
 
-function kaynaklarHTML() {
-  const gorulen = new Set(), satirlar = [];
-  for (const dosya of [saglik, destek]) {
-    for (const x of Object.values(dosya.kaynaklar)) {
-      if (gorulen.has(x.url)) continue;
-      gorulen.add(x.url);
-      satirlar.push("<li>" + '<a class="kaynak-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ad) + "</a>" +
-        "<small>" + (x.yayin ? "Yayın/gözden geçirme: " + tarih(x.yayin) + " · " : "Sayfada tarih yok · ") + "erişim: " + tarih(x.erisim) + "</small></li>");
-    }
-  }
-  const son = saglik.guncelleme > destek.guncelleme ? saglik.guncelleme : destek.guncelleme;
-  return '<section class="card kaynaklar" aria-labelledby="h-kaynaklar">' +
-    '<div class="card-head"><h2 id="h-kaynaklar">Kaynaklar</h2></div>' +
-    "<ul>" + satirlar.join("") + "</ul>" +
-    '<p class="hint">Bilgilerin son kontrolü: ' + tarih(son) + ". Bağlantılar internet gerektirir.</p>" +
-    "</section>";
-}
-
 /** Geçen süreyi ve her maddenin durumunu günceller (sayfa yeniden kurulmaz). */
 function durumGuncelle() {
   const son = sonKayit();
@@ -146,7 +99,7 @@ export function destekCiz() {
     if (hata) kutu.innerHTML = '<div class="not"><p>Bilgiler yüklenemedi. İnternete bağlanıp sayfayı yenilemeyi dene.</p></div>';
     return;
   }
-  if (!kutu.querySelector(".zc-kart")) kutu.innerHTML = zamanHTML() + hatlarHTML() + yoksunlukHTML() + kaynaklarHTML();
+  if (!kutu.querySelector(".zc-kart")) kutu.innerHTML = zamanHTML() + hatlarHTML() + yoksunlukHTML() + kaynakListesi([saglik, destek], "h-kaynaklar");
   if (D.hazir) durumGuncelle();
 }
 

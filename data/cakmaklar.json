@@ -1,0 +1,908 @@
+{
+ "surum": 1,
+ "guncelleme": "2026-12-10",
+ "aciklama": "Çakmak türleri, markalar ve güvenlik kuralları. Markalar belirli bir ölçüte göre sıralanmadı; sıra bir değerlendirme ya da öneri değildir. Fiyatlar doğrulanamadığı için gösterilmez.",
+ "kaynaklar": {
+  "iata-67": {
+   "ad": "IATA Dangerous Goods Regulations, 67. baskı (1 Ocak 2026), Tablo 2.3.A: Provisions for Dangerous Goods Carried by Passengers or Crew",
+   "kisa": "IATA, 2026",
+   "url": "https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-67-en-2.3.a.pdf",
+   "yayin": "2026-01-01",
+   "erisim": "2026-12-10"
+  },
+  "thy-tm": {
+   "ad": "Türk Hava Yolları: Bagajınızda ve üzerinizde yasaklanmış eşyalar taşımayınız (bilgi afişi, THY KYS Form FR.67.0326 Rev.04)",
+   "kisa": "THY afişi",
+   "dil": "tr",
+   "url": "https://cdn.turkishairlines.com/m/2460933fc81f4d41/original/29-7x47-Tehlikeli-Maddeler-2025-copy.pdf",
+   "yayin": "2022-08-15",
+   "erisim": "2026-12-10"
+  },
+  "ab-2006-502": {
+   "ad": "Avrupa Komisyonu Kararı 2006/502/AT (11 Mayıs 2006): yalnızca çocuğa dayanıklı çakmaklar ve fantezi çakmak yasağı (legislation.gov.uk metni)",
+   "kisa": "AB Kararı 2006/502",
+   "url": "https://www.legislation.gov.uk/eudn/2006/502/body",
+   "yayin": "2006-05-11",
+   "erisim": "2026-12-10"
+  },
+  "rg-2016": {
+   "ad": "Resmî Gazete, 3 Mayıs 2016, Sayı 29701: Tüketici Ürünlerinin Güvenlik Risklerinin Belirlenmesine İlişkin Tebliğde Değişiklik Yapılmasına Dair Tebliğ",
+   "kisa": "Resmî Gazete, 2016",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2016/05/20160503-3.htm",
+   "yayin": "2016-05-03",
+   "erisim": "2026-12-10"
+  },
+  "w-lighter": {
+   "ad": "Wikipedia (İngilizce): Lighter",
+   "kisa": "Wikipedia: Lighter",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lighter&oldid=1374425978",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-ferro": {
+   "ad": "Wikipedia (İngilizce): Ferrocerium",
+   "kisa": "Wikipedia: Ferrocerium",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ferrocerium&oldid=1383220061",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-butan": {
+   "ad": "Wikipedia (İngilizce): Butane",
+   "kisa": "Wikipedia: Butane",
+   "url": "https://en.wikipedia.org/w/index.php?title=Butane&oldid=1390224206",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-zippo": {
+   "ad": "Wikipedia (İngilizce): Zippo",
+   "kisa": "Wikipedia: Zippo",
+   "url": "https://en.wikipedia.org/w/index.php?title=Zippo&oldid=1390417384",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-bic": {
+   "ad": "Wikipedia (İngilizce): Bic",
+   "kisa": "Wikipedia: Bic",
+   "url": "https://en.wikipedia.org/w/index.php?title=Bic&oldid=1390611472",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-bicl": {
+   "ad": "Wikipedia (İngilizce): Bic lighter",
+   "kisa": "Wikipedia: Bic lighter",
+   "url": "https://en.wikipedia.org/w/index.php?title=Bic_lighter&oldid=1384822179",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-clipper": {
+   "ad": "Wikipedia (İngilizce): Clipper (lighter)",
+   "kisa": "Wikipedia: Clipper (lighter)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Clipper_(lighter)&oldid=1390051966",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-colibri": {
+   "ad": "Wikipedia (İngilizce): Colibri Group",
+   "kisa": "Wikipedia: Colibri Group",
+   "url": "https://en.wikipedia.org/w/index.php?title=Colibri_Group&oldid=1390578743",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-dupont": {
+   "ad": "Wikipedia (İngilizce): S. T. Dupont",
+   "kisa": "Wikipedia: S. T. Dupont",
+   "url": "https://en.wikipedia.org/w/index.php?title=S._T._Dupont&oldid=1388922396",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-dunhill": {
+   "ad": "Wikipedia (İngilizce): Alfred Dunhill",
+   "kisa": "Wikipedia: Alfred Dunhill",
+   "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Dunhill&oldid=1384124627",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-ronson": {
+   "ad": "Wikipedia (İngilizce): Ronson (company)",
+   "kisa": "Wikipedia: Ronson (company)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ronson_(company)&oldid=1390567901",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  },
+  "w-sm": {
+   "ad": "Wikipedia (İngilizce): Swedish Match",
+   "kisa": "Wikipedia: Swedish Match",
+   "url": "https://en.wikipedia.org/w/index.php?title=Swedish_Match&oldid=1390428251",
+   "yayin": null,
+   "erisim": "2026-12-10"
+  }
+ },
+ "turAlanlari": [
+  {
+   "id": "prensip",
+   "ad": "Çalışma prensibi"
+  },
+  {
+   "id": "yakit",
+   "ad": "Yakıt"
+  },
+  {
+   "id": "ruzgar",
+   "ad": "Rüzgâr dayanımı"
+  },
+  {
+   "id": "dolum",
+   "ad": "Dolum"
+  },
+  {
+   "id": "bakim",
+   "ad": "Bakım"
+  },
+  {
+   "id": "arti",
+   "ad": "Artı"
+  },
+  {
+   "id": "eksi",
+   "ad": "Eksi"
+  }
+ ],
+ "turler": [
+  {
+   "ad": "Taşlı (çark ve çakmak taşı)",
+   "prensip": {
+    "metin": "Pürüzlü çark, çakmak taşına sürtünerek kıvılcım çıkarır; kıvılcım yakıtı tutuşturur. \"Çakmak taşı\" aslında ferroseryum alaşımıdır.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Older lighters were usually ignited by a spark created by striking metal against a lighter flint."
+     },
+     {
+      "id": "w-ferro",
+      "alinti": "Though ferrocerium is sometimes mistakenly referred to as \"flint\", due to their similar use in fire-lighting"
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Bütan gazı ya da nafta (çakmak benzini).",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Butane lighters combine the striking action with the opening of the valve to release gas."
+     },
+     {
+      "id": "w-lighter",
+      "alinti": "In naphtha lighters, the liquid is sufficiently volatile, and flammable vapour is present as soon as the top of the lighter is opened."
+     }
+    ]
+   },
+   "ruzgar": null,
+   "dolum": null,
+   "bakim": {
+    "metin": "Taş aşınır. Zippo tipi çakmaklarda taş bir tüpte, yay ile çarka bastırılır.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "The tube has an interior spring and exterior cap-screw that keeps the flint in constant contact with the exterior flint-wheel."
+     }
+    ]
+   },
+   "arti": {
+    "metin": "Ferroseryum ucuzdur; tek kullanımlık çakmaklarda bile kullanılabilir.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "When scratched, it produces a large spark that is responsible for lighting the fuel of many lighters, and is suitably inexpensive for use in disposable items."
+     }
+    ]
+   },
+   "eksi": null
+  },
+  {
+   "ad": "Piezo (elektronik ateşleme)",
+   "prensip": {
+    "metin": "Düğmeye basınca piezoelektrik bir kristal sıkışır ve elektrik kıvılcımı üretir; çark ve taş gerekmez.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Later, piezo ignition was introduced; a piezoelectric crystal is compressed on pressing a button, generating an electric spark."
+     },
+     {
+      "id": "w-lighter",
+      "alinti": "This also led to the use of piezoelectric spark, which replaced the need for a flint wheel in some lighters"
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Bütan gazı.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Butane lighters combine the striking action with the opening of the valve to release gas."
+     }
+    ]
+   },
+   "ruzgar": null,
+   "dolum": null,
+   "bakim": null,
+   "arti": null,
+   "eksi": null
+  },
+  {
+   "ad": "Turbo / jet",
+   "prensip": {
+    "metin": "Mavi ve çok daha sıcak bir alev üretir; kıvılcım neredeyse her zaman elektrik arkıyla oluşur. Genellikle puro yakmak için kullanılır.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "jet lighters produce a blue flame that in some cases is almost invisible and invariably burns at a far higher temperature. The spark in such lighters is almost always produced by an electric arc"
+     },
+     {
+      "id": "w-lighter",
+      "alinti": "This style of butane lighter is typically used for lighting a cigar."
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Bütan gazı.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "This style of butane lighter is typically used for lighting a cigar."
+     }
+    ]
+   },
+   "ruzgar": {
+    "metin": "Rüzgâra dayanıklı bütan çakmaklar yakıtı havayla karıştırıp katalitik bir sarmaldan geçirir; yakıt basıncı normal çakmaklarla aynıdır.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "The windproof capabilities are not achieved from higher-pressure fuel; windproof lighters use the same fuel (butane) as standard lighters, so develop the same vapour pressure. Instead, windproof lighters mix the fuel with air and pass the butane–air mixture through a catalytic coil."
+     }
+    ]
+   },
+   "dolum": null,
+   "bakim": null,
+   "arti": null,
+   "eksi": {
+    "metin": "Uçakta \"mavi alevli\" ya da \"puro\" çakmakları yasaktır.",
+    "kaynak": [
+     {
+      "id": "iata-67",
+      "alinti": "Note: \"Strike anywhere\" matches, \"Blue flame\" or \"Cigar\" lighters or lighters powered by a lithium battery without a safety cap or means of protection against unintentional activation are forbidden (see 2.3.5.8.4(e))."
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Benzinli, fitilli (Zippo tipi)",
+   "prensip": {
+    "metin": "Yakıt, fitile değen pamuk benzeri dolguya emdirilir. Kapak açılınca buhar hazırdır; çark-taş kıvılcımı fitili tutuşturur, kapak kapanınca alev söner.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Earlier lighters mostly burned \"lighter fluid\", naphtha, saturating a cloth wick and fibre packing to absorb the fluid and prevent it from leaking."
+     },
+     {
+      "id": "w-lighter",
+      "alinti": "The spark ignites the flammable gas, causing a flame to come out of the lighter that continues until either the top is closed (naphtha type) or the valve is released (butane type)."
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Hafif petrol damıtığı ya da sentetik izoparafin (çakmak benzini, nafta).",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "The fuel, light petroleum distillate or synthetic isoparaffinic hydrocarbon (commonly referred to as lighter fluid or naphtha), is poured into the rayon balls (sometimes called the \"cotton,\" or the \"batting\"), which absorbs it."
+     }
+    ]
+   },
+   "ruzgar": {
+    "metin": "Rüzgârlık tasarımı sayesinde sert havada yanık kalabilir.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "Zippo lighters, which have gained popularity as \"windproof\" lighters, are able to stay lit in harsh weather, due to the design of the windscreen and adequate rate of fuel delivery."
+     }
+    ]
+   },
+   "dolum": {
+    "metin": "Yakıt, içteki pamuk toplarına dökülür; onlar emer.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "The fuel, light petroleum distillate or synthetic isoparaffinic hydrocarbon (commonly referred to as lighter fluid or naphtha), is poured into the rayon balls (sometimes called the \"cotton,\" or the \"batting\"), which absorbs it."
+     }
+    ]
+   },
+   "bakim": {
+    "metin": "Kapak, uçucu yakıtın buharlaşmasını önlemek içindir; taş ve fitil iç kasadadır.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "The wick is covered by an enclosed top to prevent the volatile liquid from evaporating, which is opened to operate the lighter, and extinguishes the flame when closed after use."
+     },
+     {
+      "id": "w-zippo",
+      "alinti": "The insert contains the spring-toggle lever that keeps the top closed, the wick, windscreen chimney, flintwheel, and flint, all of which are mounted on an open-bottom metal box that is slightly smaller than the bottom of the outer case, and into which it slips snugly."
+     }
+    ]
+   },
+   "arti": {
+    "metin": "Rüzgârda yanık kalır.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "Zippo lighters, which have gained popularity as \"windproof\" lighters, are able to stay lit in harsh weather, due to the design of the windscreen and adequate rate of fuel delivery."
+     }
+    ]
+   },
+   "eksi": {
+    "metin": "Üfleyerek söndürmek zordur.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "A consequence of the windproofing is that it is hard to extinguish a Zippo by blowing out the flame."
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Ark / plazma (şarjlı)",
+   "prensip": {
+    "metin": "Elektrotlar arasında kıvılcımla bir plazma kanalı oluşur, daha düşük gerilimle sürdürülür; ark yanıcı maddeye değdirilir.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Arc lighters use a spark to create a plasma conduit between electrodes, which is then maintained by a lower voltage. The arc is then applied to a flammable substance to cause ignition."
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Yakıt yok; pilden gelen elektrikle çalışır.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "Some lighters use a consumable chemical fuel, others use electricity from a battery."
+     }
+    ]
+   },
+   "ruzgar": null,
+   "dolum": null,
+   "bakim": null,
+   "arti": {
+    "metin": "Gelişmiş modellerde iki ya da üç ark olur; biri çalışmazsa diğeri yedektir.",
+    "kaynak": [
+     {
+      "id": "w-lighter",
+      "alinti": "The basic version has one arc, but upgraded versions typically have two (or even three) intersecting arcs, providing backup in case an electrode (or two) stops working."
+     }
+    ]
+   },
+   "eksi": {
+    "metin": "Uçakta güvenlik kapağı ya da yanlışlıkla çalışmaya karşı koruması olmayan lityum pilli çakmaklar yasaktır.",
+    "kaynak": [
+     {
+      "id": "iata-67",
+      "alinti": "Note: \"Strike anywhere\" matches, \"Blue flame\" or \"Cigar\" lighters or lighters powered by a lithium battery without a safety cap or means of protection against unintentional activation are forbidden (see 2.3.5.8.4(e))."
+     }
+    ]
+   }
+  }
+ ],
+ "markaAlanlari": [
+  {
+   "id": "mense",
+   "ad": "Menşe"
+  },
+  {
+   "id": "kurulus",
+   "ad": "Kuruluş"
+  },
+  {
+   "id": "modeller",
+   "ad": "Modeller"
+  },
+  {
+   "id": "doldurulur",
+   "ad": "Doldurulabilir mi"
+  },
+  {
+   "id": "yakit",
+   "ad": "Yakıt"
+  },
+  {
+   "id": "fiyat",
+   "ad": "Türkiye fiyat aralığı"
+  }
+ ],
+ "markalar": [
+  {
+   "ad": "BIC",
+   "mense": {
+    "metin": "Fransa (Clichy).",
+    "kaynak": [
+     {
+      "id": "w-bic",
+      "alinti": "Société Bic S.A., commonly referred to as Bic (stylized as BiC or BIC), is a French manufacturing corporation based in Clichy, Hauts-de-Seine."
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "Şirket 1945; BIC çakmak 1973'ten beri.",
+    "kaynak": [
+     {
+      "id": "w-bic",
+      "alinti": "Founded in 1945 by Italian aristocrat Marcel Bich and Édouard Buffard"
+     },
+     {
+      "id": "w-bicl",
+      "alinti": "A BiC lighter is a disposable lighter manufactured by Société Bic S.A. since 1973."
+     }
+    ]
+   },
+   "modeller": null,
+   "doldurulur": {
+    "metin": "Hayır, tek kullanımlık.",
+    "kaynak": [
+     {
+      "id": "w-bicl",
+      "alinti": "A BiC lighter is a disposable lighter manufactured by Société Bic S.A. since 1973."
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Genellikle sıvı bütan.",
+    "kaynak": [
+     {
+      "id": "w-bicl",
+      "alinti": "The fuel used in the lighters is usually liquid butane."
+     }
+    ]
+   },
+   "fiyat": null
+  },
+  {
+   "ad": "Clipper",
+   "mense": {
+    "metin": "Çoğunlukla Barselona'da üretilir; marka Flamagas S.A.'nın.",
+    "kaynak": [
+     {
+      "id": "w-clipper",
+      "alinti": "Clipper is the brand name of a type of refillable butane lighter, designed by Enric Sardà and owned by Flamagas S.A., which was founded in 1959."
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "The lighters are mostly produced in Barcelona, with others manufactured in Chennai and Shanghai."
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "Flamagas 1959; ilk Clipper 1972.",
+    "kaynak": [
+     {
+      "id": "w-clipper",
+      "alinti": "Clipper is the brand name of a type of refillable butane lighter, designed by Enric Sardà and owned by Flamagas S.A., which was founded in 1959."
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "The first Clipper lighter was made in 1972"
+     }
+    ]
+   },
+   "modeller": null,
+   "doldurulur": {
+    "metin": "Evet, doldurulabilir bütan çakmak.",
+    "kaynak": [
+     {
+      "id": "w-clipper",
+      "alinti": "Clipper is the brand name of a type of refillable butane lighter"
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Bütan.",
+    "kaynak": [
+     {
+      "id": "w-clipper",
+      "alinti": "Clipper is the brand name of a type of refillable butane lighter"
+     }
+    ]
+   },
+   "fiyat": null
+  },
+  {
+   "ad": "Zippo",
+   "mense": {
+    "metin": "ABD (Bradford, Pennsylvania).",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "A Zippo lighter is a reusable metal lighter produced by Zippo Manufacturing Company of Bradford, Pennsylvania, United States."
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "1932; ilk çakmak 1933 başında.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "American inventor George G. Blaisdell founded Zippo Manufacturing Company in 1932 and produced the first Zippo lighter in early 1933"
+     }
+    ]
+   },
+   "modeller": {
+    "metin": "Benzinli rüzgâra dayanıklı çakmak; 2007'den beri bütanlı Zippo BLU.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "In August 2007, Zippo released a new butane lighter called the Zippo BLU."
+     },
+     {
+      "id": "w-zippo",
+      "alinti": "All Zippo windproof lighters carry an unlimited lifetime guarantee"
+     }
+    ]
+   },
+   "doldurulur": {
+    "metin": "Evet; yeniden kullanılabilir metal çakmak.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "A Zippo lighter is a reusable metal lighter produced by Zippo Manufacturing Company of Bradford, Pennsylvania, United States."
+     }
+    ]
+   },
+   "yakit": {
+    "metin": "Çakmak benzini (nafta); BLU modellerinde bütan.",
+    "kaynak": [
+     {
+      "id": "w-zippo",
+      "alinti": "The fuel, light petroleum distillate or synthetic isoparaffinic hydrocarbon (commonly referred to as lighter fluid or naphtha), is poured into the rayon balls"
+     },
+     {
+      "id": "w-zippo",
+      "alinti": "In August 2007, Zippo released a new butane lighter called the Zippo BLU."
+     }
+    ]
+   },
+   "fiyat": null
+  },
+  {
+   "ad": "Tokai",
+   "mense": null,
+   "kurulus": null,
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Cricket",
+   "mense": {
+    "metin": "Swedish Match'in markası; şirketin merkezi Stockholm, bugün Philip Morris International'ın.",
+    "kaynak": [
+     {
+      "id": "w-sm",
+      "alinti": "Jamafac was divested in 2005 and now has a license agreement with Swedish Match to produce matches and distribute Cricket Lighters in Indonesia."
+     },
+     {
+      "id": "w-sm",
+      "alinti": "Swedish Match AB is a Swedish multinational company headquartered in Stockholm."
+     },
+     {
+      "id": "w-sm",
+      "alinti": "In May 2022, Philip Morris launched a takeover bid for Swedish Match."
+     }
+    ]
+   },
+   "kurulus": null,
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Colibri",
+   "mense": null,
+   "kurulus": {
+    "metin": "1928, Julius Lowenthal.",
+    "kaynak": [
+     {
+      "id": "w-colibri",
+      "alinti": "Colibri was founded in 1928 by Julius Lowenthal."
+     }
+    ]
+   },
+   "modeller": {
+    "metin": "Monopol (1935), Stormgard (1940–1945), Molectric (1967, elektrikli).",
+    "kaynak": [
+     {
+      "id": "w-colibri",
+      "alinti": "In 1935, Colibri launched the fully automatic 'Monopol' lighter, which had an acceleration system. From 1940 to 1945 Colibri produced the 'Stormgard' lighter designed for soldiers fighting in World War II."
+     },
+     {
+      "id": "w-colibri",
+      "alinti": "an electric lighter, which they named Molectric in 1967."
+     }
+    ]
+   },
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "S.T. Dupont",
+   "mense": {
+    "metin": "Fransa (Paris).",
+    "kaynak": [
+     {
+      "id": "w-dupont",
+      "alinti": "S.T. Dupont is a French manufacturing company based in Paris, which has been making luxury goods since its founding in 1872."
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "1872.",
+    "kaynak": [
+     {
+      "id": "w-dupont",
+      "alinti": "S.T. Dupont is a French manufacturing company based in Paris, which has been making luxury goods since its founding in 1872."
+     }
+    ]
+   },
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Dunhill",
+   "mense": {
+    "metin": "Londra merkezli Alfred Dunhill Limited.",
+    "kaynak": [
+     {
+      "id": "w-dunhill",
+      "alinti": "He is the progenitor of Alfred Dunhill Limited, a London-based luxury goods firm (owned by Swiss company Richemont)"
+     }
+    ]
+   },
+   "kurulus": null,
+   "modeller": {
+    "metin": "Unique (1926): tek elle çalıştırılabilen ilk çakmak.",
+    "kaynak": [
+     {
+      "id": "w-dunhill",
+      "alinti": "In 1926 the company launched the Unique lighter, a product that Dunhill and his brother Herbert had much interest in developing, and was the world's first lighter that could be operated with just one hand."
+     }
+    ]
+   },
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Ronson",
+   "mense": {
+    "metin": "ABD (Newark, New Jersey).",
+    "kaynak": [
+     {
+      "id": "w-ronson",
+      "alinti": "Founded July 20, 1898; 128 years ago (1898-07-20) in Newark, New Jersey, United States"
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "1898.",
+    "kaynak": [
+     {
+      "id": "w-ronson",
+      "alinti": "Founded July 20, 1898; 128 years ago (1898-07-20) in Newark, New Jersey, United States"
+     }
+    ]
+   },
+   "modeller": {
+    "metin": "Banjo (1926): tek basışla yakıp söndürür. ABD, Kanada ve Meksika'da marka bugün Zippo'nun; Ronsonol yakıtı da üretilir.",
+    "kaynak": [
+     {
+      "id": "w-ronson",
+      "alinti": "In 1926 he released a new \"automatic operation\" Banjo lighter, which offered to both ignite and extinguish in a single push."
+     },
+     {
+      "id": "w-ronson",
+      "alinti": "Zippo Manufacturing Company currently owns the related brands in the United States, Canada, and Mexico, and continues to produce Ronson lighters and Ronsonol fuel."
+     }
+    ]
+   },
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "IM Corona",
+   "mense": null,
+   "kurulus": null,
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Djeep",
+   "mense": null,
+   "kurulus": null,
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  },
+  {
+   "ad": "Feudor",
+   "mense": null,
+   "kurulus": null,
+   "modeller": null,
+   "doldurulur": null,
+   "yakit": null,
+   "fiyat": null
+  }
+ ],
+ "guvenlik": [
+  {
+   "baslik": "Çocuk kilidi ve standartlar",
+   "maddeler": [
+    {
+     "metin": "Temel başvuru belgeleri: uluslararası EN ISO 9994 ve Avrupa standardı EN 13869.",
+     "kaynak": [
+      {
+       "id": "w-lighter",
+       "alinti": "The International Standard EN ISO 9994:2002 and the European standard EN 13869:2002 are two primary references."
+      }
+     ]
+    },
+    {
+     "metin": "ISO 9994 kalite, güvenilirlik ve güvenlik şartlarını belirler (ör. en yüksek alev boyu, ısıya ve düşmeye dayanım).",
+     "kaynak": [
+      {
+       "id": "w-lighter",
+       "alinti": "The International Standard EN ISO 9994:2002 and the European standard EN 13869:2002 are two primary references."
+      },
+      {
+       "id": "w-lighter",
+       "alinti": "The ISO establishes nonfunctional specifications on quality, reliability, and safety of lighters, and appropriate test procedures."
+      },
+      {
+       "id": "w-lighter",
+       "alinti": "The standard also specifies other safety features, such as the lighter's maximum flame height and its resistance to elevated temperatures, dropping, and damages from continuous burning."
+      }
+     ]
+    },
+    {
+     "metin": "Çocuğa dayanıklılık şartlarını EN 13869 belirler.",
+     "kaynak": [
+      {
+       "id": "w-lighter",
+       "alinti": "The European standard EN 13869:2002 establishes child-resistance specifications and defines as novelty lighters those that resemble another object commonly recognized as appealing to children younger than 51 months, or those that have entertaining audio or animated effects."
+      }
+     ]
+    },
+    {
+     "metin": "AB'de çocuğa dayanıklı çakmak: 51 aylıktan küçük çocukların normal koşullarda çalıştıramayacağı çakmak.",
+     "kaynak": [
+      {
+       "id": "ab-2006-502",
+       "alinti": "'child-resistant lighter' shall mean a lighter designed and manufactured in such a way that it cannot, under normal or reasonably foreseeable conditions of use, be operated by children younger than 51 months of age"
+      }
+     ]
+    },
+    {
+     "metin": "AB, 11 Mart 2008'den beri tüketiciye yalnızca çocuğa dayanıklı çakmak verilmesini istiyor ve fantezi çakmakları yasaklıyor.",
+     "kaynak": [
+      {
+       "id": "ab-2006-502",
+       "alinti": "Member States shall ensure that only lighters which are child-resistant are supplied to consumers as of 11 March 2008 ."
+      },
+      {
+       "id": "ab-2006-502",
+       "alinti": "Member States shall prohibit the supply of novelty lighters to consumers as of 11 March 2008 ."
+      }
+     ]
+    },
+    {
+     "metin": "Türkiye'de 2016'dan beri \"olduklarından farklı görünen\" (oyuncak, tabanca, telefon gibi) çakmakların piyasaya arzı yasak. Tebliğ yayımından 3 ay sonra yürürlüğe girdi.",
+     "kaynak": [
+      {
+       "id": "rg-2016",
+       "alinti": "(1) Olduklarından farklı görünen çakmakların piyasaya arzı yasaktır."
+      },
+      {
+       "id": "rg-2016",
+       "alinti": "MADDE 3 – Bu Tebliğ yayımı tarihinden üç ay sonra yürürlüğe girer."
+      }
+     ],
+     "turetilen": {
+      "2016": "Resmî Gazete'de yayım tarihi: 3 Mayıs 2016.",
+      "3": "Kaynakta 'üç ay' diye geçer."
+     }
+    },
+    {
+     "metin": "Doğrulanamadı: Türkiye'de tüm çakmaklar için çocuğa dayanıklılık zorunluluğu getiren güncel bir düzenleme bulamadık.",
+     "kaynak": [],
+     "dogrulanamadi": true
+    }
+   ]
+  },
+  {
+   "baslik": "Uçakta taşıma",
+   "maddeler": [
+    {
+     "metin": "IATA (2026): Bir küçük paket emniyetli kibrit ya da sıvı yakıtı emdirilmiş olmayan küçük bir çakmak, kişisel kullanım için yalnızca üstünüzde taşınabilir.",
+     "kaynak": [
+      {
+       "id": "iata-67",
+       "alinti": "Matches, safety (one small packet) or a small cigarette lighter that does not contain unabsorbed liquid fuel, other than liquefied gas, intended for use by an individual when carried on the person."
+      }
+     ],
+     "turetilen": {
+      "2026": "Kaynak: IATA Tehlikeli Madde Kuralları, 67. baskı, 1 Ocak 2026."
+     }
+    },
+    {
+     "metin": "Çakmak yakıtı ve yedek dolum tüpü ne üstte ne kabin ne de bagajda taşınabilir.",
+     "kaynak": [
+      {
+       "id": "iata-67",
+       "alinti": "Lighter fuel and lighter refills are not permitted on one's person or in checked or carry-on baggage."
+      }
+     ]
+    },
+    {
+     "metin": "\"Her yere sürtünce yanan\" kibrit, \"mavi alevli\" ya da \"puro\" çakmakları ve korumasız lityum pilli çakmaklar yasak.",
+     "kaynak": [
+      {
+       "id": "iata-67",
+       "alinti": "Note: \"Strike anywhere\" matches, \"Blue flame\" or \"Cigar\" lighters or lighters powered by a lithium battery without a safety cap or means of protection against unintentional activation are forbidden (see 2.3.5.8.4(e))."
+      }
+     ]
+    },
+    {
+     "metin": "THY afişinde kibrit ve çakmak gazı yasaklı eşyalar arasında gösterilir; ayrıntı için çağrı merkezine ya da yolcu hizmetlerine danışılabilir.",
+     "kaynak": [
+      {
+       "id": "thy-tm",
+       "alinti": "BAGAJINIZDA VE ÜZERİNİZDE YASAKLANMIŞ EŞYALAR TAŞIMAYINIZ"
+      },
+      {
+       "id": "thy-tm",
+       "alinti": "Taşıma kuralları için çağrı merkezi veya yolcu hizmetleri personelinden ayrıntılı bilgi alabilirsiniz."
+      }
+     ]
+    },
+    {
+     "metin": "Doğrulanamadı: SHGM'nin yolcuların çakmak taşımasına dair güncel metni.",
+     "kaynak": [],
+     "dogrulanamadi": true
+    }
+   ]
+  },
+  {
+   "baslik": "Gaz doldurma ve saklama",
+   "maddeler": [
+    {
+     "metin": "Bütan çok kolay tutuşur; oda sıcaklığında ve basıncında hızla buharlaşır.",
+     "kaynak": [
+      {
+       "id": "w-butan",
+       "alinti": "Both isomers are highly flammable, colorless, easily liquefied gases that quickly vaporize at room temperature and pressure."
+      }
+     ]
+    },
+    {
+     "metin": "Doğrulanamadı: Üreticilerin dolum ve saklama talimatları (üretici sitelerine erişilemedi).",
+     "kaynak": [],
+     "dogrulanamadi": true
+    }
+   ]
+  }
+ ]
+}

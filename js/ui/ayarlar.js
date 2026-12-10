@@ -10,8 +10,12 @@ import { csvOlustur, yedekDosyaAdi, csvDosyaAdi } from "../core/disa.js";
 import * as depo from "../store.js";
 import { SURUM } from "../surum.js";
 import { $, esc, toast, modalAc, modalKapat, modal, tl, fiyatMetni, kisaTarih } from "./ortak.js";
+import { veriYukle } from "../veri.js";
+import { cesitListesi, aramaMetni } from "./rehber.js";
 
 let duzenlenen = null;     // marka formundaki taslak
+let msListe = null;        // "Listeden seç": Rehber'deki sigara listesi (marka + çeşit)
+let msAdet = null;         // resmî paketteki adet (data/sigaralar.json)
 let planTaslak = null;     // plan formundaki taslak
 let gelenYedek = null;     // içe aktarma önizlemesi
 let uzerineOnay = false;
@@ -123,6 +127,8 @@ function markaFormHTML() {
       '<label class="fl" for="bf-name">Marka adı</label>' +
       '<input id="bf-name" class="input" maxlength="40" autocomplete="off" placeholder="Örn. Marlboro Touch" value="' + esc(duzenlenen.name) + '">' +
       '<p class="err" id="bf-err" hidden>Bir marka adı yaz.</p>' +
+      '<button type="button" class="btn bf-liste" data-act="bf-liste">Listeden seç</button>' +
+      '<p class="hint">Listeden seçersen yalnızca marka adı ve paketteki adet dolar; tür ve fiyatı sen seç.</p>' +
       '<fieldset class="fs"><legend class="fl">Tür</legend><div class="seg">' + secenekler + "</div></fieldset>" +
       '<div class="fl" id="bf-lim-label" style="margin-top:6px">Günlük limit</div>' +
       '<div class="stepper big" role="group" aria-labelledby="bf-lim-label"><button type="button" data-act="lim-dec" aria-label="Limiti azalt">−</button><output id="bf-limit" aria-live="polite">' + duzenlenen.limit + '</output><button type="button" data-act="lim-inc" aria-label="Limiti artır">+</button></div>' +
@@ -138,6 +144,59 @@ function markaFormHTML() {
       '<div class="row2"><button type="button" class="btn" data-act="back">Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div>' +
       (!yeni && D.cfg.brands.length > 1 ? '<button type="button" class="btn danger" data-act="bf-del" id="bf-del">Markayı sil</button>' : "") +
     "</form>";
+}
+
+// ---------- "Listeden seç": Türkiye'de satış belgesi olan sigaralar ----------
+function markaSecHTML() {
+  return "" +
+    '<div class="sheet-head"><h2 id="dlg-title">Listeden seç</h2><button class="icon-btn" type="button" data-act="ms-geri">Geri</button></div>' +
+    '<p class="hint">Türkiye\'de satış belgesi olan sigaralar (resmî TADAB listesi). Sıra listedeki gibidir; öneri değildir.</p>' +
+    '<div><label class="fl" for="ms-q">Ara</label>' +
+    '<input type="search" id="ms-q" class="input" autocomplete="off" enterkeyhint="search" placeholder="Örn. Marlboro" autofocus></div>' +
+    '<p class="rh-sayi" id="ms-sayi" aria-live="polite"></p>' +
+    '<div id="ms-icerik">' + (msListe ? msListeHTML() : '<p class="hint">Yükleniyor…</p>') + "</div>";
+}
+
+function msListeHTML() {
+  return '<ul class="ms-liste">' + msListe.map((x, i) =>
+    '<li><button type="button" class="ms-sec" data-act="ms-sec" data-i="' + i + '">' + esc(x.ad) + "<small>" + esc(x.sirket) + "</small></button></li>").join("") +
+    "</ul>" +
+    '<p class="not" id="ms-yok" hidden>Sonuç yok. Listede yoksa geri dönüp adı kendin yaz.</p>';
+}
+
+function msFiltre() {
+  if (!msListe || !$("#ms-icerik .ms-liste")) return;
+  const kel = aramaMetni($("#ms-q").value).split(/\s+/).filter(Boolean);
+  let n = 0;
+  document.querySelectorAll("#ms-icerik .ms-liste li").forEach((li, i) => {
+    const ok = kel.every((k) => msListe[i].ara.includes(k));
+    li.hidden = !ok;
+    if (ok) n++;
+  });
+  $("#ms-sayi").textContent = n ? n + " çeşit" : "";
+  $("#ms-yok").hidden = n > 0;
+}
+
+function markaSecAc() {
+  modalAc(markaSecHTML(), "sheet", "marka-sec");
+  if (msListe) { msFiltre(); return; }
+  veriYukle("sigaralar").then((d) => {
+    msListe = cesitListesi(d);
+    msAdet = d.ortak.adet.metin;
+    if (modal.gorunum === "marka-sec") { $("#ms-icerik").innerHTML = msListeHTML(); msFiltre(); }
+  }, () => {
+    if (modal.gorunum === "marka-sec") $("#ms-icerik").innerHTML = '<p class="not">Liste yüklenemedi. Geri dönüp adı kendin yazabilirsin.</p>';
+  });
+}
+
+/** Seçilen çeşit yalnızca adı ve paketteki adedi doldurur; tür, limit ve fiyat olduğu gibi kalır. */
+function markaFormunaDon(secilen) {
+  if (secilen) {
+    duzenlenen.name = secilen.ad.slice(0, 40);
+    if (msAdet) duzenlenen.adetMetin = msAdet;
+  }
+  modalAc(markaFormHTML(), "sheet", "marka");
+  setTimeout(() => { const f = $(secilen ? "#bf-name" : '[data-act="bf-liste"]'); if (f) f.focus(); }, 60);
 }
 
 function fiyatOku() {
@@ -412,8 +471,14 @@ export function ayarlarKur() {
     const b = ev.target.closest("[data-act]");
     if (!b) return;
     const act = b.dataset.act;
+    if (modal.gorunum === "marka-sec" && duzenlenen) {
+      if (act === "ms-geri") { markaFormunaDon(null); return; }
+      if (act === "ms-sec") markaFormunaDon(msListe[parseInt(b.dataset.i, 10)]);
+      return;
+    }
     if (modal.gorunum === "marka") {
       if (act === "back") { modalKapat(); return; }
+      if (act === "bf-liste") { markaSecAc(); return; }
       if (act === "lim-dec" || act === "lim-inc") {
         duzenlenen.limit = Math.max(1, Math.min(60, duzenlenen.limit + (act === "lim-inc" ? 1 : -1)));
         $("#bf-limit").textContent = duzenlenen.limit;
@@ -475,6 +540,7 @@ export function ayarlarKur() {
     }
   });
   kutu.addEventListener("input", (ev) => {
+    if (modal.gorunum === "marka-sec" && ev.target.id === "ms-q") { msFiltre(); return; }
     if (modal.gorunum !== "marka" || !duzenlenen) return;
     const id = ev.target.id;
     if (id === "bf-name") { duzenlenen.name = ev.target.value; $("#bf-err").hidden = true; return; }
