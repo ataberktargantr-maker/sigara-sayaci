@@ -95,7 +95,7 @@ function ayarlarHTML() {
       '<p class="hint">Eski tarayıcı sürümünden ya da bir yedek dosyasından kayıtlarını buraya alabilirsin.</p>' +
     "</section>" +
     '<section class="sec"><h2 class="sec-h">Uygulama</h2>' +
-      '<a class="setrow link" href="#/kurulum"><div><b>Telefona kur</b><small>Android ve iPhone için adımlar</small></div><span aria-hidden="true">›</span></a>' +
+      '<a class="setrow link" href="#/kurulum"><div><b>Telefona kur</b><small>Kurulum adımları, ana ekrana tek dokunuş tuşları</small></div><span aria-hidden="true">›</span></a>' +
       '<div class="setrow"><div><b>Kayıtların yeri</b><small id="depo-durum">' + depoMetni + kaliciMetni + "</small></div></div>" +
       '<div class="setrow"><div><b>Sürüm</b><small>' + esc(surum) + "</small></div></div>" +
     "</section>";

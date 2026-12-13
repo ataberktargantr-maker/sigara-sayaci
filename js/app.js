@@ -3,7 +3,7 @@
 import * as depo from "./store.js";
 import { D, dinle, yukle } from "./durum.js";
 import { $, toast, modalKapat, modal } from "./ui/ortak.js";
-import { sayacCiz, sayacKur, bayraklariYaz } from "./ui/sayac.js";
+import { sayacCiz, sayacKur, bayraklariYaz, kisayolCalistir } from "./ui/sayac.js";
 import { ayarlarCiz, ayarlarKur, kaliciYenile } from "./ui/ayarlar.js";
 import { kurulumKur } from "./ui/kurulum.js";
 import { istatistikCiz, istatistikKur } from "./ui/istatistik.js";
@@ -22,6 +22,9 @@ const SAYFALAR = {
 };
 let sayfa = null;
 let alt = "";        // Rehber'in alt sayfası: sigaralar, zararli, cakmaklar
+// Ana ekran kısayolları (#/ekle, #/istek): kayıtlar yüklenince bir kez çalışır.
+const KISAYOLLAR = ["ekle", "istek"];
+let bekleyenKisayol = null;
 
 const TEMA_RENK = { acik: "#E9EBE7", koyu: "#121311" };
 
@@ -55,8 +58,21 @@ function ciz() {
   durumCiz();
 }
 
+function kisayolDene() {
+  if (!bekleyenKisayol || !D.hazir) return;
+  const tur = bekleyenKisayol;
+  bekleyenKisayol = null;
+  kisayolCalistir(tur);
+}
+
 function rota() {
-  const parca = (location.hash || "").replace(/^#\/?/, "").split("/");
+  let parca = (location.hash || "").replace(/^#\/?/, "").split("/");
+  if (KISAYOLLAR.includes(parca[0])) {
+    // Adres sayaca döner: yenileyince ya da geri gelince kayıt bir daha eklenmez.
+    bekleyenKisayol = parca[0];
+    history.replaceState(null, "", "#/sayac");
+    parca = ["sayac"];
+  }
   const yeni = SAYFALAR[parca[0]] ? parca[0] : "sayac";
   const yeniAlt = yeni === "rehber" ? (parca[1] || "") : "";
   if (modal.gorunum && sayfa !== null && yeni !== sayfa) modalKapat();
@@ -78,6 +94,7 @@ function rota() {
     const bas = document.querySelector('[data-sayfa="' + yeni + '"] h1');
     if (bas) bas.focus({ preventScroll: true });
   }
+  kisayolDene();
 }
 
 function guncellemeGoster(uygula) {
@@ -126,6 +143,7 @@ async function basla() {
   ciz();
   const tasinan = depo.tasinanSayisi();
   if (tasinan) toast(tasinan + " eski kayıt bu uygulamaya taşındı", "info");
+  kisayolDene();
 
   setInterval(ciz, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) ciz(); });

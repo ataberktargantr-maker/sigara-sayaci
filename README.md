@@ -63,6 +63,19 @@ Chrome kurulum önerisi sunarsa uygulamanın içinde de **Kur** düğmesi çıka
 
 Aynı adımlar uygulamada **Ayarlar → Telefona kur** ekranında da var.
 
+### Ana ekrana tek dokunuş tuşu (Android)
+
+Web uygulamaları ana ekrana pencere öğesi (widget) koyamaz. Bunun yerine iki kısayol var:
+
+1. Ana ekrandaki **Sigara Sayacı** simgesine basılı tut.
+2. Listede **Sigara içtim** ve **İstek geldi, içmedim** çıkar. Dokununca uygulama açılır ve kaydı hemen ekler.
+3. Ayrı tuş istersen satırı basılı tutup ana ekrana sürükle.
+
+Son kayıt 1 dakikadan yeniyse uygulama eklemeden önce sorar; yanlışlıkla iki kez dokunmaya karşı.
+Limit ve aralık soruları normal düğmedeki gibi çalışır.
+iPhone bu kısayolları desteklemiyor.
+Kısayollar ve yeni simge, Chrome uygulamayı güncelleyince gelir; bu bir gün sürebilir.
+
 ## Güncelleme
 
 Yeni sürüm yayınlanınca uygulama bunu arka planda indirir ve üstte "Yeni sürüm hazır" yazar.
@@ -122,11 +135,11 @@ js/core/                 saf hesaplar (limit, plan, para, istatistik, yedek, CSV
 js/ui/                   sayfalar
 data/                    Destek ve Rehber sayfalarının kaynaklı bilgileri (JSON)
 fonts/                   Sofia Sans Extra Condensed ve Instrument Sans (SIL OFL 1.1)
-icons/                   192 ve 512 px ikonlar (normal ve maskable), iPhone ikonu
+icons/                   192 ve 512 px ikonlar (normal ve maskable), iPhone ikonu, kısayol ikonları
 tests/unit/              birim testleri (node --test, ek paket gerekmez)
 tests/e2e/               Playwright ile telefon görünümünde uçtan uca denetim
 tests/fixtures/          sahte veriyle her yedek şemasından bir örnek
-tools/ikonlar.cjs        ikonları üretir
+tools/ikonlar.cjs        ikonları üretir (ardından tools/png_kucult.py ile küçültülür)
 ```
 
 Komutlar:

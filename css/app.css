@@ -282,6 +282,7 @@ textarea.input{min-height:120px;padding:10px 14px;font-family:ui-monospace,"SF M
 .kur-adimlar{display:flex;flex-direction:column;gap:14px}
 .kur-kart ol{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:8px}
 .kur-kart li{padding-left:4px}
+.kur-dip{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .kur-kart .rozet{display:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .kur-kart.bu-cihaz{border:2px solid var(--ink);padding:15px 15px 13px}
 .kur-kart.bu-cihaz .rozet{display:inline-block}

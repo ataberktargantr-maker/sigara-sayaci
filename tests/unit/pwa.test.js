@@ -83,3 +83,25 @@ test("manifest kurulabilirlik alanlarını içeriyor, ikon boyutları doğru", (
   }
   assert.deepEqual(pngBoyut("icons/apple-touch-icon.png"), [180, 180]);
 });
+
+test("açılış ekranı koyu, ana ekran kısayolları doğru", () => {
+  const m = JSON.parse(oku("manifest.webmanifest"));
+  assert.equal(m.background_color, "#121311");
+  assert.equal(m.theme_color, "#121311");
+  const liste = new Set(swListesi());
+  const yollar = m.shortcuts.map((k) => k.url);
+  assert.deepEqual(yollar, ["./#/ekle", "./#/istek"]);
+  for (const k of m.shortcuts) {
+    assert.ok(k.name && k.short_name && k.description, "kısayol adları eksik: " + k.url);
+    assert.ok(k.short_name.length <= 12, "kısa ad uzun: " + k.short_name);
+    assert.ok(k.icons.some((i) => i.sizes === "96x96"), k.name + ": 96x96 ikon yok");
+    for (const i of k.icons) {
+      const [w, h] = pngBoyut(i.src);
+      assert.equal(w + "x" + h, i.sizes, i.src);
+      assert.ok(liste.has(i.src), "service worker listesinde yok: " + i.src);
+    }
+  }
+  // Yollar uygulamada tanınıyor
+  const app = oku("js/app.js");
+  assert.match(app, /KISAYOLLAR = \["ekle", "istek"\]/);
+});

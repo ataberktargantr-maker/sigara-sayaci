@@ -270,6 +270,39 @@ function istekTiklandi() {
   });
 }
 
+// ---------- ana ekran kısayolları ----------
+const YAKIN_MS = 60000;   // bundan yeni bir kayıt varsa kısayol önce sorar (çift dokunma)
+
+/** Ana ekran kısayolundan gelen işlem: "ekle" ya da "istek". */
+export function kisayolCalistir(tur) {
+  if (!islemYapilabilir()) return;
+  const simdi = Date.now();
+  if (tur === "istek") {
+    const son = D.istekler[D.istekler.length - 1];
+    if (son && simdi - son.t < YAKIN_MS) yakinOnayi(son.t, "istek");
+    else istekTiklandi();
+    return;
+  }
+  const son = sonKayit();
+  // Limit ve aralık soruları zaten onay istiyor; bu soru yalnızca doğrudan eklenecekse çıkar.
+  if (son && simdi - son.t < YAKIN_MS && durumu(bugun()).remaining > 0 && aralikKalani() === 0) {
+    yakinOnayi(son.t, "ekle");
+    return;
+  }
+  ekleTiklandi();
+}
+
+function yakinOnayi(t, tur) {
+  const sn = Math.max(1, Math.round((Date.now() - t) / 1000));
+  const ne = tur === "ekle" ? "Son sigarayı" : "Son “içmedim” kaydını";
+  modalAc(
+    '<h2 class="lb-title" id="dlg-title">Az önce eklendi</h2>' +
+    '<p class="lb-text">' + ne + " <b>" + sn + " sn önce</b> (" + hhmm(t) + ") kaydettin. Bir tane daha ekleyeyim mi?</p>" +
+    '<div class="lb-actions"><button class="lb-btn" type="button" data-act="ok" autofocus>Ekleme</button>' +
+    '<button class="lb-btn alt" type="button" data-act="' + (tur === "ekle" ? "force-add" : "force-istek") + '">Yine de ekle</button></div>',
+    "labelbox", "etiket");
+}
+
 function zipla() {
   const n = $("#cnt");
   n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump");
@@ -339,6 +372,7 @@ export function sayacKur() {
     const act = b.dataset.act;
     if (act === "ok") { modalKapat(); return; }
     if (act === "force-add") { modalKapat(); ekle(); return; }
+    if (act === "force-istek") { modalKapat(); istekTiklandi(); return; }
     if (act === "undo-entry") {
       const e = bekleyenGeriAl;
       modalKapat();

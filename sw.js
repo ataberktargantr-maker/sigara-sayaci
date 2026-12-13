@@ -48,7 +48,11 @@ const DOSYALAR = [
   "icons/icon-512.png",
   "icons/maskable-192.png",
   "icons/maskable-512.png",
-  "icons/apple-touch-icon.png"
+  "icons/apple-touch-icon.png",
+  "icons/kisayol-ekle-96.png",
+  "icons/kisayol-ekle-192.png",
+  "icons/kisayol-istek-96.png",
+  "icons/kisayol-istek-192.png"
 ];
 
 self.addEventListener("install", (event) => {
