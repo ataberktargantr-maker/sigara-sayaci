@@ -9,13 +9,35 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#E9EBE7",
-  "theme_color": "#E9EBE7",
+  "background_color": "#121311",
+  "theme_color": "#121311",
   "categories": ["health", "lifestyle"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sigara içtim",
+      "short_name": "İçtim",
+      "description": "Bir sigara ekler",
+      "url": "./#/ekle",
+      "icons": [
+        { "src": "icons/kisayol-ekle-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+        { "src": "icons/kisayol-ekle-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    },
+    {
+      "name": "İstek geldi, içmedim",
+      "short_name": "İçmedim",
+      "description": "Direndiğin bir isteği kaydeder",
+      "url": "./#/istek",
+      "icons": [
+        { "src": "icons/kisayol-istek-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+        { "src": "icons/kisayol-istek-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+      ]
+    }
   ]
 }

@@ -94,10 +94,13 @@ async function ana() {
     const m = await s.evaluate(async () => {
       const href = document.querySelector('link[rel="manifest"]').href;
       const j = await (await fetch(href)).json();
-      const ok = await Promise.all(j.icons.map(async (i) => (await fetch(new URL(i.src, href))).ok));
+      const ikonlar = j.icons.concat(...j.shortcuts.map((k) => k.icons));
+      const ok = await Promise.all(ikonlar.map(async (i) => (await fetch(new URL(i.src, href))).ok));
       return { j, ok };
     });
     assert.equal(m.j.display, "standalone");
+    assert.equal(m.j.background_color, "#121311");
+    assert.equal(m.j.shortcuts.length, 2);
     assert.ok(m.ok.every(Boolean));
   });
 
@@ -591,6 +594,59 @@ async function ana() {
     assert.equal(await l.locator("#toast").isVisible(), false); // ikinci kez taşınmaz
   });
   await lbag.close();
+
+  console.log("Ana ekran kısayolları (koyu tema)");
+  const kbag = await tarayici.newContext(Object.assign({}, ayar, { colorScheme: "dark" }));
+  const k = await kbag.newPage();
+  const kkonsol = [];
+  k.on("console", (m) => { if (m.type() === "error") kkonsol.push(m.text()); });
+  k.on("pageerror", (e) => kkonsol.push(String(e)));
+  const kHash = () => k.evaluate(() => location.hash);
+  await adim("kısayol 'Sigara içtim': açılışta bir kez ekliyor, adres sayaca dönüyor", async () => {
+    await k.goto(ADRES + "#/ekle");
+    await k.waitForSelector("#add:not([disabled])");
+    await k.waitForFunction(() => document.querySelector("#cnt").innerText === "1");
+    assert.equal(await kHash(), "#/sayac");
+    assert.equal(await k.locator("#neden").isVisible(), true);   // varsayılan: "Neden içtin?" sorusu çıkar
+    await yatayKaydirmaYok(k, "kısayol");
+    await k.screenshot({ path: CIKTI + "18-kisayol-ekle.png" });
+    await k.reload();
+    await k.waitForSelector("#add:not([disabled])");
+    assert.equal(await sayi(k), "1");             // yenileyince ikinci kez eklenmez
+  });
+  await adim("kısayol: az önce eklendiyse soruyor (yanlışlıkla iki dokunuş)", async () => {
+    await k.evaluate(() => { location.hash = "#/ekle"; });
+    await k.waitForSelector(".labelbox");
+    assert.equal(await k.locator("#dlg-title").innerText(), "Az önce eklendi");
+    assert.match(await k.locator(".lb-text").innerText(), /Son sigarayı \d+ sn önce/);
+    assert.equal(await kHash(), "#/sayac");
+    await yatayKaydirmaYok(k, "az önce sorusu");
+    await dokunmaAlani(k, "az önce sorusu");
+    await k.waitForTimeout(400);                  // açılış animasyonu bitsin
+    await k.screenshot({ path: CIKTI + "18b-kisayol-az-once.png" });
+    await k.click('[data-act="ok"]');
+    assert.equal(await sayi(k), "1");
+    await k.evaluate(() => { location.hash = "#/ekle"; });
+    await k.waitForSelector(".labelbox");
+    await k.click('[data-act="force-add"]');
+    assert.equal(await sayi(k), "2");
+  });
+  await adim("kısayol 'İstek geldi, içmedim': kaydediyor, sayacı değiştirmiyor", async () => {
+    await k.goto(ADRES + "#/rehber");
+    await k.waitForSelector('[data-sayfa="rehber"]:not([hidden])');
+    await k.evaluate(() => { location.hash = "#/istek"; });
+    await k.waitForSelector('[data-sayfa="sayac"]:not([hidden])');
+    await k.waitForFunction(() => document.querySelector("#istek-say").innerText === "Bugün 1 kez");
+    assert.equal(await sayi(k), "2");
+    assert.equal(await kHash(), "#/sayac");
+    await k.evaluate(() => { location.hash = "#/istek"; });
+    await k.waitForSelector(".labelbox");
+    assert.match(await k.locator(".lb-text").innerText(), /içmedim/);
+    await k.click('[data-act="force-istek"]');
+    assert.equal(await k.locator("#istek-say").innerText(), "Bugün 2 kez");
+  });
+  await adim("kısayol: konsolda hata yok", async () => { assert.deepEqual(kkonsol, []); });
+  await kbag.close();
 
   const nbag = await tarayici.newContext(ayar);
   await nbag.addInitScript(() => { Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); });
