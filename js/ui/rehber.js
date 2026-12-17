@@ -291,7 +291,7 @@ function cakmaklarHTML(d) {
     "</section>" +
     bolum("turler", "Çakmak türleri", "Bir türe dokununca çalışma prensibi, yakıtı, rüzgâr dayanımı, dolumu, bakımı, artı ve eksileri açılır.", turler) +
     bolum("markalar", "Markalar", "Fiyatlar için doğrulanabilir bir kaynak bulunamadı; bu yüzden fiyat yazılmaz.", markalar) +
-    bolum("pazar", "Türkiye pazarı", "Bu bölümdeki bilgiler tek bir eski gazete yazısından; bugünkü durumu göstermeyebilir. Pazar payları marka sıralaması olacağı için yazılmadı.", kartlar(d.pazar, "p")) +
+    bolum("pazar", "Türkiye pazarı", "Gazete yazısı eski; bugünkü durumu göstermeyebilir. Dış ticaret verisi dolar cinsindendir, adet göstermez. Pazar payları marka sıralaması olacağı için yazılmadı.", kartlar(d.pazar, "p")) +
     bolum("guvenlik", "Güvenlik", "", kartlar(d.guvenlik, "g")) +
     kaynakListesi([d], "h-rh-kaynaklar");
 }

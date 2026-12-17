@@ -484,10 +484,11 @@ async function ana() {
     assert.match(await s.locator(".rh-kayit[open]").innerText(), /Türkiye fiyat aralığı\s*Doğrulanamadı/);
     await s.fill("#rh-q", "");
     await s.selectOption("#rh-filtre", "pazar");
-    assert.equal(await s.locator("#rh-sayi").innerText(), "1 kayıt gösteriliyor");
+    assert.equal(await s.locator("#rh-sayi").innerText(), "2 kayıt gösteriliyor");
     const pazar = await s.locator('.rh-bolumler[data-bolum="pazar"]').innerText();
     assert.match(pazar, /KKK, Blogger, King, Joy, Blue, Seal ve Match/);
     assert.match(pazar, /Doğrulanamadı:/);
+    assert.match(pazar, /Dış ticaret verisine göre/);
     await s.locator('.rh-bolumler[data-bolum="pazar"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
     await s.screenshot({ path: CIKTI + "16b-rehber-cakmak-pazari.png" });
     await s.selectOption("#rh-filtre", "markalar");

@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "guncelleme": "2026-12-10",
+ "guncelleme": "2026-12-17",
  "aciklama": "Çakmak türleri, markalar, Türkiye pazarı ve güvenlik kuralları. Markalar belirli bir ölçüte göre sıralanmadı; sıra bir değerlendirme ya da öneri değildir. Fiyatlar doğrulanamadığı için gösterilmez.",
  "kaynaklar": {
   "iata-67": {
@@ -99,9 +99,9 @@
   "w-dupont": {
    "ad": "Wikipedia (İngilizce): S. T. Dupont",
    "kisa": "Wikipedia: S. T. Dupont",
-   "url": "https://en.wikipedia.org/w/index.php?title=S._T._Dupont&oldid=1388922396",
+   "url": "https://en.wikipedia.org/w/index.php?title=S._T._Dupont&oldid=1390695459",
    "yayin": null,
-   "erisim": "2026-12-10"
+   "erisim": "2026-12-11"
   },
   "w-dunhill": {
    "ad": "Wikipedia (İngilizce): Alfred Dunhill",
@@ -123,6 +123,48 @@
    "url": "https://en.wikipedia.org/w/index.php?title=Swedish_Match&oldid=1390428251",
    "yayin": null,
    "erisim": "2026-12-10"
+  },
+  "w-torch": {
+   "ad": "Wikipedia (İngilizce): Butane torch",
+   "kisa": "Wikipedia: Butane torch",
+   "url": "https://en.wikipedia.org/w/index.php?title=Butane_torch&oldid=1369539796",
+   "yayin": null,
+   "erisim": "2026-12-11"
+  },
+  "w-piezo": {
+   "ad": "Wikipedia (İngilizce): Piezo ignition",
+   "kisa": "Wikipedia: Piezo ignition",
+   "url": "https://en.wikipedia.org/w/index.php?title=Piezo_ignition&oldid=1367183180",
+   "yayin": null,
+   "erisim": "2026-12-11"
+  },
+  "oec-ithalat-2024": {
+   "ad": "OEC (BACI veri seti, HS6 1992): Türkiye'nin çakmak ithalatı, 2024, ürün kırılımı",
+   "kisa": "OEC, 2024 ithalat",
+   "url": "https://oec.world/api/olap-proxy/data.jsonrecords?cube=trade_i_baci_a_92&measures=Trade+Value&HS4=209613&drilldowns=HS6&Importer+Country=astur&Year=2024",
+   "yayin": null,
+   "erisim": "2026-12-17"
+  },
+  "oec-ithalat-ulke-2024": {
+   "ad": "OEC (BACI veri seti, HS6 1992): Türkiye'nin çakmak ithalatı, 2024, ülke kırılımı",
+   "kisa": "OEC, 2024 ithalat (ülke)",
+   "url": "https://oec.world/api/olap-proxy/data.jsonrecords?cube=trade_i_baci_a_92&measures=Trade+Value&HS4=209613&drilldowns=Exporter+Country&Importer+Country=astur&Year=2024",
+   "yayin": null,
+   "erisim": "2026-12-17"
+  },
+  "oec-ihracat": {
+   "ad": "OEC (BACI veri seti, HS6 1992): Türkiye'nin çakmak ihracatı, yıllara göre",
+   "kisa": "OEC, ihracat",
+   "url": "https://oec.world/api/olap-proxy/data.jsonrecords?cube=trade_i_baci_a_92&measures=Trade+Value&HS4=209613&drilldowns=Year&Exporter+Country=astur",
+   "yayin": null,
+   "erisim": "2026-12-17"
+  },
+  "pr-djeep-2022": {
+   "ad": "PR Newswire, Djeep basın bülteni: Djeep Lighters Set To Begin Major US Expansion Effort (11 Temmuz 2022)",
+   "kisa": "Djeep bülteni, 2022",
+   "url": "https://www.prnewswire.com/news-releases/djeep-lighters-set-to-begin-major-us-expansion-effort-301584035.html",
+   "yayin": "2022-07-11",
+   "erisim": "2026-12-17"
   }
  },
  "turAlanlari": [
@@ -233,7 +275,19 @@
    "ruzgar": null,
    "dolum": null,
    "bakim": null,
-   "arti": null,
+   "arti": {
+    "metin": "Pil ya da dış elektrik bağlantısı gerekmez: düğmeye basınca yaylı küçük bir çekiç kristale vurur ve kıvılcım çıkar.",
+    "kaynak": [
+     {
+      "id": "w-piezo",
+      "alinti": "No external electric connection is required"
+     },
+     {
+      "id": "w-piezo",
+      "alinti": "It consists of a small, spring-loaded hammer which, when a button is pressed, hits a crystal of PZT."
+     }
+    ]
+   },
    "eksi": {
     "metin": "Bir sektör haberine göre elektronik çakmaklar ortalama 5 bin kez çakılabilir; taşlılarda bu sayı 15 bine kadar çıkar.",
     "kaynak": [
@@ -279,7 +333,15 @@
    },
    "dolum": null,
    "bakim": null,
-   "arti": null,
+   "arti": {
+    "metin": "Alevi yoğun olduğu için puroyu hızlı ve eşit yakar.",
+    "kaynak": [
+     {
+      "id": "w-torch",
+      "alinti": "Pocket butane torches are commonly used as lighters for cigars, capitalizing on the intensity of the flame to light quickly and evenly the large, relatively damp, burning surface of a cigar."
+     }
+    ]
+   },
    "eksi": {
     "metin": "Uçakta \"mavi alevli\" ya da \"puro\" çakmakları yasaktır.",
     "kaynak": [
@@ -458,7 +520,19 @@
      }
     ]
    },
-   "modeller": null,
+   "modeller": {
+    "metin": "Tek kullanımlık cep çakmağı; EZ Reach serisi.",
+    "kaynak": [
+     {
+      "id": "w-bicl",
+      "alinti": "A BiC lighter is a disposable lighter manufactured by Société Bic S.A. since 1973."
+     },
+     {
+      "id": "w-bicl",
+      "alinti": "In 2022, BIC began to advertise its EZ Reach lighters"
+     }
+    ]
+   },
    "doldurulur": {
     "metin": "Hayır, tek kullanımlık.",
     "kaynak": [
@@ -507,7 +581,35 @@
      }
     ]
    },
-   "modeller": null,
+   "modeller": {
+    "metin": "Boyuna göre CP11 (büyük), CP21 (orta), CP12 (cep), CP22 (mikro) ve CJK11 (jet).",
+    "kaynak": [
+     {
+      "id": "w-clipper",
+      "alinti": "The dimensions of the different models of Clipper lighters are as follows:"
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "CP11 - large"
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "CP21 - medium"
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "CP12 - pocket"
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "CP22 - micro"
+     },
+     {
+      "id": "w-clipper",
+      "alinti": "CJK11 - jet"
+     }
+    ]
+   },
    "doldurulur": {
     "metin": "Evet, doldurulabilir bütan çakmak.",
     "kaynak": [
@@ -644,7 +746,15 @@
   },
   {
    "ad": "Colibri",
-   "mense": null,
+   "mense": {
+    "metin": "ABD; şirket 2009'da merkezini Providence'tan New York'a taşıdı.",
+    "kaynak": [
+     {
+      "id": "w-colibri",
+      "alinti": "In February 2009 Colibri changed ownership, and moved their head office from Providence to New York City, USA."
+     }
+    ]
+   },
    "kurulus": {
     "metin": "1928, Julius Lowenthal.",
     "kaynak": [
@@ -655,7 +765,7 @@
     ]
    },
    "modeller": {
-    "metin": "Monopol (1935), Stormgard (1940–1945), Molectric (1967, elektrikli).",
+    "metin": "Monopol (1935), Stormgard (1940–1945), Molectric (1967, elektrikli), Quantum (1987, rüzgâra dayanıklı), Trifecta (2001, üç alevli).",
     "kaynak": [
      {
       "id": "w-colibri",
@@ -664,10 +774,26 @@
      {
       "id": "w-colibri",
       "alinti": "an electric lighter, which they named Molectric in 1967."
+     },
+     {
+      "id": "w-colibri",
+      "alinti": "1987 – Quantum, the first windproof lighter."
+     },
+     {
+      "id": "w-colibri",
+      "alinti": "In 2001 the Vortex and Trifecta lines were introduced, with pyramidal twin-flame and triple flame lighters."
      }
     ]
    },
-   "doldurulur": null,
+   "doldurulur": {
+    "metin": "En az bir modeli gazla doldurulur: 1958'de gaz dolumu görülebilen bir çakmak üretti. Bugünkü modeller doğrulanamadı.",
+    "kaynak": [
+     {
+      "id": "w-colibri",
+      "alinti": "Colibri produced a lighter with a visible multiple gas refill and a hydraulic auto-flint system in 1958"
+     }
+    ]
+   },
    "yakit": null,
    "fiyat": null
   },
@@ -691,9 +817,33 @@
      }
     ]
    },
-   "modeller": null,
+   "modeller": {
+    "metin": "Le Sultan ve kapaklı bir model (1935–1941); 1941'de ilk seri üretilen çakmak; Jeroboam (1945).",
+    "kaynak": [
+     {
+      "id": "w-dupont",
+      "alinti": "Between the period of 1935-1941 the French brand produced two models: Le Sultan and a closed lid lighter."
+     },
+     {
+      "id": "w-dupont",
+      "alinti": "The company's first serially-produced lighter was created in 1941"
+     },
+     {
+      "id": "w-dupont",
+      "alinti": "the Jeroboam lighter (1945)"
+     }
+    ]
+   },
    "doldurulur": null,
-   "yakit": null,
+   "yakit": {
+    "metin": "1941'de benzinli bir çakmak tasarımının patentine başvurdu. Bugünkü modellerin yakıtı doğrulanamadı.",
+    "kaynak": [
+     {
+      "id": "w-dupont",
+      "alinti": "6 January 1941 at 9.25 am, S.T. Dupont applied for a patent on a petrol lighter design."
+     }
+    ]
+   },
    "fiyat": null
   },
   {
@@ -707,7 +857,23 @@
      }
     ]
    },
-   "kurulus": null,
+   "kurulus": {
+    "metin": "Alfred Dunhill 1893'te babasının işini devraldı; tütüncü dükkânını 1907'de açtı. Unique çakmak 1926'da çıktı.",
+    "kaynak": [
+     {
+      "id": "w-dunhill",
+      "alinti": "In 1893, Dunhill inherited his father's business"
+     },
+     {
+      "id": "w-dunhill",
+      "alinti": "In 1907 he opened a small tobacconist's shop on Duke Street in the St James's area."
+     },
+     {
+      "id": "w-dunhill",
+      "alinti": "In 1926 the company launched the Unique lighter"
+     }
+    ]
+   },
    "modeller": {
     "metin": "Unique (1926): tek elle çalıştırılabilen ilk çakmak.",
     "kaynak": [
@@ -742,7 +908,7 @@
     ]
    },
    "modeller": {
-    "metin": "Banjo (1926): tek basışla yakıp söndürür. ABD, Kanada ve Meksika'da marka bugün Zippo'nun; Ronsonol yakıtı da üretilir.",
+    "metin": "Banjo (1926): tek basışla yakıp söndürür. ABD, Kanada ve Meksika'da marka bugün Zippo'nun; Ronsonol yakıtı da üretilir. Whirlwind (1941): fitili rüzgâra karşı koruyan sürgülü kalkan. Cadet (1959).",
     "kaynak": [
      {
       "id": "w-ronson",
@@ -751,11 +917,31 @@
      {
       "id": "w-ronson",
       "alinti": "Zippo Manufacturing Company currently owns the related brands in the United States, Canada, and Mexico, and continues to produce Ronson lighters and Ronsonol fuel."
+     },
+     {
+      "id": "w-ronson",
+      "alinti": "First appearing in 1941, this variant was slightly larger than the \"Standard\" variant at the time, and featured a windproof shield that could be slid up around the lighter's wick to offer extra protection in windy environments."
+     },
+     {
+      "id": "w-ronson",
+      "alinti": "This silver colored and durable square lighter was brought out to the public in 1959."
      }
     ]
    },
    "doldurulur": null,
-   "yakit": null,
+   "yakit": {
+    "metin": "Markanın Ronsonol adlı çakmak yakıtı var; 1967'de Fransa'da bir bütan çakmak fabrikası vardı.",
+    "kaynak": [
+     {
+      "id": "w-ronson",
+      "alinti": "continues to produce Ronson lighters and Ronsonol fuel."
+     },
+     {
+      "id": "w-ronson",
+      "alinti": "In 1967, a butane lighter factory existed in France in Bellegarde-sur-Valserine."
+     }
+    ]
+   },
    "fiyat": null
   },
   {
@@ -769,8 +955,28 @@
   },
   {
    "ad": "Djeep",
-   "mense": null,
-   "kurulus": null,
+   "mense": {
+    "metin": "2020'den beri Fransız BIC şirketinin markası.",
+    "kaynak": [
+     {
+      "id": "pr-djeep-2022",
+      "alinti": "the BIC Corporation, which acquired the Djeep brand in 2020"
+     },
+     {
+      "id": "w-bic",
+      "alinti": "is a French manufacturing corporation based in Clichy, Hauts-de-Seine."
+     }
+    ]
+   },
+   "kurulus": {
+    "metin": "1973; dikdörtgen, patentli gaz haznesiyle bilinir.",
+    "kaynak": [
+     {
+      "id": "pr-djeep-2022",
+      "alinti": "Since 1973, Djeep lighters have been unique in both form and function with their signature patented rectangular tank"
+     }
+    ]
+   },
    "modeller": null,
    "doldurulur": null,
    "yakit": null,
@@ -866,9 +1072,70 @@
        "alinti": "Türkiye’de çakmak satışlarının yüzde 90’ı kuruyemişçi, bakkal, market gibi satış noktalarda, sigarayla birlikte gerçekleşiyor."
       }
      ]
+    }
+   ]
+  },
+  {
+   "baslik": "Dış ticaret verisine göre",
+   "maddeler": [
+    {
+     "metin": "Türkiye 2024'te yaklaşık 34,9 milyon dolarlık çakmak ve çakmak parçası ithal etti: yaklaşık 5,6 milyon doları doldurulamayan, 9 milyon doları doldurulabilir gazlı cep çakmağı, 7 milyon doları parça, kalanı diğer çakmaklar. Bu veri dolar cinsindendir, adet göstermez.",
+     "kaynak": [
+      {
+       "id": "oec-ithalat-2024",
+       "alinti": "{\"HS6 ID\":20961310,\"HS6\":\"Pocket lighters, gas-fuelled, non-refillable\",\"Trade Value\":5639008}"
+      },
+      {
+       "id": "oec-ithalat-2024",
+       "alinti": "{\"HS6 ID\":20961320,\"HS6\":\"Pocket lighters, gas-fuelled, refillable\",\"Trade Value\":8996226}"
+      },
+      {
+       "id": "oec-ithalat-2024",
+       "alinti": "{\"HS6 ID\":20961380,\"HS6\":\"Lighters, nes\",\"Trade Value\":13264653}"
+      },
+      {
+       "id": "oec-ithalat-2024",
+       "alinti": "{\"HS6 ID\":20961390,\"HS6\":\"Parts of lighters\",\"Trade Value\":6978419}"
+      }
+     ],
+     "turetilen": {
+      "2024": "Sorgudaki yıl (Year=2024).",
+      "34": "Dört satırın toplamı 34.878.306 dolar; yaklaşık 34,9 milyon.",
+      "9": "34.878.306 ≈ 34,9 milyon; 8.996.226 ≈ 9 milyon.",
+      "5": "5.639.008 ≈ 5,6 milyon.",
+      "6": "5.639.008 ≈ 5,6 milyon.",
+      "7": "6.978.419 ≈ 7 milyon."
+     }
     },
     {
-     "metin": "Doğrulanamadı: Türkiye çakmak pazarına dair güncel bir kaynak bulunamadı. KKK, Blogger, King, Joy, Blue, Seal ve Match markalarının menşe, kuruluş, model ve yakıt bilgileri de doğrulanamadı.",
+     "metin": "2024 ithalatının yaklaşık 15,9 milyon doları Çin'den geldi.",
+     "kaynak": [
+      {
+       "id": "oec-ithalat-ulke-2024",
+       "alinti": "{\"Exporter Country ID\":\"aschn\",\"Exporter Country\":\"China\",\"Trade Value\":15948460}"
+      }
+     ],
+     "turetilen": {
+      "2024": "Sorgudaki yıl (Year=2024).",
+      "15": "15.948.460 ≈ 15,9 milyon.",
+      "9": "15.948.460 ≈ 15,9 milyon."
+     }
+    },
+    {
+     "metin": "Türkiye 2024'te yaklaşık 9,4 milyon dolarlık çakmak ve çakmak parçası ihraç etti.",
+     "kaynak": [
+      {
+       "id": "oec-ihracat",
+       "alinti": "{\"Year\":2024,\"Trade Value\":9384216}"
+      }
+     ],
+     "turetilen": {
+      "9": "9.384.216 ≈ 9,4 milyon.",
+      "4": "9.384.216 ≈ 9,4 milyon."
+     }
+    },
+    {
+     "metin": "Doğrulanamadı: Gazete yazısından sonraki yıllar için satış adedi ve marka bilgisi bulunamadı. KKK, Blogger, King, Joy, Blue, Seal ve Match markalarının menşe, kuruluş, model ve yakıt bilgileri de doğrulanamadı.",
      "kaynak": [],
      "dogrulanamadi": true
     }
