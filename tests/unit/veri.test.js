@@ -192,10 +192,11 @@ test("cakmaklar.json: türler, markalar, güvenlik; fiyat yok", () => {
   }
   const basliklar = d.guvenlik.map((g) => g.baslik).join(" | ");
   assert.match(basliklar, /Uçakta/);
-  // Türkiye pazarı: tarihli kaynaktan; marka sıralaması (pazar payı) yok
+  // Türkiye pazarı: tarihli kaynaklardan (gazete yazısı ve dış ticaret verisi); marka sıralaması (pazar payı) yok
   const pazar = d.pazar.flatMap((g) => g.maddeler);
   assert.ok(pazar.length >= 5);
-  assert.ok(pazar.filter((m) => m.kaynak.length).every((m) => m.kaynak.every((x) => x.id === "hurriyet-2007")));
+  assert.ok(d.pazar[0].maddeler.filter((m) => m.kaynak.length).every((m) => m.kaynak.every((x) => x.id === "hurriyet-2007")));
+  assert.ok(pazar.filter((m) => m.kaynak.length).every((m) => m.kaynak.every((x) => x.id === "hurriyet-2007" || x.id.startsWith("oec-"))));
   assert.equal(d.kaynaklar["hurriyet-2007"].yayin, "2007-06-03");
   for (const m of pazar) assert.doesNotMatch(m.metin, /en büyük|lider|pazar payı|payla/i, "marka sıralaması: " + m.metin);
   assert.ok(pazar.some((m) => m.dogrulanamadi), "güncel pazar verisi için 'Doğrulanamadı' maddesi olmalı");
