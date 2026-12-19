@@ -8,14 +8,23 @@ Adres: https://ataberktargantr-maker.github.io/sigara-sayaci/
 ## Neler var
 
 - **Sayaç:** markalar (Ağır/Orta/Hafif/Ultra hafif), günlük limit, kalan hak, uyarılar, geri alma.
-- **Harcama:** markaya paket fiyatı ve adet yazılırsa bugün, bu hafta ve bu ay ne harcandığı;
-  limit altında kalınan günlerde cepte kalan para. Her kayıt o anki fiyatı saklar.
+- **Kayıtları düzelt:** unutulan sigarayı saatiyle ekleme, kaydın saatini düzeltme, önceki günlerin kaydını
+  silme (sayaçta "Bugün" kartının altında ve Ayarlar → Kayıt'ta).
+- **Harcama:** markaya paket fiyatı ve adet yazılırsa sayaçta bugünün tutarı; İstatistik'te bugün, bu hafta,
+  bu ay ve tüm zamanlar, limit altında kalınan günlerde cepte kalan para. Her kayıt o anki fiyatı saklar;
+  fiyat girilmeden önce eklenen kayıtlara, fiyat ilk kez yazılınca ya da değişince o ana kadarki fiyat yazılır,
+  böylece fiyat değişse de geçmiş ayların harcaması değişmez.
 - **Aralık hedefi:** iki sigara arasında en az süre; erken basınca "Hedefe 18 dk var" diye sorar.
 - **Kademeli azaltma planı:** başlangıç ve hedef limit, "her N haftada 1 azalsın". Plan kurulduğu andaki
   markaya bağlanır; diğer markalar aynı oranla ölçeklenir. Ana ekranda "Bu hafta: 9".
-- **Neden içtin?** Her kayıttan sonra isteğe bağlı tek dokunuşluk etiket (kahve, stres…).
-- **İstek geldi, içmedim:** direnilen istekleri sayar.
-- **İstatistik:** limit içinde seri, haftalık ve aylık ortalama, saatlere göre dağılım, en sık nedenler.
+  **Hedef: bırakmak** seçilirse limit 0'a iner; son adımın günü bırakma günüdür, o günden sonra her sigara limiti aşar.
+  Plan açıkken marka formu, limitin plandan geldiğini yazar. Planın bağlı olduğu marka silinirse plan formu bunu söyler;
+  kaydedince plan seçili markaya bağlanır.
+- **Neden içtin?** Her kayıttan sonra isteğe bağlı tek dokunuşluk etiket (kahve, stres…). Soru açıkken
+  bildirimler ekranın üstünde çıkar, sorunun üstüne binmez.
+- **İstek geldi, içmedim:** direnilen istekleri sayar; aynı etiketlerle "İsteği ne getirdi?" diye sorar.
+- **İstatistik:** limit içinde seri, harcama, haftalık ve aylık ortalama, saatlere göre dağılım, en sık nedenler,
+  direnilen anlar.
 - **Destek:** son sigaradan bu yana geçen süreye göre sağlık zaman çizelgesi, ALO 171 ve sigara bırakma
   poliklinikleri, yoksunluk belirtileri. Her bilgi kaynaklıdır (bkz. "Bilgi kaynakları").
 - **Rehber:** tarafsız bilgi sayfaları; arama ve filtre var.
@@ -26,7 +35,9 @@ Adres: https://ataberktargantr-maker.github.io/sigara-sayaci/
     ısıtılmış tütün ve e-sigara karşılaştırması.
   - *Çakmaklar:* türler, markalar, Türkiye pazarı (2007 tarihli gazete yazısı ve 2024 dış ticaret verisi), çocuk kilidi standartları, uçakta taşıma,
     gaz doldurma.
-- **Yedek:** JSON yedek (geri yüklenir) ve Excel için CSV.
+- **Yedek:** JSON yedek (geri yüklenir) ve Excel için CSV. Son yedekten (hiç yoksa ilk kayıttan) 30 gün geçince
+  sayaçta küçük bir hatırlatma çıkar (kapatılırsa bir hafta gizlenir) ve Ayarlar'ın Yedek bölümünde not durur.
+- **Yeni gün başlangıcı** (Ayarlar → Genel) değişince kayıtların günü yeni saate göre yeniden hesaplanır.
 
 ## Bildirimler hakkında
 
@@ -94,9 +105,11 @@ Eski sürümün verileri başka bir adreste durduğu için kendiliğinden gelmez
 Destek sayfasındaki bilgiler `data/saglik.json` ve `data/destek.json`, Rehber'deki bilgiler `data/sigaralar.json`,
 `data/zararli.json` ve `data/cakmaklar.json` dosyalarındadır. Her maddede kaynağın
 özgün cümlesi (`alinti`), kaynak bağlantısı, yayın ve erişim tarihi bulunur; dosyalarda `guncelleme` tarihi vardır.
-Kaynağı bulunamayan bilgi (ör. Destek'te 8 saat ve 48 saat; Rehber'de sigara çeşitlerinin katran, nikotin,
-karbon monoksit değerleri ve fiyatlar) "Doğrulanamadı" olarak gösterilir; başka ülkedeki bir değer Türkiye'deki
-çeşidin değeriymiş gibi yazılmaz. `tests/unit/veri.test.js`, metinlerdeki her sayının kaynak alıntısında
+Kaynağı bulunamayan bilgi "Doğrulanamadı" olarak gösterilir; başka ülkedeki bir değer Türkiye'deki
+çeşidin değeriymiş gibi yazılmaz. Hiçbir kayıtta dolu olmayan alanlar ise yer kaplamasın diye satır olarak
+gösterilmez, tek bir notta anılır: Destek'te 8 saat ve 48 saat, Rehber'de sigara çeşitlerinin renk, uzunluk,
+filtre, kapsül, harman, fiyat, katran, nikotin ve karbon monoksit değerleri ile kaynağı bulunamayan marka sahibi
+ve menşe. `tests/unit/veri.test.js`, metinlerdeki her sayının kaynak alıntısında
 geçtiğini (ya da hesabının yazılı olduğunu) denetler. Rehber kaynaklarının tam listesi uygulamada, her sayfanın
 sonundaki "Kaynaklar" bölümündedir.
 
@@ -131,8 +144,9 @@ js/app.js                başlatma, sayfa geçişleri, tema, güncelleme bildiri
 js/durum.js              bellekteki durum ve veri işlemleri
 js/store.js              IndexedDB / localStorage, veri şeması yükseltmeleri
 js/guncelleme.js         "Yeni sürüm hazır" akışı
-js/core/                 saf hesaplar (limit, plan, para, istatistik, yedek, CSV); birim testleri bunları çağırır
-js/ui/                   sayfalar
+js/core/                 saf hesaplar (limit ve tarih, plan, para, istatistik, yedek, CSV, arama); birim testleri bunları çağırır
+js/core/anahtarlar.js    localStorage anahtarlarının tek listesi (index.html'deki ilk boyama betiği de aynılarını kullanır)
+js/ui/                   sayfalar; ui/gecmis.js "Kayıtları düzelt" penceresi
 data/                    Destek ve Rehber sayfalarının kaynaklı bilgileri (JSON)
 fonts/                   Sofia Sans Extra Condensed ve Instrument Sans (SIL OFL 1.1)
 icons/                   192 ve 512 px ikonlar (normal ve maskable), iPhone ikonu, kısayol ikonları
@@ -145,8 +159,12 @@ tools/ikonlar.cjs        ikonları üretir (ardından tools/png_kucult.py ile k�
 Komutlar:
 
 ```bash
-npm test
+npm test            # birim testleri
+npm run test:e2e    # uçtan uca denetim (Playwright ve Chromium gerekir)
 ```
+
+GitHub Actions her değişiklikte ikisini de çalıştırır; uçtan uca testin ekran görüntüleri çalışmanın
+"e2e-ekran-goruntuleri" çıktısından indirilebilir. Yayın ancak ikisi de geçerse yapılır.
 
 ```bash
 npm run test:e2e

@@ -6,8 +6,9 @@
 // Örnek: Ağır 8 ile kurulan plan 7'ye inince oran 7/8 olur; Hafif 12 → 10,5 → 11.
 // Seçili marka sonradan değişse de oran plan markasına göre hesaplanır.
 // Haftalar planın başladığı günden sayılır (takvim haftası değil).
+// Hedef 0 ise plan bırakmayla biter: hedefe ulaşılan gün "bırakma günü"dür, o günden sonra limit 0'dır.
 
-import { gunFarki, anahtarTarih, tarihAnahtari } from "./limit.js";
+import { gunFarki, gunEkle } from "./limit.js";
 
 const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -16,12 +17,12 @@ function tam(v, min, max) {
   return isNaN(v) ? null : Math.max(min, Math.min(max, v));
 }
 
-/** Kayıtlı veriyi geçerli plana çevirir; plan yoksa ya da bozuksa null. */
+/** Kayıtlı veriyi geçerli plana çevirir; plan yoksa ya da bozuksa null. Hedef 0 = bırakmak. */
 export function planDuzenle(p) {
   if (!p || typeof p !== "object") return null;
-  const baslangic = tam(p.baslangic, 2, 60);
+  const baslangic = tam(p.baslangic, 1, 60);
   if (baslangic == null || typeof p.gun !== "string" || !GUN_RE.test(p.gun)) return null;
-  const hedef = tam(p.hedef, 1, baslangic - 1);
+  const hedef = tam(p.hedef, 0, baslangic - 1);
   return {
     baslangic,
     hedef: hedef == null ? baslangic - 1 : hedef,
@@ -40,12 +41,6 @@ export function planHaftasi(plan, gun) {
 export function planLimiti(plan, gun) {
   const adim = Math.floor(planHaftasi(plan, gun) / plan.hafta);
   return Math.max(plan.hedef, plan.baslangic - adim);
-}
-
-function gunEkle(gun, n) {
-  const d = anahtarTarih(gun);
-  d.setDate(d.getDate() + n);
-  return tarihAnahtari(d);
 }
 
 /** Bir sonraki azalma: {gun, limit}; hedefe ulaşıldıysa null. */
@@ -81,7 +76,7 @@ export function markaLimiti(cfg, marka, gun) {
   const plan = cfg.plan;
   if (!plan) return marka.limit;
   const pl = planLimiti(plan, gun);
-  if (marka.id === plan.marka) return pl;
+  if (marka.id === plan.marka || pl === 0) return pl;
   const bagli = cfg.brands.find((b) => b.id === plan.marka);
   const taban = bagli ? bagli.limit : plan.baslangic;   // plan markası silindiyse başlangıç limitine göre
   return Math.max(1, Math.round(marka.limit * pl / taban));

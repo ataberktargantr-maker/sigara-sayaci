@@ -1,14 +1,15 @@
 // "Telefona kur" yardımı: Android'de tarayıcının kurulum olayını yakalar, iPhone'da adımları öne çıkarır.
 
 import { $, toast } from "./ortak.js";
+import { ANAHTAR, lsOku, lsYaz } from "../core/anahtarlar.js";
 
-const BANT_ANAHTAR = "sigara-sayaci-kur-bandi";
 let kurulumOlayi = null;
 
 export function kuruluMu() {
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
 }
 
+/** "ios" (iPhone, iPad), "android" ya da "diger". */
 export function platform() {
   const ua = navigator.userAgent || "";
   if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
@@ -17,7 +18,7 @@ export function platform() {
 }
 
 function bantKapaliMi() {
-  try { return localStorage.getItem(BANT_ANAHTAR) === "kapali"; } catch (e) { return false; }
+  return lsOku(ANAHTAR.KUR_BANDI) === "kapali";
 }
 
 function ciz() {
@@ -64,7 +65,7 @@ export function kurulumKur() {
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-kur-simdi]")) { simdiKur(); return; }
     if (ev.target.closest("[data-kur-bant-kapat]")) {
-      try { localStorage.setItem(BANT_ANAHTAR, "kapali"); } catch (e) {}
+      lsYaz(ANAHTAR.KUR_BANDI, "kapali");
       ciz();
     }
   });

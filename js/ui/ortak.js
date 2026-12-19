@@ -1,6 +1,6 @@
-// Arayüzde ortak yardımcılar: seçici, kaçış, saat biçimi, bildirim (toast), pencere (modal), ses.
+// Arayüzde ortak yardımcılar: seçici, kaçış, saat, tarih ve süre biçimi, bildirim (toast), pencere (modal), ses.
 
-import { pad } from "../core/limit.js";
+import { pad, tarihNoktali } from "../core/limit.js";
 
 export function $(s, kok = document) { return kok.querySelector(s); }
 
@@ -10,14 +10,23 @@ export function esc(s) {
 
 export function hhmm(ts) { const d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
 
-export function gecen(ms) {
-  const m = Math.floor(ms / 60000);
-  if (m < 1) return null;
-  if (m < 60) return m + " dk";
-  const h = Math.floor(m / 60);
-  if (h < 24) return h + " sa " + (m % 60) + " dk";
-  return Math.floor(h / 24) + " gün";
+/**
+ * Süreyi okunur yazar: 45 dk, 3 sa 20 dk, 5 gün, 4 ay, 2 yıl.
+ * yukari: dakikayı yukarı yuvarlar (kalan süre için: 61 sn → "2 dk"); yoksa aşağı (geçen süre için).
+ */
+export function sure(ms, yukari) {
+  const dk = Math.max(0, yukari ? Math.ceil(ms / 60000) : Math.floor(ms / 60000));
+  if (dk < 60) return dk + " dk";
+  const sa = Math.floor(dk / 60);
+  if (sa < 48) return sa + " sa" + (dk % 60 ? " " + (dk % 60) + " dk" : "");
+  const gun = Math.floor(sa / 24);
+  if (gun < 60) return gun + " gün";
+  if (gun < 730) return Math.floor(gun / 30) + " ay";
+  return Math.floor(gun / 365) + " yıl";
 }
+
+/** Gün anahtarından tarih: "2026-12-10" → "10.12.2026". */
+export const tarih = tarihNoktali;
 
 export const nf1 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 const tl0 = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -34,9 +43,11 @@ export const GUN_KISA = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
 // ---------- toast ----------
 let toastZaman = null;
-export function toast(msg, ton, eylem) {
+/** Bildirim. ust: ekranın üstünde göster (alttaki "Neden içtin?" sorusunu örtmesin). */
+export function toast(msg, ton, eylem, ust) {
   const el = $("#toast"), btn = $("#toast-act");
   el.dataset.tone = ton || "info";
+  el.classList.toggle("ust", !!ust);
   $("#toast-msg").textContent = msg;
   if (eylem) {
     btn.hidden = false; btn.textContent = eylem.label;
@@ -46,6 +57,14 @@ export function toast(msg, ton, eylem) {
   requestAnimationFrame(() => el.classList.add("show"));
   clearTimeout(toastZaman);
   toastZaman = setTimeout(toastGizle, eylem ? 6500 : 3800);
+}
+/** Sayfa değişince: başka sayfanın bildirimi (ör. sayaçtaki "Geri al") yeni sayfada kalmasın. */
+export function toastHemenGizle() {
+  const el = $("#toast");
+  el.classList.remove("show");
+  clearTimeout(toastZaman);
+  el.hidden = true;
+  $("#toast-act").onclick = null;
 }
 export function toastGizle() {
   const el = $("#toast");

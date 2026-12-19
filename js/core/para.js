@@ -1,7 +1,7 @@
 // Para hesapları: paket fiyatından sigara başı tutar, bugün/hafta/ay harcaması ve
 // limit altında kalınan günlerde biriken para. Saf modül: DOM'a ve depoya dokunmaz.
 
-import { EPS, anahtarTarih, tarihAnahtari, gunLimiti } from "./limit.js";
+import { EPS, gunLimiti, haftaBasi, ayBasi, kayitLimiti, hakPayi } from "./limit.js";
 
 /**
  * Kullanıcının yazdığı fiyatı sayıya çevirir. "105", "105,50", "1.250,50", "1250.50", "₺ 105" kabul edilir.
@@ -35,7 +35,8 @@ export function sigaraBasi(marka) {
 
 /**
  * Bir kaydın tutarı. Kayıt, içildiği andaki fiyatı (f) taşır; fiyat sonradan değişse de eski kayıt değişmez.
- * Fiyat girilmeden önce eklenmiş kayıtlar için markanın şimdiki fiyatı kullanılır.
+ * Fiyatı olmayan eski kayıtlar için markanın şimdiki fiyatı kullanılır. Bu kayıtlara, markanın fiyatı ilk kez
+ * yazılınca ya da değişince fiyat damgalanır (bkz. fiyatDamgasi); sonraki değişiklikler onları etkilemez.
  */
 export function kayitTutari(e, markalar) {
   if (e && typeof e.f === "number" && e.f >= 0) return e.f;
@@ -43,27 +44,37 @@ export function kayitTutari(e, markalar) {
   return sigaraBasi(m);
 }
 
-/** O günün haftasının pazartesisi. */
-export function haftaBasi(gun) {
-  const d = anahtarTarih(gun);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  return tarihAnahtari(d);
-}
-
-export function ayBasi(gun) { return gun.slice(0, 8) + "01"; }
 
 /**
- * Bugün, bu hafta (pazartesiden beri) ve bu ay harcanan para.
- * fiyatsiz: bu ay fiyatı bilinmediği için hesaba katılamayan sigara sayısı.
+ * Markanın fiyatı değişirken (ya da marka silinirken) o markanın fiyatsız kayıtlarına basılacak fiyat.
+ * Bu kayıtlar o ana kadar markanın eski fiyatıyla gösterildi; eski fiyat yoksa (fiyat ilk kez yazılıyor)
+ * yeni fiyat kullanılır. Değişen kayıtların yeni hâlini döndürür.
+ *   eski, yeni: {id, fiyat, adet} (yeni null: marka siliniyor)
+ */
+export function fiyatDamgasi(kayitlar, eski, yeni) {
+  const eskiF = sigaraBasi(eski), yeniF = yeni ? sigaraBasi(yeni) : null;
+  if (yeni && eskiF === yeniF) return [];
+  const f = eskiF != null ? eskiF : yeniF;
+  if (f == null) return [];
+  const out = [];
+  for (const e of kayitlar) {
+    if (e.b === eski.id && !(typeof e.f === "number" && e.f >= 0)) out.push(Object.assign({}, e, { f }));
+  }
+  return out;
+}
+
+/**
+ * Bugün, bu hafta (pazartesiden beri), bu ay ve tüm zamanlarda harcanan para.
+ * fiyatsiz: bu ay fiyatı bilinmediği için hesaba katılamayan sigara sayısı; fiyatsizToplam: tüm zamanlarda.
  */
 export function harcama(kayitlar, markalar, bugun) {
   const hb = haftaBasi(bugun), ab = ayBasi(bugun);
-  const alt = hb < ab ? hb : ab;
-  const out = { bugun: 0, hafta: 0, ay: 0, fiyatsiz: 0 };
+  const out = { bugun: 0, hafta: 0, ay: 0, toplam: 0, fiyatsiz: 0, fiyatsizToplam: 0 };
   for (const e of kayitlar) {
-    if (e.gun < alt || e.gun > bugun) continue;
+    if (e.gun > bugun) continue;
     const f = kayitTutari(e, markalar);
-    if (f == null) { if (e.gun >= ab) out.fiyatsiz++; continue; }
+    if (f == null) { out.fiyatsizToplam++; if (e.gun >= ab) out.fiyatsiz++; continue; }
+    out.toplam += f;
     if (e.gun === bugun) out.bugun += f;
     if (e.gun >= hb) out.hafta += f;
     if (e.gun >= ab) out.ay += f;
@@ -90,7 +101,7 @@ export function birikim({ gunler, istekGunleri, bugun, limitGun, markalar, varsa
     const L = limitGun(gun);
     let used = 0, fToplam = 0, fSay = 0;
     for (const e of es) {
-      used += 1 / Math.max(1, e.l || L);
+      used += hakPayi(kayitLimiti(e, L));
       const f = kayitTutari(e, markalar);
       if (f != null) { fToplam += f; fSay++; }
     }
@@ -98,6 +109,7 @@ export function birikim({ gunler, istekGunleri, bugun, limitGun, markalar, varsa
     const fiyat = fSay ? fToplam / fSay : varsayilanFiyat;
     if (!(fiyat > 0)) continue;
     const tl = (1 - used) * gunLimiti(es, L) * fiyat;
+    if (!(tl > 0)) continue;     // limiti 0 olan gün (bırakma): içilmeyen hak yok
     out.toplam += tl;
     out.gun++;
     if (gun >= ab) out.buAy += tl;

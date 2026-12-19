@@ -1,6 +1,6 @@
 // Uygulamanın bellekteki durumu ve veri işlemleri. Arayüz modülleri buradan okur ve yazar.
 
-import { gunAnahtari, kullanim, aralikKalan } from "./core/limit.js";
+import { gunAnahtari, kullanim, aralikKalan, gunleriYenile } from "./core/limit.js";
 import { ayarlariDuzenle, etkinMarka } from "./core/ayarlar.js";
 import { birlestir } from "./core/yedek.js";
 import { markaLimiti } from "./core/plan.js";
@@ -82,7 +82,7 @@ export function kayitEkle(e) {
   depo.kayitYaz(e);
 }
 
-/** "İstek geldi, içmedim" kayıtları: {id, t, gun} */
+/** "İstek geldi, içmedim" kayıtları: {id, t, gun, g?} */
 export function istekEkle(e) {
   if (!D.cfgKayitli) ayarKaydet();
   D.istekler.push(e);
@@ -92,6 +92,14 @@ export function istekEkle(e) {
 export function istekKaldir(id) {
   D.istekler = D.istekler.filter((e) => e.id !== id);
   depo.istekSil(id);
+}
+/** "İçmedim" kaydının bir alanını değiştirir (örn. etiket). */
+export function istekGuncelle(id, degisiklik) {
+  const e = D.istekler.find((x) => x.id === id);
+  if (!e) return null;
+  Object.assign(e, degisiklik);
+  depo.istekYaz(e);
+  return e;
 }
 export function istekSayisi(gun) {
   let n = 0;
@@ -109,6 +117,44 @@ export function kayitGuncelle(id, degisiklik) {
   return e;
 }
 
+/** Birden çok kaydı yerine yazar (gün ya da fiyat düzeltmesi). Kayıtlar tam hâliyle verilir. */
+export function kayitlariYaz(liste) {
+  if (!liste.length) return;
+  const yeni = new Map(liste.map((e) => [e.id, e]));
+  D.kayitlar = D.kayitlar.map((e) => yeni.get(e.id) || e);
+  dizinle();
+  depo.topluYaz({ kayitlar: liste }, false);
+}
+
+/** Kaydın saatini (ve gerekirse gününü) değiştirir. */
+export function kayitTasi(id, t) {
+  const e = D.kayitlar.find((x) => x.id === id);
+  if (!e) return null;
+  const yeni = Object.assign({}, e, { t, gun: gunOf(t) });
+  kayitlariYaz([yeni]);
+  return yeni;
+}
+
+/**
+ * Gün başlangıcı değişti: kayıtların ve "içmedim" kayıtlarının günü yeni saate göre yeniden hesaplanır.
+ * Yoksa gece yarısından sonra girilen bir kayıt bir anda "yarın"a düşmüş gibi görünürdü.
+ */
+function gunleriYenidenHesapla() {
+  const k = gunleriYenile(D.kayitlar, D.cfg.dayStart);
+  const i = gunleriYenile(D.istekler, D.cfg.dayStart);
+  if (k.length) {
+    const yeni = new Map(k.map((e) => [e.id, e]));
+    D.kayitlar = D.kayitlar.map((e) => yeni.get(e.id) || e);
+    dizinle();
+  }
+  if (i.length) {
+    const yeni = new Map(i.map((e) => [e.id, e]));
+    D.istekler = D.istekler.map((e) => yeni.get(e.id) || e);
+  }
+  if (k.length || i.length) depo.topluYaz({ kayitlar: k, istekler: i }, false);
+  return k.length + i.length;
+}
+
 export function kayitKaldir(id) {
   D.kayitlar = D.kayitlar.filter((e) => e.id !== id);
   dizinle();
@@ -116,9 +162,11 @@ export function kayitKaldir(id) {
 }
 
 export function ayarGuncelle(fn) {
+  const eskiGun = D.cfg.dayStart;
   fn(D.cfg);
   D.cfg = ayarlariDuzenle(D.cfg);
   ayarKaydet();
+  if (D.cfg.dayStart !== eskiGun) gunleriYenidenHesapla();
   bildir();
 }
 

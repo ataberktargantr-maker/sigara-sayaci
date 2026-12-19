@@ -3,33 +3,18 @@
 
 import { D, sonKayit } from "../durum.js";
 import { veriYukle } from "../veri.js";
-import { $, esc, hhmm } from "./ortak.js";
-import { tarih, atif, alintilar, kaynakSatiri, kaynakListesi } from "./kaynak.js";
+import { $, esc, hhmm, tarih, sure } from "./ortak.js";
+import { atif, alintilar, kaynakSatiri, kaynakListesi } from "./kaynak.js";
 
 let saglik = null;      // data/saglik.json
 let destek = null;      // data/destek.json
 let hata = false;
 
-/** Süreyi okunur yazar: 45 dk, 3 sa 20 dk, 5 gün, 4 ay, 2 yıl. */
-export function sureMetni(ms) {
-  const dk = Math.floor(ms / 60000);
-  if (dk < 60) return Math.max(0, dk) + " dk";
-  const sa = Math.floor(dk / 60);
-  if (sa < 48) return sa + " sa" + (dk % 60 ? " " + (dk % 60) + " dk" : "");
-  const gun = Math.floor(sa / 24);
-  if (gun < 60) return gun + " gün";
-  if (gun < 730) return Math.floor(gun / 30) + " ay";
-  return Math.floor(gun / 365) + " yıl";
-}
-
 function zamanHTML() {
   const k = saglik.kaynaklar;
-  const maddeler = saglik.zaman.map((z) => {
-    if (z.dogrulanamadi) {
-      // Kaynağı olmayan süre: bilgi verilmez, ilerleme de işaretlenmez.
-      return '<li class="zc dogrulanamadi"><div class="zc-ust"><b class="zc-sure">' + esc(z.sure) + "</b></div>" +
-        '<p class="zc-metin"><b>Doğrulanamadı.</b> ' + esc(z.metin.replace(/^Doğrulanamadı\.\s*/, "")) + "</p></li>";
-    }
+  // Kaynağı bulunamayan süreler (8 saat, 48 saat) çizelgede yer kaplamaz; yalnızca alttaki notta adı geçer.
+  const dogrulanamayan = saglik.zaman.filter((z) => z.dogrulanamadi).map((z) => z.sure);
+  const maddeler = saglik.zaman.filter((z) => !z.dogrulanamadi).map((z) => {
     return '<li class="zc" data-dk="' + z.dk + '">' +
       '<div class="zc-ust"><b class="zc-sure">' + esc(z.sure) + '</b><span class="zc-durum"></span></div>' +
       '<p class="zc-metin">' + esc(z.metin) + "</p>" +
@@ -43,7 +28,9 @@ function zamanHTML() {
       '<p class="hint">Süreler sigarayı tamamen bıraktıktan sonrasını anlatır; burada son kaydından bu yana geçen süreye göre işaretlenir. ' +
         "Genel bilgidir, kişiden kişiye değişir ve tıbbi tavsiye yerine geçmez.</p>" +
       '<ol class="zc-liste">' + maddeler + "</ol>" +
-      '<p class="hint">' + esc(saglik.dogrulanamayan_not) + "</p>" +
+      '<p class="hint">' + (dogrulanamayan.length
+        ? esc(dogrulanamayan.join(" ve ")) + " için WHO ve Sağlık Bakanlığı kaynaklarında ayrı bir bilgi bulunamadı; bu yüzden çizelgede yoklar. "
+        : "") + esc(saglik.dogrulanamayan_not) + "</p>" +
     "</section>";
 }
 
@@ -82,13 +69,13 @@ function durumGuncelle() {
   const gecenMs = son ? Date.now() - son.t : null;
   const g = $("#zc-gecen");
   if (!g) return;
-  g.textContent = son ? sureMetni(gecenMs) : "Kayıt yok";
+  g.textContent = son ? sure(gecenMs) : "Kayıt yok";
   $("#zc-son").textContent = son ? "Son kayıt " + tarih(son.gun) + " " + hhmm(son.t) : "Sayaca kayıt girince süre buradan izlenir.";
   document.querySelectorAll(".zc[data-dk]").forEach((li) => {
     const esik = parseInt(li.dataset.dk, 10) * 60000;
     const gecti = son != null && gecenMs >= esik;
     li.classList.toggle("gecti", gecti);
-    li.querySelector(".zc-durum").textContent = son == null ? "" : (gecti ? "✓ Geçti" : sureMetni(esik - gecenMs) + " kaldı");
+    li.querySelector(".zc-durum").textContent = son == null ? "" : (gecti ? "✓ Geçti" : sure(esik - gecenMs) + " kaldı");
   });
 }
 

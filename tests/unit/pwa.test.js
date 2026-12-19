@@ -105,3 +105,21 @@ test("açılış ekranı koyu, ana ekran kısayolları doğru", () => {
   const app = oku("js/app.js");
   assert.match(app, /KISAYOLLAR = \["ekle", "istek"\]/);
 });
+
+test("index.html'in ilk boyama betiği localStorage anahtarlarını js/core/anahtarlar.js ile aynı yazar", async () => {
+  const { ANAHTAR } = await import("../../js/core/anahtarlar.js");
+  const html = oku("index.html");
+  const betik = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const kullanilan = Array.from(betik.matchAll(/localStorage\.getItem\("([^"]+)"\)/g), (m) => m[1]);
+  assert.ok(kullanilan.length >= 4);
+  const bilinen = new Set(Object.values(ANAHTAR));
+  for (const k of kullanilan) assert.ok(bilinen.has(k), "anahtarlar.js'te yok: " + k);
+  for (const ad of ["TEMA", "KUR_BANDI", "ORNEK", "PLAN"]) assert.ok(kullanilan.includes(ANAHTAR[ad]), ad + " ilk boyamada okunmuyor");
+});
+
+test("localStorage anahtarları yalnızca anahtarlar.js'te yazılı", () => {
+  for (const f of dosyalar("js")) {
+    if (f === "js/core/anahtarlar.js") continue;
+    assert.ok(!/localStorage\.(getItem|setItem|removeItem)\(\s*["'`]/.test(oku(f)), f + ": anahtar elle yazılmış; ANAHTAR kullan");
+  }
+});

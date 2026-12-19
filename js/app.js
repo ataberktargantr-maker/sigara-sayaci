@@ -2,12 +2,14 @@
 
 import * as depo from "./store.js";
 import { D, dinle, yukle } from "./durum.js";
-import { $, toast, modalKapat, modal } from "./ui/ortak.js";
+import { $, toast, toastHemenGizle, modalKapat, modal } from "./ui/ortak.js";
+import { ANAHTAR, lsYaz } from "./core/anahtarlar.js";
 import { sayacCiz, sayacKur, bayraklariYaz, kisayolCalistir } from "./ui/sayac.js";
 import { ayarlarCiz, ayarlarKur, kaliciYenile } from "./ui/ayarlar.js";
 import { kurulumKur } from "./ui/kurulum.js";
 import { istatistikCiz, istatistikKur } from "./ui/istatistik.js";
 import { destekCiz, destekKur } from "./ui/destek.js";
+import { gecmisKur } from "./ui/gecmis.js";
 import { rehberCiz, rehberKur, rehberBaslik } from "./ui/rehber.js";
 import { swKaydet } from "./guncelleme.js";
 
@@ -33,7 +35,7 @@ function temaUygula() {
   if (t === "acik") kok.dataset.theme = "light";
   else if (t === "koyu") kok.dataset.theme = "dark";
   else delete kok.dataset.theme;
-  try { localStorage.setItem("sigara-sayaci-tema", t); } catch (e) {}
+  lsYaz(ANAHTAR.TEMA, t);
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     const sistem = m.media && m.media.indexOf("dark") >= 0 ? TEMA_RENK.koyu : TEMA_RENK.acik;
     m.setAttribute("content", t === "sistem" ? sistem : TEMA_RENK[t]);
@@ -76,6 +78,8 @@ function rota() {
   const yeni = SAYFALAR[parca[0]] ? parca[0] : "sayac";
   const yeniAlt = yeni === "rehber" ? (parca[1] || "") : "";
   if (modal.gorunum && sayfa !== null && yeni !== sayfa) modalKapat();
+  // Bildirim ait olduğu sayfada kalır: sayaçtaki "Geri al" Ayarlar'ın üstünü örtmesin.
+  if (sayfa !== null && yeni !== sayfa) toastHemenGizle();
   document.querySelectorAll("[data-sayfa]").forEach((s) => { s.hidden = s.dataset.sayfa !== yeni; });
   const sekme = SAYFALAR[yeni][1];
   document.querySelectorAll(".altmenu a").forEach((a) => {
@@ -89,7 +93,13 @@ function rota() {
   alt = yeniAlt;
   ciz();
   if (yeni === "ayarlar" && D.hazir) kaliciYenile();
-  if (degisti && !ilk) {
+  // #/ayarlar/yedek: yedek hatırlatmasından gelince doğrudan Yedek bölümü açılır.
+  const bolum = yeni === "ayarlar" && parca[1] === "yedek" ? document.getElementById("yedek-bolum") : null;
+  if (bolum) {
+    bolum.scrollIntoView({ block: "start" });
+    const b = bolum.querySelector('[data-act="yedek-json"]');
+    if (b) b.focus({ preventScroll: true });
+  } else if (degisti && !ilk) {
     window.scrollTo(0, 0);
     const bas = document.querySelector('[data-sayfa="' + yeni + '"] h1');
     if (bas) bas.focus({ preventScroll: true });
@@ -121,6 +131,7 @@ async function basla() {
   istatistikKur();
   destekKur();
   rehberKur();
+  gecmisKur();
   dinle(() => { temaUygula(); bayraklariYaz(); ciz(); });
   window.addEventListener("hashchange", rota);
   rota();
