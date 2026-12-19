@@ -69,8 +69,24 @@ test("şema 2 yedeği okunur: sigara başı tutar ve fiyatlar korunur", () => {
   assert.deepEqual(geri.ayarlar, g.ayarlar);
 });
 
+test("şema 3 yedeği okunur: 'içmedim' nedeni ve bırakma günü (limit 0) korunur", () => {
+  const g = yedekCoz(oku("sema-3.json"));
+  assert.equal(g.kaynakSema, 3);
+  assert.deepEqual(g.istekler.map((e) => e.g), ["stres", undefined]);
+  assert.equal(g.kayitlar[1].l, 0);
+  assert.equal(g.ayarlar.plan.hedef, 0);
+  const geri = yedekCoz(JSON.stringify(yedekOlustur(g)));
+  assert.deepEqual(geri.istekler, g.istekler);
+  assert.deepEqual(geri.kayitlar, g.kayitlar);
+});
+
+test("eski şemadaki 'içmedim' kaydına bilinmeyen etiket yazılmaz", () => {
+  const g = yedekCoz(JSON.stringify({ uygulama: "sigara-sayaci", sema: 2, kayitlar: [], istekler: [{ id: "i", t: 1796542200000, gun: "2026-12-06", g: "yok" }] }));
+  assert.equal(g.istekler[0].g, undefined);
+});
+
 test("her şema örneği (fixture) güncel şemaya yükselir", () => {
-  for (const ad of ["sema-0-localstorage.json", "sema-0-artifact.json", "sema-1.json", "sema-2.json"]) {
+  for (const ad of ["sema-0-localstorage.json", "sema-0-artifact.json", "sema-1.json", "sema-2.json", "sema-3.json"]) {
     const g = yedekCoz(oku(ad));
     assert.ok(g.kayitlar.length > 0, ad);
     assert.ok(g.ayarlar && g.ayarlar.brands.length > 0, ad);
@@ -105,7 +121,7 @@ test("bozuk alanlar temizlenir, uzun adlar kısaltılır", () => {
     uygulama: "sigara-sayaci", sema: 1,
     ayarlar: { brands: [{ id: "x", name: "A".repeat(100), type: "yok", limit: 999, fiyat: "abc", adet: 0 }], warnAt: 99, dayStart: -3 },
     kayitlar: [
-      { id: "1", t: 1796371200000, gun: "2026-12-04", l: 0 },
+      { id: "1", t: 1796371200000, gun: "2026-12-04", l: -1 },
       { id: "2", t: 1796371200000, gun: "04.12.2026" },
       { id: "3", t: 1796371200001, gun: "2026-12-04", f: -2, g: "bilinmeyen" },
       { t: 1796371200000, gun: "2026-12-04" }

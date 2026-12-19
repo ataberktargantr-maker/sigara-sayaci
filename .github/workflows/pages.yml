@@ -27,9 +27,34 @@ jobs:
       - name: Birim testleri
         run: npm test
 
+  # Telefon görünümünde (360 px) uçtan uca denetim: internetsiz açılış, sayım, uyarılar, yedek, güncelleme akışı.
+  # Ekran görüntüleri her çalışmada "e2e-ekran-goruntuleri" olarak indirilebilir.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Playwright ve Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Uçtan uca test
+        run: npm run test:e2e
+      - name: Ekran görüntüleri
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: e2e-ekran-goruntuleri
+          path: tests/e2e/ciktilar/
+          if-no-files-found: ignore
+          retention-days: 14
+
   yayin:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: test
+    needs: [test, e2e]
     runs-on: ubuntu-latest
     permissions:
       contents: read

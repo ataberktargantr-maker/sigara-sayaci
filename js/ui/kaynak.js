@@ -1,10 +1,7 @@
 // Bilgi sayfalarında kaynak gösterimi: kısa atıf, kaynak bağlantıları, "Kaynakta ne yazıyor?" alıntıları
 // ve sayfa sonundaki kaynak listesi. Destek ve Rehber sayfaları birlikte kullanır.
 
-import { esc } from "./ortak.js";
-
-/** 2026-12-10 → 10.12.2026 */
-export const tarih = (g) => { const p = g.split("-"); return p[2] + "." + p[1] + "." + p[0]; };
+import { esc, tarih } from "./ortak.js";
 
 /** Alıntının dili: kaynakta yazıyorsa o, yoksa Türkiye kamu siteleri Türkçe, diğerleri İngilizce. */
 export const dil = (k) => k.dil || (/\.gov\.tr\/|\/\/tr\.wikipedia\.org\//.test(k.url) ? "tr" : "en");

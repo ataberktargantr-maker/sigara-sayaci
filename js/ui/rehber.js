@@ -1,11 +1,13 @@
 // Rehber: Türkiye'deki sigaralar, dumandaki zararlı maddeler ve çakmaklar. Bilgiler data/sigaralar.json,
 // data/zararli.json ve data/cakmaklar.json'dan gelir; her kaydın altında kaynağı yazar. Kaynağı olmayan bilgi
-// "Doğrulanamadı" olarak gösterilir. Tarafsız bilgi sayfasıdır: sıralama, öneri, satın alma bağlantısı,
+// "Doğrulanamadı" olarak gösterilir; sigara çeşitlerinde hiçbir çeşit için dolu olmayan alanlar ve kaynağı
+// bulunamayan "Marka sahibi / Menşe" satırları ise hiç gösterilmez, tek bir notla anılır. Tarafsız bilgi sayfasıdır: sıralama, öneri, satın alma bağlantısı,
 // logo ya da paket fotoğrafı yoktur.
 
 import { veriYukle } from "../veri.js";
 import { $, esc } from "./ortak.js";
 import { atif, alintilar, kaynakSatiri, kaynakListesi } from "./kaynak.js";
+import { aramaMetni, kelimeler, uyar } from "../core/arama.js";
 
 const ALTLAR = {
   sigaralar: { ad: "Sigaralar", baslik: "Sigaralar (Türkiye)", ozet: "Türkiye'de satış belgesi olan sigaralar: şirket, marka ve çeşit. Yasal sınırlar ve pakette yazanlar." },
@@ -21,29 +23,6 @@ let cizilen = null;       // #rehber-icerik içinde şu an çizili olan alt sayf
 let istenen = null;
 const secim = { sigaralar: { q: "", sirket: "" }, zararli: { q: "", grup: "" }, cakmaklar: { q: "", bolum: "" } };
 
-// ---------- arama ----------
-
-/** Aramada büyük/küçük harf ve Türkçe harf farkı gözetilmez: "İçim", "icim", "ICIM" aynıdır. */
-export function aramaMetni(s) {
-  return String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
-}
-const kelimeler = (q) => aramaMetni(q).split(/\s+/).filter(Boolean);
-const uyar = (metin, k) => k.every((x) => metin.includes(x));
-
-/** Marka formundaki "Listeden seç" için düz liste: marka + çeşit, şirket. Sıra resmî listedeki gibidir. */
-export function cesitListesi(d) {
-  const out = [];
-  for (const s of d.sirketler) {
-    for (const m of s.markalar) {
-      for (const c of m.cesitler) {
-        const ad = m.ad + " " + c.ibare;
-        out.push({ ad, sirket: s.sayfa, ara: aramaMetni(ad + " " + s.sayfa + " " + c.diger) });
-      }
-    }
-  }
-  return out;
-}
-
 // ---------- ortak parçalar ----------
 
 /** Bir alanın değeri: kaynaklı metin + atıf; kaynak yoksa "Doğrulanamadı". */
@@ -57,6 +36,10 @@ function deger(m, k) {
 }
 
 const alan = (ad, html) => "<div><dt>" + esc(ad) + "</dt><dd>" + html + "</dd></div>";
+/** Kaynağı olan bilgi mi? Olmayanlar (sigaralarda marka sahibi, menşe) satır olarak gösterilmez. */
+const kaynakli = (m) => !!(m && !m.dogrulanamadi && m.kaynak && m.kaynak.length);
+/** Yalnızca kaynağı olan alanlar. */
+const kaynakliAlanlar = (liste, k) => liste.filter(([, m]) => kaynakli(m)).map(([ad, m]) => alan(ad, deger(m, k))).join("");
 const dolu = (liste) => liste.filter(Boolean);
 const kaynakAlti = (maddeler, k) => kaynakSatiri(dolu(maddeler), k) + alintilar(dolu(maddeler), k);
 
@@ -91,10 +74,16 @@ function anaHTML() {
 
 // ---------- Sigaralar ----------
 
+// Çeşit kartında kaynağı bulunamayan alanlar (data/sigaralar.json → ortak.dogrulanamadi) satır satır
+// "Doğrulanamadı" yazmak yerine tek notta anılır.
 const SIGARA_ALANLARI = {
-  renk: "Renk kodu", uzunluk: "Uzunluk / kalınlık", filtre: "Filtre tipi", kapsul: "Kapsül", harman: "Tütün harmanı",
-  fiyat: "Güncel fiyat", katran: "Katran (mg)", nikotin: "Nikotin (mg)", co: "Karbon monoksit (mg)"
+  renk: "renk kodu", uzunluk: "uzunluk ve kalınlık", filtre: "filtre tipi", kapsul: "kapsül", harman: "tütün harmanı",
+  fiyat: "güncel fiyat", katran: "katran", nikotin: "nikotin", co: "karbon monoksit"
 };
+
+function listeMetni(adlar) {
+  return adlar.length > 1 ? adlar.slice(0, -1).join(", ") + " ve " + adlar[adlar.length - 1] : adlar.join("");
+}
 
 function girisHTML(d) {
   const k = d.kaynaklar;
@@ -118,8 +107,10 @@ function sigaralarHTML(d) {
       s.markalar.map((m, mi) =>
         '<div class="rh-marka">' +
           "<h4>" + esc(m.ad) + "</h4>" +
-          '<dl class="rh-alanlar">' + alan("Marka sahibi", deger(m.sahip, k)) + alan("Menşe", deger(m.mense, k)) + "</dl>" +
-          kaynakAlti([m.sahip, m.mense], k) +
+          (kaynakli(m.sahip) || kaynakli(m.mense)
+            ? '<dl class="rh-alanlar">' + kaynakliAlanlar([["Marka sahibi", m.sahip], ["Menşe", m.mense]], k) + "</dl>" +
+              kaynakAlti([m.sahip, m.mense].filter(kaynakli), k)
+            : "") +
           '<ul class="rh-cesitler">' + m.cesitler.map((c, ci) =>
             '<li data-ara="' + esc(aramaMetni(s.ad + " " + s.sayfa + " " + m.ad + " " + c.ibare + " " + c.diger)) + '">' +
               '<details class="rh-cesit" data-yer="' + si + "." + mi + "." + ci + '">' +
@@ -149,26 +140,20 @@ function sigaralarHTML(d) {
 function cesitIcHTML(d, yer) {
   const [si, mi, ci] = yer.split(".").map(Number);
   const s = d.sirketler[si], m = s.markalar[mi], c = m.cesitler[ci], k = d.kaynaklar, o = d.ortak;
-  const dg = (id) => (o.dogrulanamadi.indexOf(id) >= 0 ? DG : null);
   const satirlar = [
     alan("Şirket (resmî listede)", esc(s.ad) + atif(d.listeKaynak, k)),
-    alan("Marka sahibi", deger(m.sahip, k)),
-    alan("Menşe", deger(m.mense, k)),
-    alan(SIGARA_ALANLARI.renk, dg("renk")),
-    alan(SIGARA_ALANLARI.uzunluk, dg("uzunluk") + (c.diger ? '<br><span class="rh-kucuk">Listede yazan: ' + esc(c.diger) + "</span>" : "")),
-    alan(SIGARA_ALANLARI.filtre, dg("filtre")),
-    alan(SIGARA_ALANLARI.kapsul, dg("kapsul")),
-    alan("Paketteki adet", deger(o.adet, k)),
-    alan(SIGARA_ALANLARI.harman, dg("harman")),
-    alan(SIGARA_ALANLARI.fiyat, dg("fiyat")),
-    alan(SIGARA_ALANLARI.katran, dg("katran")),
-    alan(SIGARA_ALANLARI.nikotin, dg("nikotin")),
-    alan(SIGARA_ALANLARI.co, dg("co"))
+    kaynakliAlanlar([["Marka sahibi", m.sahip], ["Menşe", m.mense]], k),
+    c.diger ? alan("Listede yazan", esc(c.diger)) : "",
+    alan("Paketteki adet", deger(o.adet, k))
   ];
+  const eksik = (kaynakli(m.sahip) ? [] : ["marka sahibi"]).concat(kaynakli(m.mense) ? [] : ["menşe"],
+    o.dogrulanamadi.map((id) => SIGARA_ALANLARI[id] || id));
   return '<dl class="rh-alanlar">' + satirlar.join("") + "</dl>" +
-    '<p class="hint">Katran, nikotin ve karbon monoksit için bu çeşide ait doğrulanabilir bir kaynak bulunamadı. ' +
-      "Başka ülkelerdeki değerler buraya yazılmaz. Yasal üst sınırlar yukarıda, \"Bilmen gerekenler\" bölümünde.</p>" +
-    kaynakAlti([d.listeKaynak, o.adet, m.sahip, m.mense], k);
+    (eksik.length
+      ? '<p class="hint">Bu bilgiler için kaynak bulunamadı: ' + esc(listeMetni(eksik)) + ". " +
+        "Başka ülkelerdeki değerler buraya yazılmaz. Katran, nikotin ve karbon monoksidin yasal üst sınırları yukarıda, \"Bilmen gerekenler\" bölümünde.</p>"
+      : "") +
+    kaynakAlti([d.listeKaynak, o.adet].concat([m.sahip, m.mense].filter(kaynakli)), k);
 }
 
 function sigaraFiltre(kutu) {

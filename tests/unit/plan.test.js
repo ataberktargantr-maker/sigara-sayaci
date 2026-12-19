@@ -99,3 +99,23 @@ test("bozuk plan verisi temizlenir", () => {
   assert.equal(ayarlariDuzenle({}).plan, null);
   assert.equal(ayarlariDuzenle({ plan: plan() }).plan.baslangic, 10);
 });
+
+test("hedef bırakmak (0): son adım bırakma günü, sonra limit 0, diğer markalar da 0", () => {
+  const p = planDuzenle(plan({ baslangic: 2, hedef: 0, hafta: 1 }));
+  assert.equal(p.hedef, 0);
+  assert.equal(planLimiti(p, "2026-12-07"), 2);
+  assert.equal(planLimiti(p, "2026-12-14"), 1);
+  assert.equal(planLimiti(p, "2026-12-21"), 0);
+  assert.equal(planLimiti(p, "2027-03-01"), 0);
+  assert.equal(hedefGunu(p), "2026-12-21");
+  assert.deepEqual(sonrakiAzalma(p, "2026-12-15"), { gun: "2026-12-21", limit: 0 });
+  assert.equal(sonrakiAzalma(p, "2026-12-21"), null);
+  assert.deepEqual(planAdimlari(p).map((a) => a.limit), [2, 1, 0]);
+  const brands = [{ id: "agir", limit: 8 }, { id: "hafif", limit: 12 }];
+  assert.equal(markaLimiti({ brands, plan: p }, brands[1], "2026-12-21"), 0);
+  assert.equal(markaLimiti({ brands, plan: p }, brands[1], "2026-12-14"), 2);   // 12 × 1/8 = 1,5 → 2
+  // başlangıç 1, hedef 0 geçerli
+  assert.equal(planDuzenle(plan({ baslangic: 1, hedef: 0 })).baslangic, 1);
+  // hedef verilmezse başlangıcın bir altı
+  assert.equal(planDuzenle({ baslangic: 1, gun: "2026-12-07" }).hedef, 0);
+});

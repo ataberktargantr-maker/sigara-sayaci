@@ -9,6 +9,8 @@
 //   2  Kayıtlara isteğe bağlı alanlar eklendi: f (sigara başı TL, içildiği andaki fiyat),
 //      g ("Neden içtin?" etiketi, bkz. core/etiketler.js).
 //      Ayarlarda markalara fiyat/adet eklendi. Eski yedeklerde bu alanlar yoktur; varsayılanlar kullanılır.
+//   3  "İçmedim" kayıtlarına isteğe bağlı g (etiket) eklendi; kayıtlarda l (limit) 0 olabilir
+//      (bırakma hedefli azaltma planı). Eski yedeklerde bu alanlar yoktur.
 //
 // Yeni bir şema eklenirken: SEMA'yı artır, YUKSELT'e bir adım ekle, eski adımları asla silme.
 
@@ -16,7 +18,7 @@ import { ayarlariDuzenle } from "./ayarlar.js";
 import { ETIKET_AD } from "./etiketler.js";
 
 export const UYGULAMA = "sigara-sayaci";
-export const SEMA = 2;
+export const SEMA = 3;
 
 const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -36,7 +38,7 @@ export function kayitDuzenle(e, gun) {
   if (e.b != null) out.b = metinKimlik(e.b);
   if (e.n != null) out.n = String(e.n).slice(0, 40);
   const l = parseInt(e.l, 10);
-  if (l >= 1 && l <= 60) out.l = l;
+  if (l >= 0 && l <= 60) out.l = l;
   const f = Number(e.f);
   if (e.f != null && Number.isFinite(f) && f >= 0 && f <= 10000) out.f = Math.round(f * 10000) / 10000;
   if (typeof e.g === "string" && Object.prototype.hasOwnProperty.call(ETIKET_AD, e.g)) out.g = e.g;
@@ -48,7 +50,9 @@ export function istekDuzenle(e) {
   const t = Number(e.t);
   if (!Number.isFinite(t) || t <= 0) return null;
   if (typeof e.gun !== "string" || !GUN_RE.test(e.gun) || e.id == null) return null;
-  return { id: metinKimlik(e.id), t, gun: e.gun };
+  const out = { id: metinKimlik(e.id), t, gun: e.gun };
+  if (typeof e.g === "string" && Object.prototype.hasOwnProperty.call(ETIKET_AD, e.g)) out.g = e.g;
+  return out;
 }
 
 // Her adım bir önceki şemadaki nesneyi alır, bir sonrakini döner.
@@ -82,7 +86,9 @@ const YUKSELT = {
     };
   },
   // 1 → 2: yeni alanlar isteğe bağlı; veri olduğu gibi taşınır.
-  1: (o) => Object.assign({}, o, { sema: 2 })
+  1: (o) => Object.assign({}, o, { sema: 2 }),
+  // 2 → 3: yeni alanlar isteğe bağlı; veri olduğu gibi taşınır.
+  2: (o) => Object.assign({}, o, { sema: 3 })
 };
 
 /** Metni veya nesneyi okuyup güncel şemaya yükseltir. Hata mesajları kullanıcıya gösterilir. */

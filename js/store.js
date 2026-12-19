@@ -2,11 +2,12 @@
 // Hiçbir veri cihazdan çıkmaz. Service worker güncellemeleri bu verilere dokunmaz.
 
 import { yedekCoz, yedekOlustur, birlestir } from "./core/yedek.js";
+import { ANAHTAR } from "./core/anahtarlar.js";
 
 const DB_AD = "sigara-sayaci";
 const DB_SURUM = 1;
-const LS_ANAHTAR = "sigara-sayaci-veri";      // localStorage yedek modu
-const ESKI_LS = "sigara-sayaci-v1";           // eski tarayıcı sürümünün anahtarı
+const LS_ANAHTAR = ANAHTAR.VERI;               // localStorage yedek modu
+const ESKI_LS = ANAHTAR.ESKI_VERI;            // eski tarayıcı sürümünün anahtarı
 
 let mod = "bellek";                            // idb | local | bellek
 let db = null;
