@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/app.css">
 <script>
   // İlk boyamadan önce: tema (beyaz parlama olmasın) ve sonradan açılıp kapanan öğeler (içerik kaymasın).
+  // Anahtarlar js/core/anahtarlar.js'teki ANAHTAR ile aynı olmalı (modül burada yüklenemez; test denetler).
   (function () {
     var k = document.documentElement;
     try {
@@ -59,6 +60,12 @@
       <a class="bant-btn" href="#/kurulum">Nasıl?</a>
       <button class="bant-btn birincil" type="button" data-kur-simdi hidden>Kur</button>
       <button class="kapat-btn" type="button" data-kur-bant-kapat aria-label="Kurulum önerisini kapat">×</button>
+    </div>
+
+    <div class="kur-bandi yedek-bandi" id="yedek-bandi" role="status" hidden>
+      <p id="yedek-bandi-metin"></p>
+      <a class="bant-btn birincil" href="#/ayarlar/yedek">Yedek al</a>
+      <button class="kapat-btn" type="button" data-yedek-ertele aria-label="Yedek hatırlatmasını bir hafta gizle">×</button>
     </div>
 
     <nav class="chips" id="chips" aria-label="Marka seç"></nav>
@@ -101,7 +108,7 @@
 
     <section class="neden" id="neden" aria-labelledby="h-neden" hidden>
       <div class="neden-bas">
-        <h2 class="sec-h" id="h-neden">Neden içtin? <span id="neden-saat"></span></h2>
+        <h2 class="sec-h" id="h-neden"><b id="neden-baslik">Neden içtin?</b> <span id="neden-saat"></span></h2>
         <button class="kapat-btn" type="button" data-neden-kapat aria-label="Neden sorusunu kapat">×</button>
       </div>
       <div class="neden-secenek" id="neden-secenek"></div>
@@ -118,14 +125,11 @@
       </div>
     </section>
 
-    <section class="card harcama" aria-labelledby="h-harcama">
-      <div class="card-head"><h2 id="h-harcama">Harcama</h2></div>
-      <div class="harcama-ic" id="harcama-ic"></div>
-    </section>
-
     <section class="card" aria-labelledby="h-today">
       <div class="card-head"><h2 id="h-today">Bugün</h2><span class="hint" id="logsum"></span></div>
+      <div class="harcama-ic" id="harcama-ic"></div>
       <ol class="log" id="log"></ol>
+      <button class="btn ince gecmis-ac" id="gecmis-ac" type="button">Kayıtları düzelt</button>
     </section>
 
     <p class="status" id="status">Kayıtlar yükleniyor…</p>

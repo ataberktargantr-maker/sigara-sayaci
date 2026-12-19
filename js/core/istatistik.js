@@ -4,19 +4,12 @@
 // "Kaydı olan gün": en az bir sigara ya da "içmedim" kaydı bulunan gün. Hiç kaydı olmayan günler
 // (uygulama hiç açılmamış olabilir) seriyi bozmaz, ortalamalara ve "limit içinde" sayısına girmez.
 
-import { EPS, anahtarTarih, tarihAnahtari, gunLimiti } from "./limit.js";
-import { haftaBasi, ayBasi } from "./para.js";
-
-function gunEkle(gun, n) {
-  const d = anahtarTarih(gun);
-  d.setDate(d.getDate() + n);
-  return tarihAnahtari(d);
-}
+import { EPS, anahtarTarih, tarihAnahtari, gunLimiti, gunEkle, haftaBasi, ayBasi, kayitLimiti, hakPayi } from "./limit.js";
 
 /** Bir günün kullandığı hak oranı (1 = tam limit). */
 export function gunKullanim(es, L) {
   let used = 0;
-  for (const e of es) used += 1 / Math.max(1, e.l || L);
+  for (const e of es) used += hakPayi(kayitLimiti(e, L));
   return used;
 }
 
@@ -92,7 +85,7 @@ export function saatDagilimi(kayitlar, bas, son) {
   return out;
 }
 
-/** Etiketlerin sayısı, çoktan aza. { liste: [{k, n}], etiketsiz, toplam } */
+/** Etiketlerin sayısı, çoktan aza. { liste: [{k, n}], etiketsiz, toplam }. Sigara ve "içmedim" kayıtlarında aynı. */
 export function etiketDagilimi(kayitlar, bas, son) {
   const say = new Map();
   let etiketsiz = 0, toplam = 0;

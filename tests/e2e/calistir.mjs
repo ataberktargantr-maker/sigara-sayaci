@@ -134,8 +134,8 @@ async function ana() {
     assert.ok(fontlar, "fontlar çevrimdışı yüklenmedi");
   });
 
-  await adim("harcama: paket fiyatı girilince bugün/hafta/ay tutarı çıkıyor", async () => {
-    assert.match(await s.locator("#harcama-ic").innerText(), /paket fiyatını yazarsan/);
+  await adim("harcama: paket fiyatı girilince sayaçta bugünün tutarı çıkıyor, eski kayıtlara fiyat damgalanıyor", async () => {
+    assert.match(await s.locator("#harcama-ic").innerText(), /Paket fiyatını yazarsan/);
     await s.click('[data-act="fiyat-gir"]');
     await s.waitForSelector("#bf-fiyat");
     await s.fill("#bf-fiyat", "abc");
@@ -145,15 +145,29 @@ async function ana() {
     assert.match(await s.locator("#bf-fiyat-not").innerText(), /Sigara başı ₺5,00/);
     await s.click('#bf button[type="submit"]');
     await s.waitForSelector("#modal", { state: "hidden" });
-    // önceki 4 kayıt fiyatsız eklendi → şimdiki fiyatla (5 TL) sayılır
-    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺20/);
+    // önceki 4 kayıt fiyatsız eklendi → fiyat ilk kez yazılınca o fiyat (5 TL) kayıtlara basılır
+    assert.match(await s.locator(".harcama-satir").innerText(), /Bugün\s*₺20/);
     await ekle(s, 1);
-    assert.match(await s.locator(".rakamlar").innerText(), /Bugün\s*₺25/);
+    assert.match(await s.locator(".harcama-satir").innerText(), /Bugün\s*₺25/);
     const f = await s.evaluate(() => new Promise((r) => {
       const q = indexedDB.open("sigara-sayaci");
       q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").getAll(); c.onsuccess = () => r(c.result.map((e) => e.f)); };
     }));
-    assert.equal(f.filter((x) => x === 5).length, 1, "yeni kayıt fiyatını taşımalı");
+    assert.deepEqual(f, [5, 5, 5, 5, 5], "eski kayıtlara fiyat basılmalı, yeni kayıt fiyatını taşımalı");
+    // fiyat değişince geçmiş değişmez
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="edit"][data-id="ornek-agir"]');
+    await s.fill("#bf-fiyat", "200");
+    await s.click('#bf button[type="submit"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    assert.match(await s.locator(".harcama-satir").innerText(), /Bugün\s*₺25/);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.click('[data-act="edit"][data-id="ornek-agir"]');
+    await s.fill("#bf-fiyat", "100");
+    await s.click('#bf button[type="submit"]');
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
     await s.click("#undo");
     await s.waitForTimeout(250);
   });
@@ -179,9 +193,16 @@ async function ana() {
   await adim("'İstek geldi, içmedim' sayılıyor, geri alınabiliyor, sayacı değiştirmiyor", async () => {
     const once = await sayi(s);
     await s.click("#istek");
+    // "İçmedim"e de neden sorulur; bildirim ekranın üstüne çıkar, soruyu örtmez
+    await s.waitForSelector("#neden:not([hidden])");
+    assert.equal(await s.locator("#neden-baslik").textContent(), "İsteği ne getirdi?");
+    assert.equal(await s.locator("#toast").evaluate((el) => el.classList.contains("ust")), true);
+    await s.click('#neden [data-etiket="sosyal"]');
+    await s.waitForSelector("#neden", { state: "hidden" });
     await s.click("#istek");
     assert.equal(await s.locator("#istek-say").innerText(), "Bugün 2 kez");
     assert.match(await s.locator("#toast-msg").innerText(), /bugün 2\. kez direndin/);
+    await s.screenshot({ path: CIKTI + "02b-icmedim-nedeni.png" });
     await s.click("#toast-act");
     assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
     assert.equal(await sayi(s), once);
@@ -190,6 +211,11 @@ async function ana() {
       const q = indexedDB.open("sigara-sayaci");
       q.onsuccess = () => { const c = q.result.transaction("istekler").objectStore("istekler").count(); c.onsuccess = () => { q.result.close(); r(c.result === 1); }; };
     }));
+    const g = await s.evaluate(() => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("istekler").objectStore("istekler").getAll(); c.onsuccess = () => { q.result.close(); r(c.result.map((e) => e.g)); }; };
+    }));
+    assert.deepEqual(g, ["sosyal"]);
     await s.reload();
     await s.waitForSelector("#add:not([disabled])");
     assert.equal(await s.locator("#istek-say").innerText(), "Bugün 1 kez");
@@ -256,10 +282,14 @@ async function ana() {
     assert.equal(await s.locator("#plan-satir").isVisible(), false);
   });
 
-  await adim("son 2 hak: sarı uyarı", async () => {
+  await adim("son 2 hak: sarı uyarı, 'Neden içtin?' kutusunun üstüne binmiyor", async () => {
     await ekle(s, 2);                   // 6/8
     assert.equal(await s.locator("#pill").innerText(), "Son 2 hakkın kaldı");
     assert.equal(await s.locator("#toast").getAttribute("data-tone"), "warn");
+    await s.waitForSelector("#neden:not([hidden])");
+    await s.waitForTimeout(250);
+    const [t, n] = await Promise.all([s.locator("#toast").boundingBox(), s.locator("#neden").boundingBox()]);
+    assert.ok(t.y + t.height <= n.y || n.y + n.height <= t.y, "bildirim neden kutusunu örtüyor: " + JSON.stringify([t, n]));
     await s.screenshot({ path: CIKTI + "02-sayac-uyari.png" });
   });
 
@@ -284,9 +314,28 @@ async function ana() {
     await s.screenshot({ path: CIKTI + "04-limit-asildi.png" });
   });
 
+  await adim("bildirim sayfa değişince kapanıyor (sayaçtaki 'Geri al' Ayarlar'da kalmıyor)", async () => {
+    await s.click("#add");
+    await s.waitForSelector(".labelbox");
+    await s.click('[data-act="force-add"]');
+    await s.waitForSelector("#toast.show");
+    assert.match(await s.locator("#toast-msg").innerText(), /Limit aşıldı/);
+    await s.click('.altmenu a[data-sekme="ayarlar"]');
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+    assert.equal(await s.locator("#toast").isHidden(), true);
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    await s.click("#undo");
+    assert.equal(await sayi(s), "9");
+  });
+
   await adim("ayarlar sayfası, marka formu ve kurulum sayfası 360 px'e sığıyor", async () => {
     await s.click('.altmenu a[data-sekme="ayarlar"]');
     await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+    // bölümler: tek maddelik Gün ve Görünüm "Genel"de birleşti; "Neden içtin?" Kayıt başlığında
+    assert.deepEqual(await s.locator("#ayarlar-icerik .sec-h").allTextContents(),
+      ["Markalar", "Kayıt", "Uyarılar", "Hedefler", "Genel", "Yedek", "Uygulama"]);
+    assert.equal(await s.locator("#set-neden").evaluate((el) => el.closest(".sec").querySelector(".sec-h").textContent), "Kayıt");
     await yatayKaydirmaYok(s, "ayarlar");
     await dokunmaAlani(s, "ayarlar");
     await s.screenshot({ path: CIKTI + "05-ayarlar.png", fullPage: true });
@@ -394,6 +443,11 @@ async function ana() {
     assert.match(await s.locator(".sg-okuma").nth(2).innerText(), /en sık/);
     await s.locator(".tablo summary").first().click();
     assert.equal(await s.locator(".tablo table").first().isVisible(), true);
+    // harcama sayaçtan buraya taşındı: tüm zamanların toplamı da var
+    assert.match(await s.locator(".harcama .rakamlar").innerText(), /Bugün[\s\S]*Bu hafta[\s\S]*Bu ay[\s\S]*Toplam\s*₺\d/);
+    assert.match(await s.locator(".harcama .birikim").innerText(), /cebinde kaldı|burada birikir/);
+    // "içmedim" nedeni
+    assert.match(await s.locator("#h-istek-etiket").locator("xpath=../..").textContent(), /Sosyal/);
     await s.screenshot({ path: CIKTI + "11-istatistik.png", fullPage: true });
     await s.goto(ADRES + "#/ayarlar");
     await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
@@ -408,8 +462,10 @@ async function ana() {
     const ilk = s.locator(".zc[data-dk]").first();
     assert.match(await ilk.innerText(), /20 DAKİKA|20 dakika/i);
     assert.match(await ilk.locator(".zc-durum").innerText(), /kaldı|Geçti/);
-    assert.equal(await s.locator(".zc.dogrulanamadi").count(), 2);
-    assert.equal(await s.locator(".zc.dogrulanamadi .zc-durum").count(), 0);
+    // kaynağı bulunamayan 8 ve 48 saat çizelgede yer kaplamıyor, yalnızca alttaki notta anılıyor
+    assert.equal(await s.locator(".zc-liste > li").count(), await s.locator(".zc[data-dk]").count());
+    assert.doesNotMatch(await s.locator(".zc-liste").innerText(), /Doğrulanamadı|8 saat|48 saat/i);
+    assert.match(await s.locator(".zc-kart").innerText(), /8 saat ve 48 saat için/);
     const linkler = await s.locator(".zc-kaynak a").evaluateAll((as) => as.map((a) => a.href));
     assert.ok(linkler.length >= 9 && linkler.every((h) => /^https:\/\/(www\.who\.int|www\.saglik\.gov\.tr|alo171\.saglik\.gov\.tr|www\.nhs\.uk|www\.cancer\.gov)\//.test(h)), JSON.stringify(linkler));
     // bırakma desteği: numara metin olarak da yazıyor, arama bağlantısı var
@@ -450,10 +506,13 @@ async function ana() {
     await cesit.locator("> summary").click();
     await cesit.locator(".rh-ic dl").waitFor();   // içerik açılınca doldurulur
     const ic = await cesit.locator(".rh-ic").innerText();
-    for (const alan of ["Renk kodu", "Filtre tipi", "Kapsül", "Tütün harmanı", "Güncel fiyat", "Katran (mg)", "Nikotin (mg)", "Karbon monoksit (mg)"]) {
-      assert.match(ic, new RegExp(alan.replace(/[()]/g, "\\$&") + "\\s*Doğrulanamadı"), alan);
-    }
+    // kaynağı olmayan alanlar satır satır "Doğrulanamadı" yazmıyor; tek notta anılıyor
+    assert.doesNotMatch(ic, /Doğrulanamadı/);
+    assert.equal(await cesit.locator(".rh-ic dl > div").count() <= 5, true);
+    assert.match(ic, /kaynak bulunamadı: .*renk kodu.*katran, nikotin ve karbon monoksit/);
     assert.match(ic, /Paketteki adet\s*20/);
+    // kaynağı olmayan marka sahibi / menşe satırları da gösterilmiyor
+    assert.doesNotMatch(await s.locator('.rh-sirket:visible .rh-marka').first().innerText(), /Doğrulanamadı/);
     await yatayKaydirmaYok(s, "sigara çeşidi");
     await dokunmaAlani(s, "sigara çeşidi");
     await cesit.scrollIntoViewIfNeeded();
@@ -529,6 +588,163 @@ async function ana() {
     assert.equal(await s.locator('input[name="bf-type"][value="ultra"]').isChecked(), true);
     await s.click('#bf [data-act="back"]');
     await s.waitForSelector("#modal", { state: "hidden" });
+  });
+
+  await adim("kayıtları düzelt: dünkü kayıt saatiyle ekleniyor, saati düzeltiliyor, siliniyor", async () => {
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    const bugunSayi = await sayi(s);
+    await s.click("#gecmis-ac");
+    await s.waitForSelector(".gc-gun");
+    await yatayKaydirmaYok(s, "kayıtları düzelt");
+    await dokunmaAlani(s, "kayıtları düzelt");
+    assert.match(await s.locator(".gc-baslik").innerText(), new RegExp("^Bugün · " + bugunSayi + " sigara"));
+    // gelecekteki saate taşınamaz
+    const ilkSaat = s.locator("input.gc-saat").first();
+    const eski = await ilkSaat.inputValue();
+    await ilkSaat.fill("23:59");          // fill, change olayını da gönderir
+    const saatSimdi = await s.evaluate(() => new Date().getHours() * 60 + new Date().getMinutes());
+    if (saatSimdi < 23 * 60 + 59) {
+      assert.match(await s.locator("#gc-durum").innerText(), /gelecekteki/);
+      assert.equal(await s.locator("input.gc-saat").first().inputValue(), eski);
+    }
+    // dün: unutulan sigara
+    await s.click('[data-gc="onceki"]');
+    const dunOnce = await s.locator(".gc-satir").count();
+    await s.fill("#gc-yeni-saat", "10:00");
+    await s.click('#gc-ekle button[type="submit"]');
+    await s.waitForFunction((n) => document.querySelectorAll(".gc-satir").length === n + 1, dunOnce);
+    assert.match(await s.locator("#gc-durum").innerText(), /^10:00 .* eklendi\.$/);
+    await s.screenshot({ path: CIKTI + "08-kayitlari-duzelt.png" });
+    const yeni = s.locator('input.gc-saat[value="10:00"]');
+    await yeni.fill("11:15");
+    await s.waitForSelector('input.gc-saat[value="11:15"]');
+    const id = await s.locator('input.gc-saat[value="11:15"]').getAttribute("data-saat");
+    const kayit = await s.evaluate((id) => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").get(id); c.onsuccess = () => { q.result.close(); const d = new Date(c.result.t); r([d.getHours(), d.getMinutes()]); }; };
+    }), id);
+    assert.deepEqual(kayit, [11, 15]);
+    // sayaçtaki "Son 7 gün" dünü de gösteriyor
+    await s.click('[data-gc="kapat"]');
+    const dunCubugu = await s.locator(".bar-col").nth(5).getAttribute("aria-label");
+    assert.match(dunCubugu, new RegExp(": " + (dunOnce + 1) + " sigara"));
+    assert.equal(await sayi(s), bugunSayi);
+    // sil: iki dokunuş
+    await s.click("#gecmis-ac");
+    await s.click('[data-gc="onceki"]');
+    await s.click('[data-gc-sil="' + id + '"]');
+    assert.equal(await s.locator('[data-gc-sil="' + id + '"]').innerText(), "Emin misin?");
+    await s.click('[data-gc-sil="' + id + '"]');
+    await s.waitForSelector('[data-gc-sil="' + id + '"]', { state: "detached" });
+    assert.equal(await s.locator(".gc-satir").count(), dunOnce);
+    await s.click('[data-gc="kapat"]');
+  });
+
+  await adim("yeni gün başlangıcı değişince kayıtların günü yeniden hesaplanıyor", async () => {
+    await s.click("#gecmis-ac");
+    await s.click('[data-gc="onceki"]');
+    await s.fill("#gc-yeni-saat", "01:30");
+    await s.click('#gc-ekle button[type="submit"]');
+    await s.waitForSelector('input.gc-saat[value="01:30"]');
+    const id = await s.locator('input.gc-saat[value="01:30"]').getAttribute("data-saat");
+    await s.click('[data-gc="kapat"]');
+    const gunu = () => s.evaluate((id) => new Promise((r) => {
+      const q = indexedDB.open("sigara-sayaci");
+      q.onsuccess = () => { const c = q.result.transaction("kayitlar").objectStore("kayitlar").get(id); c.onsuccess = () => { q.result.close(); r(c.result.gun); }; };
+    }), id);
+    const ilk = await gunu();
+    await s.goto(ADRES + "#/ayarlar");
+    await s.selectOption("#set-day", "3");
+    await s.waitForFunction(() => document.querySelector("#set-day").value === "3");
+    const sonra = await gunu();
+    assert.notEqual(sonra, ilk, "01:30 kaydı gün başlangıcı 03:00 olunca önceki güne geçmeli");
+    assert.ok(sonra < ilk);
+    await s.selectOption("#set-day", "0");
+    await s.waitForFunction(() => document.querySelector("#set-day").value === "0");
+    assert.equal(await gunu(), ilk);
+    await s.goto(ADRES + "#/sayac");
+    await s.waitForSelector("#add:not([disabled])");
+    await s.click("#gecmis-ac");
+    await s.click('[data-gc="onceki"]');
+    await s.click('[data-gc-sil="' + id + '"]');
+    await s.click('[data-gc-sil="' + id + '"]');
+    await s.waitForSelector('[data-gc-sil="' + id + '"]', { state: "detached" });
+    await s.click('[data-gc="kapat"]');
+  });
+
+  await adim("azaltma planı: bırakma hedefi, marka formunda plan notu, bağlı marka silinince", async () => {
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .brows');
+    await s.click('[data-act="new-brand"]');
+    await s.fill("#bf-name", "Silinecek");
+    await s.click('#bf button[type="submit"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+    // plan seçili markaya (Silinecek) bağlanır; hedef: bırakmak
+    await s.click('[data-act="plan-ac"]');
+    await s.waitForSelector(".plan-adimlar");
+    await s.click('label[for="pl-birak"]');
+    await s.waitForSelector('[data-act="pl-hedef-inc"]', { state: "detached" });
+    for (let i = 0; i < 12; i++) await s.click('[data-act="pl-bas-dec"]');
+    assert.equal(await s.locator("#pl-bas").innerText(), "1");
+    assert.deepEqual(await s.locator(".plan-adimlar li b").allInnerTexts(), ["1", "0"]);
+    assert.match(await s.locator(".plan-adimlar").innerText(), /Bırakma günü/);
+    assert.match(await s.locator('[data-sayfa] ~ .modal, #modal').innerText(), /Bırakma günün:/);
+    await yatayKaydirmaYok(s, "bırakma planı");
+    await dokunmaAlani(s, "bırakma planı");
+    await s.screenshot({ path: CIKTI + "05c-birakma-plani.png" });
+    await s.click('[data-act="pl-kaydet"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+    assert.match(await s.locator("#ayarlar-icerik").innerText(), /hedef: bırakmak/);
+    // marka formu: limit plandan geliyor
+    await s.click('.brow.on [data-act="edit"]');
+    await s.waitForSelector("#bf-plan-not");
+    assert.match(await s.locator("#bf-plan-not").innerText(), /plandan geliyor: 1/);
+    // bağlı marka silinince plan formu bunu söylüyor, kaydedince seçili markaya bağlanıyor
+    await s.click("#bf-del");
+    await s.click("#bf-del");
+    await s.waitForSelector("#modal", { state: "hidden" });
+    assert.match(await s.locator("#toast-msg").innerText(), /Azaltma planı bu markaya bağlıydı/);
+    await s.click('[data-act="plan-ac"]');
+    await s.waitForSelector("#pl-marka-yok");
+    const secili = await s.locator(".brow.on b").first().innerText();
+    assert.match(await s.locator("#pl-marka-yok").innerText(), new RegExp(secili + " markasına bağlanır"));
+    await s.click('[data-act="pl-kaydet"]');
+    await s.click('[data-act="plan-ac"]');
+    await s.waitForSelector(".plan-adimlar");
+    assert.equal(await s.locator("#pl-marka-yok").count(), 0);
+    assert.match(await s.locator("#modal-box").innerText(), new RegExp("Plan " + secili + " markasına göre"));
+    await s.click('[data-act="pl-bitir"]');
+    await s.click('[data-act="pl-bitir"]');
+    await s.waitForSelector("#modal", { state: "hidden" });
+  });
+
+  await adim("yedek hatırlatması: son yedekten 30 gün geçince sayaçta ve Ayarlar'da", async () => {
+    await s.evaluate(() => localStorage.setItem("sigara-sayaci-son-yedek", new Date(Date.now() - 40 * 86400000).toISOString()));
+    await s.goto(ADRES + "#/sayac");
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    await s.waitForSelector("#yedek-bandi:not([hidden])");
+    assert.match(await s.locator("#yedek-bandi").innerText(), /Son yedeğin 40 gün önce alındı/);
+    await yatayKaydirmaYok(s, "yedek hatırlatması");
+    await dokunmaAlani(s, "yedek hatırlatması");
+    await s.screenshot({ path: CIKTI + "01b-yedek-hatirlatma.png" });
+    // "Yedek al" doğrudan Ayarlar'ın Yedek bölümüne götürür
+    await s.click('#yedek-bandi a');
+    await s.waitForSelector('[data-sayfa="ayarlar"]:not([hidden]) .yedek-uyari');
+    assert.equal(await s.evaluate(() => document.activeElement.dataset.act), "yedek-json");
+    await s.goBack();
+    await s.waitForSelector("#yedek-bandi:not([hidden])");
+    await s.click("[data-yedek-ertele]");
+    assert.equal(await s.locator("#yedek-bandi").isHidden(), true);
+    await s.reload();
+    await s.waitForSelector("#add:not([disabled])");
+    assert.equal(await s.locator("#yedek-bandi").isHidden(), true);
+    await s.goto(ADRES + "#/ayarlar");
+    await s.waitForSelector(".yedek-uyari");          // Ayarlar'daki not ertelenmez
+    const [indirme] = await Promise.all([s.waitForEvent("download"), s.click('[data-act="yedek-json"]')]);
+    await indirme.path();
+    await s.waitForSelector(".yedek-uyari", { state: "detached" });
   });
 
   await adim("koyu tema", async () => {

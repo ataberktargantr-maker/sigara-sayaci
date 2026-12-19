@@ -1,0 +1,22 @@
+{
+  "uygulama": "sigara-sayaci",
+  "sema": 3,
+  "olusturma": "2026-12-19T09:00:00.000Z",
+  "ayarlar": {
+    "brands": [
+      { "id": "btest6", "name": "Deneme Orta", "type": "orta", "limit": 10, "fiyat": 110, "adet": 20 }
+    ],
+    "active": "btest6", "warnAt": 2, "dayStart": 0, "sound": true, "tema": "sistem",
+    "aralik": { "acik": false, "dk": 60 },
+    "plan": { "baslangic": 2, "hedef": 0, "hafta": 1, "gun": "2026-12-01", "marka": "btest6" },
+    "etiketSor": true
+  },
+  "kayitlar": [
+    { "id": "e1", "t": 1796451300000, "gun": "2026-12-05", "b": "btest6", "n": "Deneme Orta", "l": 2, "f": 5.5, "g": "kahve" },
+    { "id": "e2", "t": 1797401700000, "gun": "2026-12-16", "b": "btest6", "n": "Deneme Orta", "l": 0, "f": 5.5 }
+  ],
+  "istekler": [
+    { "id": "i1", "t": 1796542200000, "gun": "2026-12-06", "g": "stres" },
+    { "id": "i2", "t": 1797150000000, "gun": "2026-12-13" }
+  ]
+}

@@ -101,3 +101,54 @@ test("aralık hedefi: son sigaradan bu yana kalan süre", () => {
   const gece = new Date(2026, 11, 6, 23, 50).getTime();
   assert.equal(aralikKalan(gece, 30, new Date(2026, 11, 7, 0, 5).getTime()), 15 * 60000);
 });
+
+// ---------- gün yardımcıları, gün başlangıcı değişince yeniden hesap, bırakma günü (limit 0) ----------
+import { gunEkle, haftaBasi, ayBasi, tarihNoktali, gunSaati, gunleriYenile, kayitLimiti } from "../../js/core/limit.js";
+
+test("gün ekleme, hafta ve ay başı, Türkçe tarih", () => {
+  assert.equal(gunEkle("2026-12-31", 1), "2027-01-01");
+  assert.equal(gunEkle("2026-03-01", -1), "2026-02-28");
+  assert.equal(haftaBasi("2026-12-20"), "2026-12-14");     // pazar → pazartesi
+  assert.equal(haftaBasi("2026-12-14"), "2026-12-14");
+  assert.equal(ayBasi("2026-12-20"), "2026-12-01");
+  assert.equal(tarihNoktali("2026-12-05"), "05.12.2026");
+});
+
+test("gün ve saatten an: gün başlangıcından önceki saat takvimde ertesi güne düşer", () => {
+  const t = gunSaati("2026-12-14", "01:30", 3);
+  assert.equal(new Date(t).getDate(), 15);
+  assert.equal(gunAnahtari(t, 3), "2026-12-14");
+  const u = gunSaati("2026-12-14", "14:05", 3);
+  assert.equal(new Date(u).getDate(), 14);
+  assert.equal(new Date(u).getHours(), 14);
+  assert.equal(new Date(u).getMinutes(), 5);
+  assert.equal(gunAnahtari(gunSaati("2026-12-14", "00:10", 0), 0), "2026-12-14");
+});
+
+test("gün başlangıcı değişince yalnızca günü değişen kayıtlar döner", () => {
+  const gece = new Date(2026, 11, 15, 1, 30).getTime();     // 15 Aralık 01:30
+  const ogle = new Date(2026, 11, 15, 13, 0).getTime();
+  const kayitlar = [{ id: "a", t: gece, gun: "2026-12-15" }, { id: "b", t: ogle, gun: "2026-12-15" }];
+  const d = gunleriYenile(kayitlar, 3);
+  assert.deepEqual(d.map((e) => [e.id, e.gun]), [["a", "2026-12-14"]]);
+  assert.equal(kayitlar[0].gun, "2026-12-15");                // girdi değişmez
+  assert.deepEqual(gunleriYenile(kayitlar, 0), []);
+});
+
+test("limit 0 (bırakma günü): hak yok, her sigara aşım", () => {
+  const bos = kullanim([], 0);
+  assert.equal(bos.remaining, 0);
+  assert.equal(bos.over, 0);
+  assert.equal(bos.durum, "bos");
+  const bir = kullanim([{ l: 0 }], 0);
+  assert.equal(bir.over, 1);
+  assert.equal(bir.durum, "asildi");
+  assert.equal(kullanim([{ l: 0 }, {}], 0).over, 2);
+  // limiti 0 olan kayıt, limitli bir günde de tek başına limiti aşar
+  assert.equal(kullanim([{ l: 0 }], 8).durum, "asildi");
+  assert.equal(kayitLimiti({ l: 0 }, 8), 0);
+  assert.equal(kayitLimiti({}, 8), 8);
+  assert.equal(gunLimiti([], 0), 0);
+  assert.equal(gunLimiti([{ l: 0 }], 0), 0);
+  assert.equal(gunLimiti([{ l: 0 }, { l: 4 }], 4), 4);
+});

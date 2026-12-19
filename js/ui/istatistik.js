@@ -1,10 +1,13 @@
-// İstatistik sayfası: seriler, haftalık ve aylık ortalama, dönem özeti, saat dağılımı, "neden" etiketleri.
+// İstatistik sayfası: seriler, harcama ve cepte kalan para, haftalık ve aylık ortalama, dönem özeti,
+// saat dağılımı, "neden" etiketleri (sigara ve "içmedim" kayıtları).
 
 import { D, bugun, etkin, limitOf } from "../durum.js";
 import { seriler, haftalik, aylik, saatDagilimi, etiketDagilimi, donemOzeti } from "../core/istatistik.js";
+import { harcama, birikim, sigaraBasi } from "../core/para.js";
 import { ETIKET_AD } from "../core/etiketler.js";
 import { pad } from "../core/limit.js";
-import { $, nf1, kisaTarih } from "./ortak.js";
+import { $, nf1, kisaTarih, tl } from "./ortak.js";
+import { markaFormuAc } from "./ayarlar.js";
 import { sutunGrafik, yatayCubuklar, tablo, grafikEtkilesimi } from "./grafik.js";
 
 const DONEMLER = [7, 30, 90];
@@ -44,6 +47,27 @@ function donemKarti(baslik, altBaslik, dilimler, ad, etiket, okumaAdi) {
     "</section>";
 }
 
+/** Harcama: bugün, bu hafta, bu ay, tüm zamanlar; limit altında kalınan günlerde cepte kalan para. */
+function harcamaKarti(c) {
+  const fiyatVar = D.cfg.brands.some((x) => x.fiyat > 0) || D.kayitlar.some((e) => typeof e.f === "number");
+  const bas = '<section class="card harcama" aria-labelledby="h-harcama"><div class="card-head"><h2 id="h-harcama">Harcama</h2></div>';
+  if (!fiyatVar) {
+    return bas + '<p class="hint">Markanın paket fiyatını yazarsan bugün, bu hafta, bu ay ve bugüne kadar ne harcadığını burada görürsün.</p>' +
+      '<button class="btn" type="button" data-act="fiyat-gir">Paket fiyatını yaz</button></section>';
+  }
+  const h = harcama(D.kayitlar, D.cfg.brands, c.bugun);
+  const m = etkin();
+  const b = birikim({ gunler: D.gunler, istekGunleri: c.istekGunleri, bugun: c.bugun, limitGun: c.limitGun, markalar: D.cfg.brands, varsayilanFiyat: sigaraBasi(m) });
+  const hucre = (ad, v) => "<div><dt>" + ad + "</dt><dd>" + tl(v) + "</dd></div>";
+  return bas +
+    '<dl class="rakamlar">' + hucre("Bugün", h.bugun) + hucre("Bu hafta", h.hafta) + hucre("Bu ay", h.ay) + hucre("Toplam", h.toplam) + "</dl>" +
+    '<p class="birikim">' + (b.gun
+      ? "Limitin altında kaldığın " + b.gun + " günde toplam <b>" + tl(b.toplam) + "</b> cebinde kaldı" + (b.buAy > 0 && b.buAy < b.toplam - 0.5 ? " · bu ay " + tl(b.buAy) : "") + "."
+      : "Limitin altında kaldığın günlerde içmediğin sigaraların parası burada birikir.") + "</p>" +
+    (h.fiyatsizToplam ? '<p class="hint">' + h.fiyatsizToplam + " sigaranın fiyatı bilinmiyor" + (h.fiyatsiz ? " (bu ay " + h.fiyatsiz + ")" : "") + "; hesaba katılmadı.</p>" : "") +
+    "</section>";
+}
+
 function istatistikHTML() {
   if (!D.kayitlar.length && !D.istekler.length) {
     return '<div class="not"><p><b>Henüz kayıt yok.</b> İstatistikler ilk kayıttan sonra burada oluşur: haftalık ve aylık ortalama, ' +
@@ -80,6 +104,7 @@ function istatistikHTML() {
     "</section>";
 
   const et = etiketDagilimi(D.kayitlar, oz.bas, oz.son);
+  const ie = etiketDagilimi(D.istekler, oz.bas, oz.son);
   const etiketKarti = '<section class="card" aria-labelledby="h-etiket">' +
     '<div class="card-head"><h2 id="h-etiket">Neden içtin?</h2><span class="hint">son ' + donem + " gün</span></div>" +
     (et.liste.length
@@ -88,6 +113,16 @@ function istatistikHTML() {
         tablo("Nedenlere göre sigara sayısı", ["Neden", "Sigara", "Pay"],
           et.liste.map((x) => [ETIKET_AD[x.k], String(x.n), "%" + Math.round(x.n / et.toplam * 100)]).concat(et.etiketsiz ? [["Seçilmedi", String(et.etiketsiz), "%" + Math.round(et.etiketsiz / et.toplam * 100)]] : []))
       : '<p class="hint">Bu dönemde neden seçilmiş sigara yok. Sayaçta + düğmesinden sonra çıkan "Neden içtin?" sorusuna dokunursan burada görünür.</p>') +
+    "</section>";
+  // "İçmedim" kayıtlarının nedeni: hangi durumda direnebildiğini gösterir.
+  const istekKarti = !ie.toplam ? "" : '<section class="card" aria-labelledby="h-istek-etiket">' +
+    '<div class="card-head"><h2 id="h-istek-etiket">Direndiğin anlar</h2><span class="hint">son ' + donem + ' gün · "içmedim"</span></div>' +
+    (ie.liste.length
+      ? yatayCubuklar(ie.liste.map((x) => ({ ad: ETIKET_AD[x.k], n: x.n }))) +
+        '<p class="hint">' + (ie.etiketsiz ? ie.etiketsiz + " kayıtta neden seçilmedi." : "Her kayıtta neden seçildi.") + "</p>" +
+        tablo("Nedenlere göre içilmeyen istek", ["Neden", "Kez", "Pay"],
+          ie.liste.map((x) => [ETIKET_AD[x.k], String(x.n), "%" + Math.round(x.n / ie.toplam * 100)]).concat(ie.etiketsiz ? [["Seçilmedi", String(ie.etiketsiz), "%" + Math.round(ie.etiketsiz / ie.toplam * 100)]] : []))
+      : '<p class="hint">Bu dönemde nedeni seçilmiş "içmedim" kaydı yok. "İstek geldi, içmedim" düğmesinden sonra çıkan soruya dokunursan burada görünür.</p>') +
     "</section>";
 
   const secenekler = DONEMLER.map((n) =>
@@ -98,6 +133,7 @@ function istatistikHTML() {
       karo("Limit içinde seri", sr.simdiki, "gün", "dün dahil, bitmiş günler") +
       karo("En uzun seri", sr.enUzun, "gün", "kayıt olmayan günler sayılmaz") +
     "</div>" +
+    harcamaKarti(c) +
     haftaKarti + ayKarti +
     '<fieldset class="fs donem"><legend class="sec-h">Dönem · aşağıdaki her şey</legend><div class="seg seg3">' + secenekler + "</div></fieldset>" +
     '<div class="karolar uc">' +
@@ -105,7 +141,7 @@ function istatistikHTML() {
       karo("Limit içinde", oz.icinde + "/" + oz.kayitliBitmis, "gün") +
       karo("İçmedim", oz.istek, "kez") +
     "</div>" +
-    saatKarti + etiketKarti;
+    saatKarti + etiketKarti + istekKarti;
 }
 
 let sonImza = null;
@@ -115,8 +151,13 @@ export function istatistikCiz() {
   const kutu = $("#istatistik-icerik");
   if (!kutu || !D.hazir) return;
   const sonK = D.kayitlar[D.kayitlar.length - 1], sonI = D.istekler[D.istekler.length - 1];
-  const imza = [donem, bugun(), D.kayitlar.length, sonK && sonK.id, sonK && sonK.g, D.istekler.length, sonI && sonI.id,
-    D.kayitlar.filter((e) => e.g).length, JSON.stringify([D.cfg.active, D.cfg.plan, D.cfg.brands.map((b) => b.limit)])].join("|");
+  // Kayıtlar yerinde düzeltilebildiği için (saat, gün, fiyat) imza bütün kayıtların özetini içerir.
+  const et = (g) => (g ? g.charCodeAt(0) * 131 + g.charCodeAt(1) : 0);     // etiket anahtarlarının ilk iki harfi farklı
+  let ozet = 0;
+  for (const e of D.kayitlar) ozet = (ozet * 31 + e.t + et(e.g) + Math.round((e.f || 0) * 100) + e.gun.charCodeAt(9)) % 1e12;
+  for (const e of D.istekler) ozet = (ozet * 31 + e.t + et(e.g) + e.gun.charCodeAt(9)) % 1e12;
+  const imza = [donem, bugun(), D.kayitlar.length, sonK && sonK.id, D.istekler.length, sonI && sonI.id, ozet,
+    JSON.stringify([D.cfg.active, D.cfg.plan, D.cfg.brands.map((b) => [b.limit, b.fiyat, b.adet])])].join("|");
   if (imza === sonImza && kutu.firstChild) return;
   sonImza = imza;
   const a = document.activeElement;
@@ -128,6 +169,9 @@ export function istatistikCiz() {
 export function istatistikKur() {
   const kutu = $("#istatistik-icerik");
   grafikEtkilesimi(kutu);
+  kutu.addEventListener("click", (ev) => {
+    if (ev.target.closest('[data-act="fiyat-gir"]') && D.hazir) markaFormuAc(D.cfg.active);
+  });
   kutu.addEventListener("change", (ev) => {
     if (ev.target.name !== "ist-donem") return;
     donem = parseInt(ev.target.value, 10) || 30;
